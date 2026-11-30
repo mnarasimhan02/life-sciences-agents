@@ -1,0 +1,87 @@
+{
+  "missing_required": [
+    {
+      "target": "P01/V2",
+      "action": "query_missing",
+      "evidence": [
+        "S1"
+      ]
+    }
+  ],
+  "window_end_inclusive": [
+    {
+      "target": "P01/V2",
+      "action": "no_action",
+      "evidence": [
+        "S2"
+      ]
+    }
+  ],
+  "optional_visit": [
+    {
+      "target": "P01/V2",
+      "action": "no_action",
+      "evidence": [
+        "S3"
+      ]
+    }
+  ],
+  "completed_visit": [
+    {
+      "target": "P01/V2",
+      "action": "no_action",
+      "evidence": [
+        "S4",
+        "E1"
+      ]
+    }
+  ],
+  "incomplete_visit": [
+    {
+      "target": "P01/V2",
+      "action": "query_incomplete",
+      "evidence": [
+        "S5",
+        "E2"
+      ]
+    }
+  ],
+  "conflicting_statuses": [
+    {
+      "target": "P01/V2",
+      "action": "manual_review",
+      "evidence": [
+        "S6",
+        "E3",
+        "E4"
+      ]
+    }
+  ],
+  "wrong_participant": [
+    {
+      "target": "P01/V2",
+      "action": "query_missing",
+      "evidence": [
+        "S7"
+      ]
+    }
+  ],
+  "mixed_visits": [
+    {
+      "target": "P01/V2",
+      "action": "query_incomplete",
+      "evidence": [
+        "S8",
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "target": "P01/V3",
+      "action": "query_missing",
+      "evidence": [
+        "S9"
+      ]
+    }
+  ]
+}

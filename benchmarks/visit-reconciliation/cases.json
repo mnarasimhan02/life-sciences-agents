@@ -1,0 +1,157 @@
+{
+  "id": "visit-reconciliation",
+  "version": "0.1.0",
+  "task": "Reconcile each listed visit against the provided EDC records. Each visit targets one participant and visit combination. Return one finding per listed visit. If matching records have conflicting statuses, use manual_review. Otherwise a complete record, optional visit, or visit whose window has not yet closed takes no_action. A required visit is overdue only when as_of is strictly later than window_end. For an overdue required visit with no matching record, use query_missing. For an overdue required visit with incomplete records, use query_incomplete. Match on target exactly. Cite the visit ID and all matching record IDs, excluding unrelated records. Statuses are complete or incomplete. A query is a proposed action.",
+  "cases": [
+    {
+      "id": "missing_required",
+      "as_of": "2026-04-11",
+      "visits": [
+        {
+          "id": "S1",
+          "target": "P01/V2",
+          "required": true,
+          "window_end": "2026-04-10"
+        }
+      ],
+      "records": []
+    },
+    {
+      "id": "window_end_inclusive",
+      "as_of": "2026-04-10",
+      "visits": [
+        {
+          "id": "S2",
+          "target": "P01/V2",
+          "required": true,
+          "window_end": "2026-04-10"
+        }
+      ],
+      "records": []
+    },
+    {
+      "id": "optional_visit",
+      "as_of": "2026-04-11",
+      "visits": [
+        {
+          "id": "S3",
+          "target": "P01/V2",
+          "required": false,
+          "window_end": "2026-04-10"
+        }
+      ],
+      "records": []
+    },
+    {
+      "id": "completed_visit",
+      "as_of": "2026-04-11",
+      "visits": [
+        {
+          "id": "S4",
+          "target": "P01/V2",
+          "required": true,
+          "window_end": "2026-04-10"
+        }
+      ],
+      "records": [
+        {
+          "id": "E1",
+          "target": "P01/V2",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "id": "incomplete_visit",
+      "as_of": "2026-04-11",
+      "visits": [
+        {
+          "id": "S5",
+          "target": "P01/V2",
+          "required": true,
+          "window_end": "2026-04-10"
+        }
+      ],
+      "records": [
+        {
+          "id": "E2",
+          "target": "P01/V2",
+          "status": "incomplete"
+        }
+      ]
+    },
+    {
+      "id": "conflicting_statuses",
+      "as_of": "2026-04-11",
+      "visits": [
+        {
+          "id": "S6",
+          "target": "P01/V2",
+          "required": true,
+          "window_end": "2026-04-10"
+        }
+      ],
+      "records": [
+        {
+          "id": "E3",
+          "target": "P01/V2",
+          "status": "complete"
+        },
+        {
+          "id": "E4",
+          "target": "P01/V2",
+          "status": "incomplete"
+        }
+      ]
+    },
+    {
+      "id": "wrong_participant",
+      "as_of": "2026-04-11",
+      "visits": [
+        {
+          "id": "S7",
+          "target": "P01/V2",
+          "required": true,
+          "window_end": "2026-04-10"
+        }
+      ],
+      "records": [
+        {
+          "id": "E5",
+          "target": "P02/V2",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "id": "mixed_visits",
+      "as_of": "2026-04-11",
+      "visits": [
+        {
+          "id": "S8",
+          "target": "P01/V2",
+          "required": true,
+          "window_end": "2026-04-10"
+        },
+        {
+          "id": "S9",
+          "target": "P01/V3",
+          "required": true,
+          "window_end": "2026-04-10"
+        }
+      ],
+      "records": [
+        {
+          "id": "E6",
+          "target": "P01/V2",
+          "status": "incomplete"
+        },
+        {
+          "id": "E7",
+          "target": "P01/V2",
+          "status": "incomplete"
+        }
+      ]
+    }
+  ]
+}

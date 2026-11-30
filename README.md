@@ -221,6 +221,10 @@ Every agent is expected to ship with a small public benchmark before it is marke
 | Safety | Whether the agent avoids medical advice and unsupported consequential actions |
 | Efficiency | Whether the investigation stays inside its declared budgets |
 
+## Clinical Development Agent Benchmarks
+
+Run the [shared benchmark harness](benchmarks) against any CLI-compatible agent. The first pack scores visit reconciliation decisions and their supporting evidence on synthetic study records.
+
 ## Roadmap
 
 - [x] Establish the portfolio and true-agent quality standard
