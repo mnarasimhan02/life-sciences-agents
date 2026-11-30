@@ -1,3 +1,4 @@
+import { validateBudget } from "./control.ts";
 import { randomUUID } from "node:crypto";
 
 import type { AgentBudget, AgentState, StudyConcept, ToolResult, TraceType } from "./types.ts";
@@ -9,6 +10,7 @@ export const DEFAULT_BUDGET: AgentBudget = {
 };
 
 export function createState(concept: StudyConcept, budget: Partial<AgentBudget> = {}): AgentState {
+  validateBudget({ ...DEFAULT_BUDGET, ...budget });
   return {
     runId: randomUUID(),
     concept,
@@ -56,7 +58,8 @@ export function applyResult(state: AgentState, result: ToolResult): void {
   if (!result.ok) {
     const error = result.error ?? "Unknown tool failure";
     state.failures.push({ tool: result.tool, error });
-    trace(state, "tool-failed", `${result.tool} failed: ${error}`, { tool: result.tool });
+    gap(state, `${result.tool} could not be completed: ${error}`);
+    trace(state, "tool-failed", `${result.tool} failed: ${error}`, { tool: result.tool, data: { query: result.query, mode: result.mode } });
     return;
   }
 
@@ -64,6 +67,10 @@ export function applyResult(state: AgentState, result: ToolResult): void {
   for (const trial of result.trials ?? []) {
     const existing = state.comparables.findIndex((item) => item.nctId === trial.nctId);
     if (existing < 0) state.comparables.push(trial);
+    else if (JSON.stringify(state.comparables[existing]) !== JSON.stringify(trial)) {
+      gap(state, `Conflicting retrieved versions of ${trial.nctId}; retained the first record and both observations in the trace. Do not assume a historical or causal explanation.`);
+      trace(state, "evidence-conflict", `Different records were retrieved for ${trial.nctId}.`, { tool: result.tool, data: { identifier: trial.nctId, retained: state.comparables[existing], conflicting: trial, query: result.query } });
+    }
   }
   for (const record of result.literature ?? []) {
     if (!state.literature.some((item) => item.pmid === record.pmid)) state.literature.push(record);
@@ -75,6 +82,7 @@ export function applyResult(state: AgentState, result: ToolResult): void {
       trialCount: result.trials?.length ?? 0,
       literatureCount: result.literature?.length ?? 0,
       query: result.query,
+      identifiers: [...(result.trials ?? []).map((trial) => trial.nctId), ...(result.literature ?? []).map((record) => record.pmid)],
     },
   });
 }

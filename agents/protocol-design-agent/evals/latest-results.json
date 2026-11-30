@@ -1,0 +1,77 @@
+{
+  "sourceSha256": "46647486c0eb8f0a01552f5da5b4c76930f81fc8e0f177b6d34aac815118d508",
+  "schemaVersion": 1,
+  "suite": "synthetic-engineering-v1",
+  "clinicalValidation": false,
+  "runAt": "2026-11-30T00:39:46.281Z",
+  "node": "v26.13.1",
+  "casesAttempted": 13,
+  "casesPassed": 13,
+  "results": [
+    {
+      "id": "focused-evidence-stops-broadening",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "sparse-evidence-replans",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "empty-evidence-abstains",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "thrown-source-failure-recovers",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "contradictory-records-retained",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unrelated-endpoint-not-supported",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "complete-citations-and-provenance",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "budget-limits-expose-unfinished-paths",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "uncooperative-tool-deadline",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "missing-endpoint-skips-literature",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "invalid-input-and-budget-rejected",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "premature-completion-gate",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "no-unvalidated-operational-score",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

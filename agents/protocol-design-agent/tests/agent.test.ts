@@ -133,3 +133,32 @@ test("phase matching rejects adjacent phases returned by free-text search", () =
   assert.equal(phaseMatches("Phase 2", ["PHASE3"]), false);
   assert.equal(phaseMatches("Phase 2/Phase 3", ["PHASE3"]), true);
 });
+
+test("unrelated and empty endpoints never acquire precedent from token overlap", async () => {
+  for (const proposed of ["overall survival", "Disease-free survival", "!!!", "   "]) {
+    const search = new MockTool("clinical-trials-search", () => ({ tool: "clinical-trials-search", ok: true, mode: "focused", query: "fixture query", trials: [1, 2, 3, 4, 5].map((id) => trial(id, "Progression-free survival")) }));
+    const report = await new ProtocolDesignAgent({ tools: [search, literatureTool()] }).review({ ...concept, primaryEndpoint: proposed });
+    assert.equal(report.endpointAssessment.precedentCount, 0);
+    assert.deepEqual(report.designChecks.find((check) => check.choice === "Endpoint")?.sourceIds, []);
+  }
+});
+
+test("every comparator contributing to aggregate findings has traceable evidence", async () => {
+  const trials = Array.from({ length: 20 }, (_, index) => trial(index + 1));
+  const search = new MockTool("clinical-trials-search", () => ({ tool: "clinical-trials-search", ok: true, mode: "focused", query: "fixture query", trials }));
+  const report = await new ProtocolDesignAgent({ tools: [search, literatureTool()] }).review(concept);
+  assert.equal(report.evidenceLibrary.filter((source) => source.type === "Registry").length, 20);
+  for (const source of report.evidenceLibrary) {
+    const action = report.trace.find((event) => event.sequence === source.retrievalAction);
+    assert.equal(action?.type, "tool-completed");
+    assert.equal(source.retrievedAt, action?.timestamp);
+    assert.equal(source.query, action?.data?.query);
+    assert.ok(source.retrievedAt);
+  }
+  for (const check of report.designChecks) {
+    assert.ok(check.sourceIds.every((id) => report.evidenceLibrary.some((source) => source.id === id)));
+  }
+  assert.equal(report.designChecks.find((check) => check.choice === "Enrollment")?.sourceIds.length, 20);
+  assert.equal(report.designChecks.find((check) => check.choice === "Enrollment")?.verdict, "caution");
+  assert.equal(report.populationAssessment.complexity, "not-assessable");
+});

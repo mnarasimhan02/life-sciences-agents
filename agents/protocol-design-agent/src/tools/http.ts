@@ -1,25 +1,30 @@
+import { setTimeout as delay } from "node:timers/promises";
+
+async function request(url: string, accept: string, signal: AbortSignal): Promise<Response> {
+  for (let attempt = 0; ; attempt += 1) {
+    signal.throwIfAborted();
+    const response = await fetch(url, {
+      headers: { accept, "user-agent": "LifeSciencesAgents-ProtocolDesign/0.1 (public research tool)" }, signal,
+    });
+    if (response.ok) return response;
+    const retryable = [429, 502, 503, 504].includes(response.status);
+    if (!retryable || attempt >= 2) throw new Error(`HTTP ${response.status} from ${new URL(url).hostname}`);
+    const header = response.headers.get("retry-after");
+    const seconds = header == null ? NaN : Number(header);
+    const retryMs = Number.isFinite(seconds) ? Math.max(0, seconds * 1000)
+      : header && Number.isFinite(Date.parse(header)) ? Math.max(0, Date.parse(header) - Date.now())
+      : 1000 * (attempt + 1);
+    await response.body?.cancel();
+    await delay(retryMs, undefined, { signal });
+  }
+}
+
 export async function getJson(url: string, signal: AbortSignal): Promise<unknown> {
-  const response = await fetch(url, {
-    headers: {
-      accept: "application/json",
-      "user-agent": "LifeSciencesAgents-ProtocolDesign/0.1 (public research tool)",
-    },
-    signal,
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} from ${new URL(url).hostname}`);
-  return response.json();
+  return (await request(url, "application/json", signal)).json();
 }
 
 export async function getText(url: string, signal: AbortSignal): Promise<string> {
-  const response = await fetch(url, {
-    headers: {
-      accept: "application/xml, text/xml, text/plain",
-      "user-agent": "LifeSciencesAgents-ProtocolDesign/0.1 (public research tool)",
-    },
-    signal,
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} from ${new URL(url).hostname}`);
-  return response.text();
+  return (await request(url, "application/xml, text/xml, text/plain", signal)).text();
 }
 
 export function record(value: unknown): Record<string, unknown> {

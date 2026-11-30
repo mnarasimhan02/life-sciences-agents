@@ -36,21 +36,27 @@ Registered tools:
 
 Application limits constrain turns, tool calls, elapsed time, and request size. Tool failures remain visible in the trace. The UI exposes concise decisions and tool events, not private model chain-of-thought.
 
-## Why not just ask Claude or ChatGPT?
+## What the application adds to a chat or search session
 
-A direct chat can give a useful preliminary opinion, but a one-off conversation does not by itself guarantee this product's controls:
+The value to test is the controlled investigation workflow. The SDK model selects
+and sequences typed tools against run state; the CLI uses an adaptive deterministic
+planner over the same sources. Neither runtime is evidence of superior clinical
+judgment. A different model platform could implement these same controls.
 
-| Direct chat | This application |
-| --- | --- |
-| The model may search or answer differently between sessions | The runtime exposes a defined set of typed evidence tools |
-| Source coverage and stopping behavior are conversational | Tool budgets, time limits, and stop conditions are enforced in code |
-| Citations may be links in generated prose | Claims point to retained NCT/PMID records and evidence passages |
-| Failures or empty sources may be easy to miss | Source failures and evidence gaps remain explicit in the run trace |
-| Reproduction depends on the conversation | Queries, timestamps, source IDs, passages, and tool outcomes are retained |
-| Quality is judged informally | Regression, live-source, model E2E, and expert-adjudicated evaluations are defined |
-| Output is a chat response | The review is a deployable workflow with structured UI and cited PDF export |
+| Control | Implemented behavior | Evidence |
+| --- | --- | --- |
+| Adaptive investigation | Sparse registry results trigger a broadened search; tool failures remain visible | `npm run eval` |
+| Bounded execution | Positive budgets, tool-call limits and a deadline that also bounds uncooperative tools | Deadline and budget eval cases |
+| Completion gate | Missing required searches return to the model for bounded replanning; unresolved paths prevent successful completion | Scripted SDK loop tests and shared gate eval; live model E2E still required |
+| Contradiction retention | Differing versions of the same registry ID retain the first record, both observations and a gap | Conflicting-record eval |
+| Audit trail | Every retained source links to its query, retrieval event and timestamp | Citation/provenance eval |
+| Conservative assessment | No invented burden score, power claim or automatic literature entailment | Operational-score and endpoint evals |
 
-Claude, Claude Agent SDK, or another capable model platform **could implement the same architecture**. The differentiation is not that Claude is incapable; it is the domain-specific evidence tools, controlled runtime, source-preserving review pipeline, tests, evaluations, and release discipline implemented in this repository. A fair comparison is therefore this application versus an unstructured chat request—not OpenAI versus Anthropic.
+A completed search is not proof that evidence supports a design. The completion
+gate checks attempted evidence paths, not clinical validity or semantic citation
+entailment. The current model free-text final output is not independently graded;
+the structured review is built from retained records. State is in memory during a
+run; exported JSON preserves it for inspection, but resumable execution is pending.
 
 ## Quick start
 
@@ -106,6 +112,7 @@ It uses the same public ClinicalTrials.gov and PubMed tools but is not the hoste
 ```bash
 npm run typecheck
 npm test
+npm run eval -- evals/latest-results.json
 ```
 
 Optional live integration checks:
@@ -190,3 +197,31 @@ protocol-design-agent/
 ## Status
 
 This project is in active development. No clinical-performance, citation-entailment, or issue-recall score is claimed yet. Those results will be published only after the evaluation cases are expert-adjudicated.
+
+## Conservative evidence review
+
+The shared review builder used by the CLI and web runtime retains every retrieved record in its evidence library.
+Each source records the query, retrieval timestamp, and trace action sequence;
+unknown provenance is represented as null. Registry update dates and literature publication dates are retained, and structured fields, abstracts and metadata are distinguished. Endpoint precedent uses normalized
+exact matching, not semantic equivalence. Literature search hits are retained
+for inspection and do not automatically support endpoint suitability claims.
+Enrollment medians describe only the retrieved set and are not power estimates.
+Criterion counts and calculated visit rates are descriptive inputs; no validated
+complexity or burden score is claimed. Missing information remains an explicit gap.
+
+Regression fixtures are synthetic and used only in tests. Live integration tests
+are opt-in; skipped tests provide no evidence that external services are working.
+
+## Recorded validation
+
+See [evals/RESULTS.md](evals/RESULTS.md) for commands, measured engineering
+results and live-run observations. The executable suite uses explicitly synthetic
+fixtures; it does not measure clinical accuracy. No expert-adjudicated benchmark
+or comparison against ChatGPT/Claude has been completed. Model-directed E2E
+requires a configured server-side API key and is reported separately from the CLI.
+
+Transient HTTP 429/502/503/504 failures use at most three attempts, honor
+Retry-After where present, and obey the run deadline. These HTTP attempts are
+inside a tool invocation; the reported tool-call budget counts invocations.
+SDK control tests use a scripted model adapter with synthetic evidence, and
+exercise the real SDK tool loop without claiming live model performance.

@@ -20,7 +20,8 @@ function normalizeStudy(value: unknown): ComparableTrial | null {
   const status = object(protocol, "statusModule");
   const design = object(protocol, "designModule");
   const enrollmentInfo = object(design, "enrollmentInfo");
-  const maskingInfo = object(design, "maskingInfo");
+  const designInfo = object(design, "designInfo");
+  const maskingInfo = object(designInfo, "maskingInfo");
   const conditions = object(protocol, "conditionsModule");
   const arms = object(protocol, "armsInterventionsModule");
   const outcomes = object(protocol, "outcomesModule");
@@ -28,6 +29,7 @@ function normalizeStudy(value: unknown): ComparableTrial | null {
 
   return {
     nctId,
+    recordUpdatedAt: string(object(status, "lastUpdatePostDateStruct").date),
     title: string(identification.briefTitle) ?? string(identification.officialTitle) ?? "Untitled study",
     status: string(status.overallStatus) ?? "UNKNOWN",
     phase: strings(design.phases),
@@ -40,7 +42,7 @@ function normalizeStudy(value: unknown): ComparableTrial | null {
       return { measure: string(outcome.measure) ?? "Unspecified outcome", timeFrame: string(outcome.timeFrame) };
     }),
     enrollment: number(enrollmentInfo.count),
-    allocation: string(design.designAllocation),
+    allocation: string(designInfo.allocation),
     masking: string(maskingInfo.masking),
     eligibilityCriteria: string(eligibility.eligibilityCriteria),
     url: `https://clinicaltrials.gov/study/${nctId}`,

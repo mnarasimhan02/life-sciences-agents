@@ -39,3 +39,13 @@ jobs:
 
       - name: Run deterministic tests
         run: npm test
+
+      - name: Run engineering evaluations
+        run: npm run eval -- evals/latest-results.json
+
+      - name: Upload engineering evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: protocol-engineering-evals
+          path: agents/protocol-design-agent/evals/latest-results.json

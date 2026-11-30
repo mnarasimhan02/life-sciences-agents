@@ -1,3 +1,4 @@
+import { validateConcept, withinDeadline } from "./control.ts";
 import { buildReview } from "./analyzer.ts";
 import { ProtocolDesignPlanner } from "./planner.ts";
 import { applyResult, createState, gap, trace } from "./state.ts";
@@ -10,14 +11,6 @@ export type AgentOptions = {
   tools?: AgentTool[];
   planner?: ProtocolDesignPlanner;
 };
-
-function validateConcept(concept: StudyConcept): void {
-  if (!concept.condition?.trim()) throw new Error("A condition is required.");
-  if (!concept.phase?.trim()) throw new Error("A phase is required.");
-  if (concept.enrollmentTarget != null && concept.enrollmentTarget <= 0) throw new Error("Enrollment target must be positive.");
-  if (concept.durationWeeks != null && concept.durationWeeks <= 0) throw new Error("Duration must be positive.");
-  if (concept.plannedVisitCount != null && concept.plannedVisitCount <= 0) throw new Error("Visit count must be positive.");
-}
 
 export class ProtocolDesignAgent {
   private readonly budget: Partial<AgentBudget>;
@@ -49,6 +42,7 @@ export class ProtocolDesignAgent {
           break;
         }
 
+        controller.signal.throwIfAborted();
         state.step += 1;
         const decision = this.planner.decide(state);
         trace(state, "plan-created", decision.reason, decision.kind === "use-tool" ? { tool: decision.tool } : {});
@@ -78,7 +72,13 @@ export class ProtocolDesignAgent {
 
         state.toolCalls += 1;
         trace(state, "tool-started", decision.reason, { tool: decision.tool });
-        const result = await tool.execute(state, decision, controller.signal);
+        let result;
+        try {
+          result = await withinDeadline(() => tool.execute(state, decision, controller.signal), controller.signal);
+        } catch (error) {
+          controller.signal.throwIfAborted();
+          result = { tool: decision.tool, ok: false, query: "unavailable: tool threw before returning query", error: error instanceof Error ? error.message : String(error), ...(decision.tool === "clinical-trials-search" ? { mode: decision.mode } : {}) };
+        }
         applyResult(state, result);
         if (!result.ok) gap(state, `${decision.tool} could not be completed: ${result.error ?? "unknown error"}`);
         trace(state, "replanned", "The planner will choose the next action from the updated evidence state.");
@@ -86,6 +86,7 @@ export class ProtocolDesignAgent {
     } catch (error) {
       state.status = "failed";
       state.stopReason = error instanceof Error ? error.message : String(error);
+      gap(state, `The investigation stopped before all evidence paths completed: ${state.stopReason}`);
       trace(state, "run-failed", state.stopReason);
     } finally {
       clearTimeout(timeout);

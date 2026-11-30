@@ -23,6 +23,7 @@ export type Outcome = {
 
 export type ComparableTrial = {
   nctId: string;
+  recordUpdatedAt?: string | null;
   title: string;
   status: string;
   phase: string[];
@@ -52,6 +53,11 @@ export type EvidenceSource = {
   passage: string;
   url: string;
   identifier: string;
+  sourceDate: string | null;
+  supportType: "structured-fields" | "abstract" | "citation-metadata";
+  retrievedAt: string | null;
+  retrievalAction: number | null;
+  query: string | null;
 };
 
 export type DesignCheck = {
@@ -72,6 +78,7 @@ export type ToolResult = {
 };
 
 export type TraceType =
+  | "evidence-conflict"
   | "run-started"
   | "model-decision"
   | "plan-created"
@@ -131,6 +138,8 @@ export type EndpointAssessment = {
 };
 
 export type DesignReview = {
+  stopReason: string | null;
+  unresolvedPaths: string[];
   runId: string;
   status: "complete" | "failed";
   concept: StudyConcept;

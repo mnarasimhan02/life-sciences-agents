@@ -47,7 +47,9 @@ export class ProtocolDesignPlanner {
 
     return {
       kind: "finish",
-      reason: "Comparable-trial coverage and applicable endpoint research are sufficient for a bounded design review.",
+      reason: state.failures.length
+        ? "Available search paths were attempted; source failures limit this review and remain explicit evidence gaps."
+        : "Available search paths completed for a bounded review; clinical suitability remains unverified.",
     };
   }
 }

@@ -93,6 +93,8 @@ Reviews a structured study concept against public trial and literature evidence,
 
 **Runnable implementation:** [agents/protocol-design-agent](agents/protocol-design-agent)
 
+**Executable evaluation:** run `npm run eval` from the agent directory · [measured results](agents/protocol-design-agent/evals/RESULTS.md)
+
 **Release readiness:** [launch checklist](agents/protocol-design-agent/LAUNCH_CHECKLIST.md) · [evaluation plan](agents/protocol-design-agent/evals/EVALUATION_PLAN.md)
 
 **Available in the current runtime**
@@ -102,6 +104,8 @@ Reviews a structured study concept against public trial and literature evidence,
 - Condition-endpoint PubMed research
 - Endpoint precedent, eligibility complexity, enrollment, and visit-burden assessment
 - Adaptive replanning after sparse results or tool failure
+- Model completion gates, bounded retries, contradiction retention, and source-level provenance
+- Executable engineering evaluations and scripted Agents SDK control tests
 - Step and tool-call budgets, evidence gaps, and a complete execution trace
 
 ### 03 · Regulatory Precedent Agent — planned

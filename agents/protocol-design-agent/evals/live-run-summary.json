@@ -1,0 +1,97 @@
+{
+  "runId": "3b539d60-cca6-438e-962f-feb1ba236a35",
+  "concept": {
+    "condition": "non-small cell lung cancer",
+    "phase": "Phase 2",
+    "intervention": "PD-1 inhibitor",
+    "population": "Adults with previously treated advanced NSCLC",
+    "primaryEndpoint": "objective response rate",
+    "comparator": "single-arm historical control",
+    "enrollmentTarget": 120,
+    "durationWeeks": 52,
+    "plannedVisitCount": 18,
+    "inclusionCriteria": [
+      "Histologically confirmed advanced NSCLC",
+      "At least one measurable lesion",
+      "ECOG performance status 0 or 1",
+      "Adequate organ function"
+    ],
+    "exclusionCriteria": [
+      "Active autoimmune disease requiring systemic therapy",
+      "Untreated central nervous system metastases",
+      "Prior therapy targeting the same pathway"
+    ]
+  },
+  "status": "complete",
+  "stopReason": "Available search paths completed for a bounded review; clinical suitability remains unverified.",
+  "unresolvedPaths": [],
+  "sourceCoverage": [
+    {
+      "source": "clinical-trials-search",
+      "status": "completed",
+      "records": 31
+    },
+    {
+      "source": "pubmed-endpoint-search",
+      "status": "completed",
+      "records": 10
+    }
+  ],
+  "budget": {
+    "maxSteps": 8,
+    "maxToolCalls": 4,
+    "timeoutMs": 30000,
+    "stepsUsed": 3,
+    "toolCallsUsed": 2
+  },
+  "evidenceGaps": [
+    "Registry and abstract searches do not establish design suitability, statistical power, regulatory acceptance or recruitment feasibility.",
+    "Eligibility complexity cannot be inferred from criterion count alone."
+  ],
+  "retrievalStartedAt": "2026-11-30T00:34:22.127Z",
+  "runtime": "deterministic-cli",
+  "sourceCount": 41,
+  "sourcesWithProvenance": 41,
+  "sourceExamples": [
+    {
+      "id": "R1",
+      "identifier": "NCT06822543",
+      "url": "https://clinicaltrials.gov/study/NCT06822543",
+      "query": "non-small cell lung cancer AND Phase 2 AND PD-1 inhibitor",
+      "sourceDate": "2026-08-26",
+      "supportType": "structured-fields",
+      "retrievedAt": "2026-11-30T00:34:22.328Z",
+      "retrievalAction": 4
+    },
+    {
+      "id": "R2",
+      "identifier": "NCT04239443",
+      "url": "https://clinicaltrials.gov/study/NCT04239443",
+      "query": "non-small cell lung cancer AND Phase 2 AND PD-1 inhibitor",
+      "sourceDate": "2020-01-27",
+      "supportType": "structured-fields",
+      "retrievedAt": "2026-11-30T00:34:22.328Z",
+      "retrievalAction": 4
+    },
+    {
+      "id": "L1",
+      "identifier": "PMID 40446626",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40446626/",
+      "query": "non-small cell lung cancer[Title/Abstract] AND objective response rate[Title/Abstract]",
+      "sourceDate": "2025 Jun",
+      "supportType": "abstract",
+      "retrievedAt": "2026-11-30T00:34:22.777Z",
+      "retrievalAction": 8
+    },
+    {
+      "id": "L2",
+      "identifier": "PMID 30069771",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30069771/",
+      "query": "non-small cell lung cancer[Title/Abstract] AND objective response rate[Title/Abstract]",
+      "sourceDate": "2018",
+      "supportType": "abstract",
+      "retrievedAt": "2026-11-30T00:34:22.777Z",
+      "retrievalAction": 8
+    }
+  ]
+}
