@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-11-30T00:42:38.586313+00:00",
+  "sourceCommit": "432e2453b802127ee7556cee349fa9f673d66ccd",
+  "model": "gpt-5.4",
+  "suite": "live-model-e2e",
+  "command": "RUN_MODEL_E2E=1 node --env-file=.env --experimental-strip-types --test tests/model-e2e.test.ts",
+  "tests": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "testDurationMs": 20438.522958,
+  "clinicalValidation": false,
+  "limitations": [
+    "Single live integration run",
+    "No expert-adjudicated clinical performance measurement",
+    "No head-to-head comparison"
+  ]
+}

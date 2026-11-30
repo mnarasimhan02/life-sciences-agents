@@ -47,7 +47,7 @@ judgment. A different model platform could implement these same controls.
 | --- | --- | --- |
 | Adaptive investigation | Sparse registry results trigger a broadened search; tool failures remain visible | `npm run eval` |
 | Bounded execution | Positive budgets, tool-call limits and a deadline that also bounds uncooperative tools | Deadline and budget eval cases |
-| Completion gate | Missing required searches return to the model for bounded replanning; unresolved paths prevent successful completion | Scripted SDK loop tests and shared gate eval; live model E2E still required |
+| Completion gate | Missing required searches return to the model for bounded replanning; unresolved paths prevent successful completion | Scripted SDK loop tests and shared gate eval; live model E2E recorded separately |
 | Contradiction retention | Differing versions of the same registry ID retain the first record, both observations and a gap | Conflicting-record eval |
 | Audit trail | Every retained source links to its query, retrieval event and timestamp | Citation/provenance eval |
 | Conservative assessment | No invented burden score, power claim or automatic literature entailment | Operational-score and endpoint evals |
