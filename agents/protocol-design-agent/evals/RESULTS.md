@@ -1,5 +1,17 @@
 # Recorded validation
 
+## Hosted model review — November 30, 2026
+
+The [production smoke report](hosted-smoke-result.json) records a live extraction
+and streamed SDK review after server-side credentials were configured. Health
+reported model mode available, extraction retained the stated phase, review
+completed, the confirmed question persisted and retained sources had HTTPS URLs.
+The run observed 99 candidate trials, 0 included comparators and 109 source records.
+These are run-specific counts, not quality scores. Conservative applicability
+limits remain explicit. One earlier test request used numeric strings instead
+of browser-style numeric inputs and was correctly rejected; the harness was fixed.
+This check does not establish clinical suitability or citation entailment.
+
 ## Vercel deployment adapter — November 30, 2026
 
 - Typecheck passed; 47 regression tests passed, with 2 opt-in live checks skipped.

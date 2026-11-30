@@ -61,20 +61,27 @@ Investigates what happened to a clinical trial and, separately, what happened to
 
 **Goal:** Produce a compact evidence audit rather than a speculative failure narrative.
 
-**Runnable implementation:** [agents/trial-evidence-agent](agents/trial-evidence-agent)
+**Web application:** [WhyDidThisTrialFail source](agents/why-did-this-trial-fail) · [live app](https://www.whydidthistrialfail.ai/)
 
-**Original product foundation:** [WhyDidThisTrialFail](https://github.com/mnarasimhan02/WhyDidThisTrialFail)
+**Deterministic CLI prototype:** [agents/trial-evidence-agent](agents/trial-evidence-agent)
 
-**Available in the current runtime**
+The web app is now included in this portfolio repository. Its existing Vercel
+project and original repository remain connected; this source consolidation does
+not redeploy or redirect the live trial-investigation site. The imported README
+records its source snapshot and existing local changes. The CLI and web app are
+separate runtimes; source coverage and evaluation results must be read per runtime.
+
+**Evidence routes in the imported web application**
+
+- ClinicalTrials.gov current records and history, PubMed, SEC EDGAR and FDA/openFDA
+- EU identifiers are mapped when available; mapped routes are not counted as searched
+- Availability and trial linkage are recorded per investigation; a route's presence
+  is not proof that every source was searched successfully
+
+**Evidence sources in the smaller CLI prototype**
 
 - ClinicalTrials.gov API and record history
 - PubMed E-utilities
-
-**Planned evidence-tool migration from the original product**
-
-- SEC EDGAR
-- FDA and openFDA
-- Public EU trial identifiers when available
 
 **Agent behavior being implemented**
 
@@ -92,6 +99,8 @@ Investigates what happened to a clinical trial and, separately, what happened to
 Reviews a structured study concept against public trial and literature evidence, then returns a reviewable design brief with explicit gaps and an execution trace.
 
 **Runnable implementation:** [agents/protocol-design-agent](agents/protocol-design-agent)
+
+**Hosted app:** [Protocol Design Review Agent](https://protocol-design-review-agent.vercel.app)
 
 **Architecture:** [high-level review flow](agents/protocol-design-agent/README.md#high-level-architecture) · **Reviewer evaluations:** [scope and tracking](agents/protocol-design-agent/README.md#evaluation-tracking)
 
@@ -145,7 +154,8 @@ life-sciences-agents/
 └── README.md
 ```
 
-Each runnable agent will use a consistent layout:
+The imported Next.js web app retains its `app/`, `lib/` and `tests/` structure.
+The other runnable agents use the following layout:
 
 ```text
 agents/<agent-name>/

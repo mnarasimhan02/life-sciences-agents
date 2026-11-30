@@ -388,7 +388,9 @@ citation-entailment score is available; expert adjudication remains pending.
 ## Vercel deployment
 
 Hosted application: [Protocol Design Review Agent](https://protocol-design-review-agent.vercel.app).
-Model reviews require the server-side key to be configured in the Vercel project.
+The server-side key is configured. A [hosted smoke run](evals/hosted-smoke-result.json)
+completed model extraction and a streamed, cited review on November 30, 2026.
+This is an integration check, not clinical validation.
 
 Deploy this agent as its own Vercel project with root directory
 `agents/protocol-design-agent`. The existing trial-evidence site can remain a
