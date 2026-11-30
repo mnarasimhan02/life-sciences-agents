@@ -353,3 +353,14 @@ footer {
 .example p { margin: 8px 0 0; font-size: 14px; }
 .example a { color: #12675f; }
 .example .example-note { font-size: 13px; }
+
+.header-actions { display: flex; align-items: center; gap: 16px; }
+#help-dialog { width: min(760px, calc(100vw - 32px)); max-height: 88vh; overflow: auto; border: 1px solid #dce3ec; border-radius: 16px; padding: 28px; color: #172238; font: inherit; }
+#help-dialog::backdrop { background: rgb(17 30 48 / 45%); }
+.help-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.help-heading h2 { margin-top: 0; }
+#help-dialog a { color: #12675f; }
+#help-dialog li { margin: 12px 0; color: #526079; }
+#help-dialog strong { color: #172238; }
+.help-flow { padding-left: 24px; }
+@media (max-width: 640px) { .header-actions { gap: 10px; } .codex { display: none; } #help-dialog { padding: 20px; } }

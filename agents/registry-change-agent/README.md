@@ -33,6 +33,14 @@ a goal; the agent retrieves evidence afresh. No result is preloaded. If registry
 history remains inaccessible, expect current study details and an explicit
 limitation rather than a historical change claim.
 
+### Help and the example flow
+
+The header **Help** button explains the full flow: load the real study, choose
+scope, start the investigation, inspect the summary and source-backed differences,
+then download the brief or evidence record. **Load the real example** closes Help
+and fills the goal without starting a paid model run. Help includes actual goal
+examples, reporting-gap explanations and the observed unavailable-history outcome.
+
 ## Comparison scope
 
 - **NCT ID alone:** first versus latest listed historical version.

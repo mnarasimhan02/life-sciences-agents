@@ -290,3 +290,10 @@ $("try-example").addEventListener("click", () => {
   $("to-date").value = "";
   $("goal").focus();
 });
+
+$("help-open").addEventListener("click", () => $("help-dialog").showModal());
+$("help-close").addEventListener("click", () => $("help-dialog").close());
+$("help-example").addEventListener("click", () => {
+  $("help-dialog").close();
+  $("try-example").click();
+});
