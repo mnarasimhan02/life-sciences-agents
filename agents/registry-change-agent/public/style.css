@@ -348,3 +348,8 @@ footer {
     gap: 10px;
   }
 }
+
+.example { margin: 4px 0 18px; padding: 14px; background: #f3f8f6; border-radius: 10px; }
+.example p { margin: 8px 0 0; font-size: 14px; }
+.example a { color: #12675f; }
+.example .example-note { font-size: 13px; }

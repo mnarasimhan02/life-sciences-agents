@@ -21,6 +21,18 @@ actions and observations, not private chain-of-thought. The indicator stops for
 completed, limited, failed and cancelled runs. Developer fields and source paths
 are retained in the downloadable evidence record rather than the normal review.
 
+## Try a real study
+
+Click **Try a real study** in the app, then **Review changes**. This loads:
+
+> Review registry changes for NCT02569398
+
+This is the [atabecestat Alzheimer’s prevention study](https://clinicaltrials.gov/study/NCT02569398)
+whose current record was verified in the recorded live run. The button loads only
+a goal; the agent retrieves evidence afresh. No result is preloaded. If registry
+history remains inaccessible, expect current study details and an explicit
+limitation rather than a historical change claim.
+
 ## Comparison scope
 
 - **NCT ID alone:** first versus latest listed historical version.

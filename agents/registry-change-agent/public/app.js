@@ -282,3 +282,11 @@ fetch("/api/health")
   .catch(() => {
     $("mode").textContent = "Service unavailable";
   });
+
+$("try-example").addEventListener("click", () => {
+  if (controller) return;
+  $("goal").value = "Review registry changes for NCT02569398";
+  $("from-date").value = "";
+  $("to-date").value = "";
+  $("goal").focus();
+});
