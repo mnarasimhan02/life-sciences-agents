@@ -1,3 +1,4 @@
+import { buildClinicianSummary } from "./clinical-summary.ts";
 import { evidenceLibrary } from "./evidence.ts";
 import { assessComparators } from "./comparators.ts";
 import { buildFindings } from "./findings.ts";
@@ -187,6 +188,7 @@ export function buildReview(state: Readonly<AgentState>): DesignReview {
   const bottomLineSourceIds = [...new Set(designChecks.flatMap((check) => check.sourceIds))];
 
   return {
+    clinicianSummary: buildClinicianSummary(state, assessments, sources, enrollmentMedian),
     stopReason: state.stopReason,
     unresolvedPaths: pending,
     runId: state.runId,

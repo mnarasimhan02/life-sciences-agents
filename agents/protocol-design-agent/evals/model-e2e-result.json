@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-11-30T01:13:58.956220+00:00",
-  "sourceBaseCommit": "650ba9ce23bc2e137619fac141694f116b58fa1d",
+  "recordedAt": "2026-11-30T02:21:37.006316+00:00",
+  "sourceBaseCommit": "29dd3c36fe12ab39f2bda1e023bb800cf159f605",
   "workingTreeChangesIncluded": true,
-  "sourceSha256": "e39b9fa7b6bf6f210f29501129cc6699a8d6f8f2ce93cb13ed385aebf810a6a7",
+  "sourceSha256": "c0d55b6dcdb032e5926689310480e53aa44416d0f6564413bdae023e89381eb2",
   "model": "gpt-5.4",
   "suite": "live-model-e2e",
   "command": "RUN_MODEL_E2E=1 node --env-file=.env --experimental-strip-types --test tests/model-e2e.test.ts",
@@ -10,11 +10,16 @@
   "passed": 1,
   "failed": 0,
   "skipped": 0,
-  "testDurationMs": 16819.308208,
+  "testDurationMs": 17154.609625,
+  "checks": [
+    "Confirmed review question retained",
+    "One answer for the one selected review question",
+    "Live registry evidence and trace provenance",
+    "Structured clinician summary returned"
+  ],
   "clinicalValidation": false,
   "limitations": [
-    "Single integration run of this release candidate",
-    "Not an expert clinical benchmark",
-    "No model comparison"
+    "Single integration run",
+    "No expert clinical grade or model comparison"
   ]
 }

@@ -11,6 +11,15 @@ export function validateConcept(concept: StudyConcept): void {
   for (const key of ["population", "treatmentSetting", "endpointTimeFrame", "endpointAssessmentMethod", "primaryEndpoint", "intervention"] as const) {
     if (concept[key] != null && typeof concept[key] !== "string") throw new Error(`${key} must be text.`);
   }
+  if (concept.reviewQuestions != null) {
+    if (!Array.isArray(concept.reviewQuestions) || !concept.reviewQuestions.length || concept.reviewQuestions.length > 10) throw new Error("Provide between one and ten review questions.");
+    const ids = new Set<string>();
+    for (const question of concept.reviewQuestions) {
+      if (!question || typeof question.id !== "string" || !question.id.trim() || question.id.length > 80 || ids.has(question.id)) throw new Error("Review question identifiers must be nonempty and unique.");
+      ids.add(question.id);
+      if (!["endpoint", "population", "comparator", "enrollment", "duration", "other"].includes(question.topic) || typeof question.text !== "string" || !question.text.trim() || question.text.length > 500) throw new Error("Review questions need a supported topic and text of up to 500 characters.");
+    }
+  }
   if (concept.populationCriteria != null) {
     if (typeof concept.populationCriteria !== "object" || Array.isArray(concept.populationCriteria)) throw new Error("populationCriteria must be an object.");
     for (const [key, value] of Object.entries(concept.populationCriteria)) {

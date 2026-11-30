@@ -2,6 +2,7 @@ export type SearchMode = "focused" | "broadened";
 export type ToolName = "clinical-trials-search" | "pubmed-endpoint-search";
 
 export type StudyConcept = {
+  reviewQuestions?: ReviewQuestion[];
   condition: string;
   phase: string;
   intervention?: string;
@@ -150,6 +151,7 @@ export type EndpointAssessment = {
 };
 
 export type DesignReview = {
+  clinicianSummary: ClinicianSummary;
   candidateTrials: ComparableTrial[];
   comparatorAssessments: ComparatorAssessment[];
   findings: ReviewFinding[];
@@ -234,4 +236,24 @@ export type ReviewFinding = {
     status: "verified" | "narrowed" | "suppressed" | "unresolved";
     issues: string[];
   };
+};
+
+export type ReviewTopic = "endpoint" | "population" | "comparator" | "enrollment" | "duration" | "other";
+export type ReviewQuestion = { id: string; topic: ReviewTopic; text: string };
+export type QuestionAnswer = {
+  question: ReviewQuestion;
+  status: "evidence-found" | "needs-input" | "limited-evidence" | "not-assessed";
+  answer: string;
+  nextStep: string;
+  sourceIds: string[];
+  evidence: EvidenceReference[];
+};
+export type ClinicianSummary = {
+  headline: string;
+  overview: string;
+  evidenceNote: string;
+  priorities: string[];
+  questionAnswers: QuestionAnswer[];
+  inputGaps: Array<{ field: string; label: string; consequence: string }>;
+  screeningNote: string;
 };

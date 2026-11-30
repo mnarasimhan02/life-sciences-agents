@@ -9,7 +9,7 @@ The agent does **not** write a new protocol, choose a design for the study team,
 Given a study concept, synopsis, or protocol excerpt, the application:
 
 1. extracts the stated population, phase, intervention, endpoint, comparator, enrollment, and duration;
-2. asks focused questions only when a material review field is missing;
+2. presents one form to confirm study details, missing inputs and the questions to investigate before searching;
 3. lets the model select and call live evidence tools;
 4. replans after sparse results or tool failure;
 5. screens every retrieved candidate with cited include/exclude/uncertain reasons, verifies structured findings, and returns explicit gaps; and
@@ -289,3 +289,32 @@ shows the current activity, elapsed time and observed update count; successful
 completion collapses the panel, and interruptions keep it open. Clarification
 inputs open within the same panel. Activity contains concise public execution
 events and tool results, not private model chain-of-thought.
+
+## Clinician-facing review flow
+
+The workflow is **confirm questions → search evidence → review summary**. After
+extracting the study description, the app presents all study fields and review
+questions together. The reviewer can correct the extraction, add endpoint timing
+and assessment details, choose review topics and enter custom questions. No
+registry or PubMed search starts until the reviewer submits this scope form.
+Unknown study facts may remain blank and are carried into the result as limitations.
+
+Results lead with a plain-language summary and a short priority list, followed by
+answers to the confirmed questions. Answers distinguish reported evidence,
+missing protocol input, further review and questions not answered by these tools.
+Reported endpoint-label use can be shown as a narrow observation even when full
+comparator applicability has not been established; it is not endpoint validation.
+Enrollment comparisons still use only fully included candidates.
+
+Technical per-trial claim and verification labels live under Evidence. Candidate
+screening remains under Candidates; the main review no longer leads with a long
+list of unresolved records. Standards are marked unassessed rather than given
+unsupported compliance verdicts. Custom questions outside current tool coverage
+remain explicit requests for a targeted review. The summary is deterministic and
+source-linked; it does not supply an unsupported clinical recommendation.
+
+The JSON/API accepts optional `reviewQuestions` (one to ten entries containing
+`id`, `topic`, and `text`). Supported topics are `endpoint`, `population`,
+`comparator`, `enrollment`, `duration`, and `other`. CLI callers that omit them
+receive the default review agenda. `clinicianSummary.questionAnswers` retains the
+confirmed question text, answer scope, next step and exact evidence references.

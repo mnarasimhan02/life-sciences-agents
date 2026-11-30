@@ -102,6 +102,7 @@ Reviews a structured study concept against public trial and literature evidence,
 - Focused and broadened ClinicalTrials.gov comparator searches
 - Phase applicability screening with retained exclusions
 - Condition-endpoint PubMed research
+- Reviewer-confirmed questions before searching, followed by a clinician-facing summary and cited answers
 - Cited include/exclude/uncertain comparator decisions and structured endpoint-definition checks
 - Verified field-level findings, contradictions, explicit gaps, and included-only precedent aggregates
 - Ten frozen public-record-derived development cases with pending expert adjudication

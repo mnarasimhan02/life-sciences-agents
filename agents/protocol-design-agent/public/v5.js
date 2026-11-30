@@ -15,7 +15,7 @@ const FIELDS = [
   { key: "enrollmentTarget", label: "Enrollment", question: "How many participants do you plan to enroll?", options: [] },
   { key: "durationWeeks", label: "Duration", question: "How long does the study run, in weeks?", options: [] },
 ];
-const STAGES = ["Read description", "Clarify details", "Search sources", "Verify claims", "Review ready"];
+const STAGES = ["Read description", "Confirm questions", "Search sources", "Verify claims", "Review ready"];
 const ICON = { you: "↑", read: "◎", ask: "?", think: "⟳", tool: "▶", obs: "●", rep: "↺", done: "✓" };
 
 let fields = {};
@@ -26,6 +26,7 @@ let startedAt = 0;
 let lastPayload = null;
 let thinkingPanel = null;
 let activityCount = 0;
+let confirmedQuestions = [];
 
 function setStage(active) {
   $("stage-list").innerHTML = STAGES.map((label, index) => {
@@ -111,24 +112,60 @@ function startClock() {
 }
 function stopClock() { clearInterval(timer); }
 
-function ask(definition) {
-  renderFields(definition.key);
+const REVIEW_AGENDA = [
+  { topic: "endpoint", text: "What public precedent exists for the proposed endpoint and its assessment?" },
+  { topic: "population", text: "How applicable are the retrieved study populations to this proposal?" },
+  { topic: "comparator", text: "What evidence is available to review the proposed control or comparator?" },
+  { topic: "enrollment", text: "Can the proposed enrollment be compared with applicable studies?" },
+  { topic: "duration", text: "What do the retrieved outcome assessment windows tell us about timing?" },
+];
+
+function confirmReviewScope() {
+  const panel = ensureThinkingPanel();
+  panel.classList.remove("is-running");
+  panel.classList.add("is-paused");
+  $("workspace").classList.add("awaiting-scope");
+  panel.querySelector(".thinking-title").textContent = "Confirm the review";
+  const body = addTimeline("ask", `<form class="review-intake"><h2>What should this review answer?</h2><p>Confirm the study details and select your questions before the evidence search starts.</p><fieldset><legend>Study details</legend><div class="intake-grid">${FIELDS.map((definition) => {
+    const numeric = ["enrollmentTarget", "durationWeeks"].includes(definition.key);
+    const required = ["condition", "phase"].includes(definition.key);
+    const value = fields[definition.key]?.value ?? "";
+    return `<label>${esc(definition.label)}${required ? ' <span class="required-note">required</span>' : ''}<input name="${esc(definition.key)}" data-study-field="${esc(definition.key)}" type="${numeric ? "number" : "text"}" ${numeric ? 'min="0.01" step="any"' : ''} ${required ? "required" : ""} value="${esc(value)}" placeholder="${required ? "Required to search" : "Leave blank if not known"}"></label>`;
+  }).join("")}</div><p class="intake-note">The endpoint window is the time of its assessment, not necessarily the overall study duration. Missing details stay explicit in the review.</p></fieldset><fieldset><legend>Questions for the agent to investigate</legend><div class="agenda-options">${REVIEW_AGENDA.map((question) => `<label><input type="checkbox" name="review-topic" value="${question.topic}" checked><span>${esc(question.text)}</span></label>`).join("")}</div><label class="custom-question-label">Other questions (optional; one per line)<textarea name="custom-questions" rows="2" placeholder="A specific question for this review"></textarea></label><p class="intake-note">Questions outside the available source tools will be marked as needing a targeted review.</p></fieldset><p class="intake-error" role="alert" hidden></p><button class="btn-primary" type="submit">Search evidence and review</button></form>`);
+  setThinkingStatus("Confirm study details and review questions. Evidence searching has not started.");
   return new Promise((resolve) => {
-    const body = addTimeline("ask", `<div class="tl-input-block"><div class="tl-q">${esc(definition.question)}</div><div class="chip-row">${definition.options.map((option) => `<button class="chip-btn" type="button">${esc(option)}</button>`).join("")}</div><form class="tl-answer-row"><input placeholder="Or type an answer…" aria-label="${esc(definition.label)}"><button class="btn-primary" type="submit">Answer</button></form><button class="tl-skip" type="button">Not sure yet</button></div>`);
-    const finish = (value, unsure) => {
-      body.innerHTML = `<span style="color:var(--mute)">${unsure ? "Carried forward as unspecified." : `<b>Got it:</b> ${esc(value)}`}</span>`;
-      resolve({ value, unsure });
+    const form = body.querySelector("form");
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const selected = [...form.querySelectorAll('[name="review-topic"]:checked')].map((input) => REVIEW_AGENDA.find((question) => question.topic === input.value));
+      const custom = form.elements["custom-questions"].value.split(/\r?\n/).map((text) => text.trim()).filter(Boolean);
+      const error = form.querySelector(".intake-error");
+      if (!selected.length && !custom.length) { error.textContent = "Select or enter at least one review question."; error.hidden = false; return; }
+      if (selected.length + custom.length > 10 || custom.some((text) => text.length > 500)) { error.textContent = "Use at most ten questions, each up to 500 characters."; error.hidden = false; return; }
+      for (const input of form.querySelectorAll("[data-study-field]")) {
+        const key = input.dataset.studyField;
+        const value = input.value.trim();
+        const previous = fields[key];
+        fields[key] = { value: value || null, sourceQuote: previous?.value === value ? previous.sourceQuote : null };
+      }
+      confirmedQuestions = [...selected.map((question) => ({ id: question.topic, ...question })), ...custom.map((text, index) => ({ id: `custom-${index + 1}`, topic: "other", text }))];
+      body.innerHTML = `<div class="scope-confirmed"><b>Review scope confirmed</b><ul>${confirmedQuestions.map((question) => `<li>${esc(question.text)}</li>`).join("")}</ul><p>Unspecified study details will remain explicit limitations.</p></div>`;
+      panel.classList.remove("is-paused");
+      $("workspace").classList.remove("awaiting-scope");
+      panel.classList.add("is-running");
+      panel.querySelector(".thinking-title").textContent = "Thinking…";
+      panel.open = false;
+      renderFields();
+      resolve();
     };
-    body.querySelectorAll(".chip-btn").forEach((button) => { button.onclick = () => finish(button.textContent, false); });
-    body.querySelector("form").onsubmit = (event) => { event.preventDefault(); const value = body.querySelector("input").value.trim(); if (value) finish(value, false); };
-    body.querySelector(".tl-skip").onclick = () => finish("", true);
-    body.querySelector("input").focus({ preventScroll: true });
+    form.querySelector("input").focus({ preventScroll: true });
   });
 }
 
 function conceptFromFields() {
   const get = (key, fallback = "") => fields[key]?.value || fallback;
-  const concept = { condition: get("condition", "unspecified condition"), phase: get("phase", "unspecified phase") };
+  const concept = { condition: get("condition"), phase: get("phase"), reviewQuestions: confirmedQuestions };
   for (const key of ["intervention", "primaryEndpoint", "comparator", "population", "treatmentSetting", "endpointTimeFrame", "endpointAssessmentMethod"]) if (get(key)) concept[key] = get(key);
   for (const key of ["enrollmentTarget", "durationWeeks"]) { const value = Number(get(key)); if (value > 0) concept[key] = value; }
   return concept;
@@ -182,26 +219,14 @@ function citationButtons(ids = []) {
   return ids.map((id) => `<button class="cite-btn" type="button" data-cite="${esc(id)}">${esc(id)}</button>`).join("");
 }
 function median(values) { const sorted = values.filter(Number.isFinite).sort((a, b) => a - b); if (!sorted.length) return null; const mid = Math.floor(sorted.length / 2); return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2; }
-function standardRows(review) {
-  const concept = review.concept;
-  return [
-    ["ICH E8(R1)", "Partial", "Critical-to-quality factors still require explicit review."],
-    ["ICH E9(R1)", "Missing", "Estimand and intercurrent-event strategy are not captured."],
-    ["ICH E10", concept.comparator ? "Partial" : "Missing", "A named comparator does not establish suitability or assay sensitivity."],
-    ["SPIRIT", "Partial", "This is not a completed SPIRIT checklist."],
-  ];
+function standardRows() {
+  return ["ICH E8(R1)", "ICH E9(R1)", "ICH E10", "SPIRIT"].map((standard) => [standard, "Not assessed", "A source-based standards assessment was not performed in this review."]);
 }
-const REVIEWER_QUESTIONS = {
-  Statistician: ["Define the ICH E9(R1) estimand and intercurrent-event strategy.", "Challenge effect size, alpha, power, dropout and multiplicity assumptions."],
-  "Clinical scientist": ["Is the endpoint clinically meaningful for this population?", "Do eligibility choices materially change the population from precedent?"],
-  Regulatory: ["Justify the control group and interpretability under ICH E10.", "Identify critical-to-quality factors under ICH E8(R1)."],
-  Operations: ["Can sites recruit at the required rate?", "Quantify participant and site burden."],
-  "Ethics / DSMB": ["Define safety surveillance and stopping rules.", "Show that burden is proportionate to scientific value."],
-};
-function renderReviewer(role) {
-  document.querySelectorAll("#reviewer-tabs button").forEach((button) => button.classList.toggle("on", button.dataset.role === role));
-  $("reviewer-questions").innerHTML = REVIEWER_QUESTIONS[role].map((question) => `<li>${esc(question)}</li>`).join("");
+
+function supportingSources(ids = []) {
+  return ids.length ? `<details class="answer-sources"><summary>Supporting records (${ids.length})</summary>${citationButtons(ids)}</details>` : "";
 }
+
 function pdfText(value) {
   return String(value ?? "")
     .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
@@ -225,6 +250,7 @@ function createReviewPdf(review) {
   const referencedIds = new Set([
     ...(review.bottomLine.sourceIds ?? []),
     ...review.designChecks.flatMap((check) => check.sourceIds ?? []),
+    ...review.clinicianSummary.questionAnswers.flatMap((item) => item.sourceIds),
     ...(review.findings ?? []).flatMap((finding) => [...finding.evidence, ...finding.contradictoryEvidence].map((ref) => ref.sourceId)),
   ]);
   const sources = review.evidenceLibrary.filter((source) => referencedIds.has(source.id));
@@ -232,7 +258,12 @@ function createReviewPdf(review) {
     { text: "Protocol Design Review", size: 20, bold: true, after: 12 },
     { text: [review.concept.condition, review.concept.phase, review.concept.primaryEndpoint].filter(Boolean).join(" | "), size: 10, after: 14 },
     { text: "SUMMARY", size: 11, bold: true, after: 6 },
-    { text: `${review.bottomLine.text} ${(review.bottomLine.sourceIds ?? []).map((id) => `[${id}]`).join(" ")}`, size: 11, after: 14 },
+    { text: review.clinicianSummary.headline, size: 12, bold: true, after: 6 },
+    { text: review.clinicianSummary.overview, size: 11, after: 10 },
+    { text: "PRIORITIES", size: 11, bold: true, after: 6 },
+    ...review.clinicianSummary.priorities.map((text) => ({ text, size: 10, after: 6 })),
+    { text: "ANSWERS TO REVIEW QUESTIONS", size: 11, bold: true, after: 6 },
+    ...review.clinicianSummary.questionAnswers.flatMap((item) => [{ text: item.question.text, size: 10, bold: true, after: 3 }, { text: `${item.answer} Next: ${item.nextStep} ${item.sourceIds.map((id) => `[${id}]`).join(" ")}`, size: 10, after: 8 }]),
     { text: "DESIGN FINDINGS", size: 11, bold: true, after: 6 },
     ...review.designChecks.flatMap((check) => [
       { text: `${check.choice} - ${check.verdict}`, size: 10, bold: true, after: 3 },
@@ -306,7 +337,13 @@ function renderReview(payload) {
   $("c-scr").textContent = String(trials.length);
   $("run-title").textContent = [review.concept.condition, review.concept.phase, review.concept.primaryEndpoint].filter(Boolean).join(" · ");
 
-  $("rv-bottom").innerHTML = `<div class="bottom-line">${esc(review.bottomLine.text)} ${citationButtons(review.bottomLine.sourceIds)}</div>`;
+  const brief = review.clinicianSummary;
+  $("rv-bottom").innerHTML = `<section class="clinical-summary"><h2>${esc(brief.headline)}</h2><p>${esc(brief.overview)}</p><p class="summary-coverage">${esc(brief.evidenceNote)}</p></section>`;
+  $("rv-priorities").innerHTML = brief.priorities.map((priority) => `<li>${esc(priority)}</li>`).join("");
+  const statusLabels = { "evidence-found": "Reported evidence", "needs-input": "Clarify protocol details", "limited-evidence": "Further review needed", "not-assessed": "Not answered by this search" };
+  $("rv-answers").innerHTML = brief.questionAnswers.map((item) => `<article class="question-answer"><div class="answer-label"><span class="verdict ${item.status === "evidence-found" ? "v-ok" : "v-caution"}">${statusLabels[item.status]}</span></div><h3>${esc(item.question.text)}</h3><p>${esc(item.answer)}</p><p class="answer-next"><b>Next:</b> ${esc(item.nextStep)}</p>${supportingSources(item.sourceIds)}</article>`).join("");
+  $("rv-screening-note").textContent = brief.screeningNote;
+  $("rv-study-details").innerHTML = FIELDS.map((definition) => `<p><b>${esc(definition.label)}:</b> ${esc(review.concept[definition.key] ?? "Not specified")}</p>`).join("");
   $("rv-checks").innerHTML = review.designChecks.map((check) => {
     const label = check.verdict === "supported" ? "Direct precedent" : check.verdict === "caution" ? "Needs review" : "No evidence";
     const className = check.verdict === "supported" ? "v-ok" : check.verdict === "caution" ? "v-caution" : "v-gap";
@@ -314,9 +351,6 @@ function renderReview(payload) {
   }).join("");
   $("rv-actions").innerHTML = (review.designOptions.length ? review.designOptions : ["Review the evidence and remaining gaps with the study team."]).map((action, index) => `<div class="action-card"><div class="ac-label">Action ${index + 1}</div><div class="ac-title">Design decision</div><div class="ac-body">${esc(action)}</div></div>`).join("");
   $("rv-std").innerHTML = standardRows(review).map(([standard, status, text]) => `<tr><td>${standard}</td><td><span class="verdict ${status === "Missing" ? "v-gap" : "v-caution"}">${status}</span></td><td style="color:var(--mute);font-size:13px">${esc(text)}</td></tr>`).join("");
-  $("reviewer-tabs").innerHTML = Object.keys(REVIEWER_QUESTIONS).map((role) => `<button type="button" data-role="${esc(role)}">${esc(role)}</button>`).join("");
-  $("reviewer-tabs").querySelectorAll("button").forEach((button) => { button.onclick = () => renderReviewer(button.dataset.role); });
-  renderReviewer(Object.keys(REVIEWER_QUESTIONS)[0]);
   const conflictIds = [...new Set((review.findings ?? []).flatMap((finding) => finding.contradictoryEvidence.map((ref) => ref.sourceId)))];
   $("rv-contra").innerHTML = conflictIds.length ? `Conflicting retrieved versions require review. ${citationButtons(conflictIds)}` : "No conflicting versions were observed in this run; agreement across all evidence was not established.";
   $("rv-findings").innerHTML = (review.findings ?? []).filter((finding) => finding.scope.aspect === "applicability" || finding.verification.status === "suppressed").map((finding) => `<details class="finding-card"><summary><span class="verdict v-${finding.verification.status === "suppressed" ? "gap" : "caution"}">${esc(finding.claimType)} · ${esc(finding.verification.status)}</span> ${esc(finding.scope.nctId ?? "Evidence gap")}</summary><p>${esc(finding.statement)}</p>${citationButtons([...new Set(finding.evidence.map((ref) => ref.sourceId))])}<ul>${[...finding.applicabilityLimits, ...finding.missingInformation, ...finding.verification.issues].map((text) => `<li>${esc(text)}</li>`).join("")}</ul></details>`).join("");
@@ -344,6 +378,7 @@ function renderReview(payload) {
   syncActivity();
   $("workspace").classList.add("review-mode");
   selectPane("p-review");
+  $("rp-content").scrollTop = 0;
   $("review-panel").classList.remove("empty"); $("rp-empty").hidden = true; $("rp-main").hidden = false; $("rp-main").style.display = "flex";
   document.querySelectorAll("[data-cite]").forEach((button) => { button.onclick = () => highlightEvidence(button.dataset.cite); });
 }
@@ -364,6 +399,8 @@ async function start(text) {
   fields = {};
   thinkingPanel = null;
   activityCount = 0;
+  confirmedQuestions = [];
+  $("workspace").classList.remove("awaiting-scope");
   $("landing").hidden = true; $("workspace").hidden = false; $("workspace").classList.remove("review-mode"); $("log").innerHTML = '<div class="trace-empty" id="trace-empty"><div class="te-icon" aria-hidden="true">ACT</div><div>Agent trace will appear here</div></div>';
   $("c-src").textContent = "0"; $("c-scr").textContent = "0"; $("c-kep").textContent = "0"; $("c-el").textContent = "0.0s";
   $("rp-main").hidden = true; $("rp-empty").hidden = false; $("review-panel").classList.add("empty");
@@ -377,15 +414,10 @@ async function start(text) {
     if (currentRun !== runId) return;
     fields = payload.extraction;
     const found = FIELDS.filter((definition) => fields[definition.key]?.value).length;
-    reading.textContent = `Found ${found} of ${FIELDS.length} study details. Missing items will be asked one at a time.`;
+    reading.textContent = `Extracted ${found} study details. Confirm the review questions and fill any known gaps before searching.`;
     renderFields(); setStage(1);
-    for (const definition of FIELDS.filter((definition) => !definition.optional)) {
-      if (fields[definition.key]?.value) continue;
-      const answer = await ask(definition);
-      if (currentRun !== runId) return;
-      fields[definition.key] = answer.unsure ? { value: null, sourceQuote: null, unsure: true } : { value: answer.value, sourceQuote: null };
-      renderFields();
-    }
+    await confirmReviewScope();
+    if (currentRun !== runId) return;
     setStage(2); addTimeline("think", "The agent is selecting the next evidence tool from the remaining design questions.");
     const result = await runResearch(conceptFromFields());
     if (currentRun !== runId) return;

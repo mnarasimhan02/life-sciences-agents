@@ -303,6 +303,39 @@ details.raw summary { cursor: pointer; }
 .activity-step .tool-box .tool-name { margin-bottom: 0; }
 @keyframes thinking-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .is-running .thinking-indicator { animation: none; } }
+.review-intake h2 { font-size: 18px; margin: 0 0 8px; }
+.review-intake p { margin: 8px 0 14px; color: var(--mute); font-size: 13px; }
+.review-intake fieldset { border: 0; padding: 0; margin: 18px 0; min-width: 0; }
+.review-intake legend { font-weight: 600; margin-bottom: 10px; font-size: 14px; }
+.intake-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.intake-grid label, .custom-question-label { display: block; font-size: 12px; font-weight: 500; }
+.intake-grid input, .custom-question-label textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; border: 1px solid var(--border); border-radius: 7px; padding: 9px; background: var(--surface); color: var(--ink); font: inherit; }
+.intake-grid input:focus, .custom-question-label textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.required-note { color: var(--faint); font-size: 10px; font-weight: 400; }
+.agenda-options { display: grid; gap: 10px; margin-bottom: 14px; }
+.agenda-options label { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; }
+.agenda-options input { margin-top: 3px; accent-color: var(--accent); }
+.review-intake .intake-note { font-size: 11px; }
+.review-intake .intake-error { color: var(--red); }
+.is-paused .thinking-indicator { border-color: var(--amber); }
+.scope-confirmed ul { padding-left: 18px; }
+.clinical-summary { margin-bottom: 16px; }
+.clinical-summary h2 { font-size: 22px; line-height: 1.3; margin: 8px 0 12px; letter-spacing: -.02em; }
+.clinical-summary p { font-size: 14px; line-height: 1.65; margin: 8px 0; }
+.clinical-summary .summary-coverage { color: var(--mute); font-size: 12px; }
+.review-priorities { border-left: 3px solid var(--accent); padding: 12px 16px; background: var(--accent-bg); border-radius: 0 8px 8px 0; margin: 18px 0 24px; }
+.review-priorities h3 { font-size: 14px; margin-bottom: 8px; }
+.review-priorities ul, .review-limits { padding-left: 18px; font-size: 13px; line-height: 1.7; }
+.question-answer { border-top: 1px solid var(--border); padding: 16px 0; }
+.question-answer h3 { font-size: 15px; line-height: 1.5; margin: 7px 0; }
+.question-answer p { font-size: 13px; line-height: 1.65; margin: 7px 0; }
+.answer-next { color: var(--mute); }
+.answer-sources { margin-top: 8px; font-size: 12px; }
+.answer-sources summary, .review-detail > summary { color: var(--accent); cursor: pointer; }
+.review-detail { margin: 20px 0; padding: 12px 0; border-top: 1px solid var(--border); }
+.review-detail > summary { font-size: 13px; font-weight: 600; }
+@media(max-width:700px) { .intake-grid { grid-template-columns: 1fr; } #workspace.review-mode #rail { display: none; } }
+#workspace.awaiting-scope .stage-item.active .si { animation: none; border-top-color: currentColor; }
 </style>
 </head>
 <body>
@@ -384,9 +417,9 @@ details.raw summary { cursor: pointer; }
     <div class="rail-section">
       <div class="rail-label">Coverage</div>
       <div class="counter-grid">
-        <div class="counter-cell"><div class="cv" id="c-src">0</div><div class="ck">sources</div></div>
-        <div class="counter-cell"><div class="cv" id="c-scr">0</div><div class="ck">screened</div></div>
-        <div class="counter-cell"><div class="cv" id="c-kep">0</div><div class="ck">kept</div></div>
+        <div class="counter-cell"><div class="cv" id="c-src">0</div><div class="ck">searches</div></div>
+        <div class="counter-cell"><div class="cv" id="c-scr">0</div><div class="ck">candidate records</div></div>
+        <div class="counter-cell"><div class="cv" id="c-kep">0</div><div class="ck">auto-included</div></div>
         <div class="counter-cell"><div class="cv" id="c-el">0.0s</div><div class="ck">elapsed</div></div>
       </div>
     </div>
@@ -420,41 +453,26 @@ details.raw summary { cursor: pointer; }
 
         <!-- REVIEW PANE -->
         <div class="rp-pane on" id="p-review">
+          <div class="rp-h">Review summary</div>
           <div id="rv-bottom"></div>
-          <div class="rp-h">Structured findings</div>
-          <p id="rv-verification" class="finding-note"></p>
-          <div id="rv-findings"></div>
-          <div class="rp-h">Design check</div>
-          <table class="dc-table">
-            <thead><tr><th>Choice</th><th>Verdict</th><th>Finding</th></tr></thead>
-            <tbody id="rv-checks"></tbody>
-          </table>
-          <div style="margin-top:20px">
-            <div class="rp-h" style="margin-bottom:12px">What to do next</div>
-            <div class="action-cards" id="rv-actions"></div>
-          </div>
-          <div style="margin-top:20px">
-            <div class="rp-h">Standards</div>
-            <table class="std-table" id="rv-std"></table>
-          </div>
-          <div style="margin-top:20px">
-            <div class="rp-h">Reviewer's questions</div>
-            <div class="reviewer-tabs" id="reviewer-tabs"></div>
-            <ul style="padding-left:18px;font-size:13.5px;color:var(--mute);line-height:1.8" id="reviewer-questions"></ul>
-          </div>
-          <div style="margin-top:20px">
-            <div class="rp-h">Exploratory sample size <span>editable assumptions</span></div>
-            <div class="calc-grid"><label>Null rate<input id="p0" type="number" value=".20" step=".01"></label><label>Target rate<input id="p1" type="number" value=".35" step=".01"></label><label>Two-sided alpha<input id="alpha" type="number" value=".05" step=".001"></label><label>Power<input id="power" type="number" value=".80" step=".01"></label></div>
-            <button id="calc-btn" style="margin-top:8px">Calculate</button><output class="calc-result" id="calc-result">Normal approximation only; requires statistician validation.</output>
-          </div>
-          <div style="margin-top:20px">
-            <div class="rp-h">Contradictions</div>
-            <div class="contra" id="rv-contra"></div>
-          </div>
-          <div style="margin-top:20px">
-            <div class="rp-h">Limits of this review</div>
-            <ul style="padding-left:18px;font-size:13.5px;color:var(--mute);line-height:1.8" id="rv-limits"></ul>
-          </div>
+          <section class="review-priorities"><h3>Priorities before finalising the design</h3><ul id="rv-priorities"></ul></section>
+          <div class="rp-h">Answers to your review questions</div>
+          <div id="rv-answers"></div>
+          <p class="finding-note" id="rv-screening-note"></p>
+          <details class="review-detail"><summary>Study details supplied</summary><div id="rv-study-details"></div></details>
+          <details class="review-detail"><summary>Design details, next steps and evidence limitations</summary>
+            <div class="rp-h">Design checks</div>
+            <table class="dc-table"><thead><tr><th>Choice</th><th>Verdict</th><th>Finding</th></tr></thead><tbody id="rv-checks"></tbody></table>
+            <div class="rp-h">Further review actions</div><div class="action-cards" id="rv-actions"></div>
+            <div class="rp-h">Source conflicts</div><div class="contra" id="rv-contra"></div>
+            <div class="rp-h">Limits of this review</div><ul class="review-limits" id="rv-limits"></ul>
+            <div class="rp-h">Standards review</div><table class="std-table" id="rv-std"></table>
+          </details>
+          <details class="review-detail"><summary>Exploratory statistical assumptions</summary>
+            <p class="finding-note">This utility is not a sample-size recommendation for the proposed protocol.</p>
+            <div class="calc-grid"><label>Null rate<input id="p0" type="number" placeholder="p0" step=".01"></label><label>Target rate<input id="p1" type="number" placeholder="p1" step=".01"></label><label>Two-sided alpha<input id="alpha" type="number" placeholder="alpha" step=".001"></label><label>Power<input id="power" type="number" placeholder="power" step=".01"></label></div>
+            <button id="calc-btn" style="margin-top:8px">Calculate</button><output class="calc-result" id="calc-result">Enter assumptions for an exploratory calculation; statistician validation is required.</output>
+          </details>
         </div>
 
         <!-- BENCHMARK PANE -->
@@ -473,6 +491,9 @@ details.raw summary { cursor: pointer; }
         <div class="rp-pane" id="p-evidence">
           <div class="ev-banner" id="ev-banner"></div>
           <div id="ev-list"></div>
+          <details class="review-detail"><summary>Technical claim verification</summary>
+            <p id="rv-verification" class="finding-note"></p><div id="rv-findings"></div>
+          </details>
         </div>
 
         <!-- SEARCH FLOW PANE -->

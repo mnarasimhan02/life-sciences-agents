@@ -14,6 +14,7 @@ test("model extraction through live evidence review returns cited user-facing da
   assert.match(String(extraction.primaryEndpoint.value), /progression-free survival/i);
 
   const concept = {
+    reviewQuestions: [{ id: "endpoint-review", topic: "endpoint" as const, text: "What endpoint evidence is available?" }],
     condition: String(extraction.condition.value),
     phase: String(extraction.phase.value),
     intervention: String(extraction.intervention.value),
@@ -24,6 +25,8 @@ test("model extraction through live evidence review returns cited user-facing da
   };
   const result = await new SdkProtocolDesignAgent().review(concept);
   assert.equal(result.review.status, "complete");
+  assert.equal(result.review.clinicianSummary.questionAnswers.length, 1);
+  assert.equal(result.review.clinicianSummary.questionAnswers[0]?.question.text, concept.reviewQuestions[0]?.text);
   assert.ok(result.review.candidateTrials.length > 0);
   assert.ok(result.review.evidenceLibrary.length > 0);
   assert.ok(result.review.evidenceLibrary.every((source) => /^https:\/\//.test(source.url)));
