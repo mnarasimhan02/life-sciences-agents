@@ -276,6 +276,33 @@ details.raw summary { cursor: pointer; }
 .finding-card ul { padding-left: 18px; color: var(--mute); }
 .finding-note { font-size: 12px; color: var(--mute); margin-bottom: 10px; }
 .ev-card blockquote { max-height: 220px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* One expandable investigation, with compact nested activity. */
+.thinking-group { margin: 0 0 20px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.thinking-summary { display: flex; align-items: center; gap: 12px; padding: 16px; cursor: pointer; list-style: none; }
+.thinking-summary::-webkit-details-marker { display: none; }
+.thinking-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
+.thinking-indicator { width: 16px; height: 16px; flex: none; border: 2px solid var(--border); border-top-color: var(--purple); border-radius: 50%; }
+.is-running .thinking-indicator { animation: thinking-spin 1s linear infinite; }
+.is-complete .thinking-indicator { border-color: var(--green); background: var(--green); box-shadow: inset 0 0 0 4px var(--surface); }
+.is-stopped .thinking-indicator { border-color: var(--amber); }
+.thinking-heading { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.thinking-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.thinking-status { font-size: 12px; color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5; }
+.thinking-meta { display: flex; flex-direction: column; gap: 4px; flex: none; align-items: flex-end; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+.thinking-chevron { color: var(--mute); transition: transform .15s; }
+.thinking-group[open] .thinking-chevron { transform: rotate(180deg); }
+.thinking-content { padding: 0 16px 12px; border-top: 1px solid var(--border); }
+.thinking-note { margin: 10px 0 14px; font-size: 11px; color: var(--faint); }
+.thinking-steps { list-style: none; margin: 0; padding: 0; }
+.activity-step { position: relative; display: flex; gap: 10px; padding: 0 0 14px; }
+.activity-step:not(:last-child)::before { content: ''; position: absolute; left: 7px; top: 18px; bottom: 2px; width: 1px; background: var(--border); }
+.activity-step-icon { flex: none; width: 16px; padding-top: 2px; text-align: center; font-size: 10px; color: var(--faint); }
+.activity-step .tl-body { min-width: 0; flex: 1; font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.activity-step-label { display: block; font-size: 10px; font-weight: 600; color: var(--mute); margin-bottom: 2px; }
+.activity-step .tool-box { padding: 7px 9px; font-size: 11px; margin-top: 5px; max-height: 240px; overflow: auto; }
+.activity-step .tool-box .tool-name { margin-bottom: 0; }
+@keyframes thinking-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .is-running .thinking-indicator { animation: none; } }
 </style>
 </head>
 <body>

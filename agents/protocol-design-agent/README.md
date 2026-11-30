@@ -280,3 +280,12 @@ exercise the real SDK tool loop without claiming live model performance.
 
 Registry searches are bounded to one page of at most 50 records per search mode.
 Coverage is not exhaustive, and negative findings apply only to the retained set.
+
+## Investigation display
+
+Each run appears in one expandable Thinking panel. Searches, tool observations,
+replanning and field verification are nested inside it. The collapsed header
+shows the current activity, elapsed time and observed update count; successful
+completion collapses the panel, and interruptions keep it open. Clarification
+inputs open within the same panel. Activity contains concise public execution
+events and tool results, not private model chain-of-thought.

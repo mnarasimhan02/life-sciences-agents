@@ -17,7 +17,6 @@ const FIELDS = [
 ];
 const STAGES = ["Read description", "Clarify details", "Search sources", "Verify claims", "Review ready"];
 const ICON = { you: "↑", read: "◎", ask: "?", think: "⟳", tool: "▶", obs: "●", rep: "↺", done: "✓" };
-const LABEL = { you: "You", read: "Reading", ask: "Clarifying", think: "Thinking", tool: "Tool call", obs: "Observation", rep: "Replanning", done: "Complete" };
 
 let fields = {};
 let originalText = "";
@@ -25,6 +24,8 @@ let runId = 0;
 let timer;
 let startedAt = 0;
 let lastPayload = null;
+let thinkingPanel = null;
+let activityCount = 0;
 
 function setStage(active) {
   $("stage-list").innerHTML = STAGES.map((label, index) => {
@@ -47,20 +48,66 @@ function renderFields(askingKey = null) {
   }).join("");
 }
 
+function ensureThinkingPanel() {
+  if (thinkingPanel) return thinkingPanel;
+  thinkingPanel = document.createElement("details");
+  thinkingPanel.className = "thinking-group is-running";
+  thinkingPanel.innerHTML = `<summary class="thinking-summary"><span class="thinking-indicator" aria-hidden="true"></span><span class="thinking-heading"><span class="thinking-title">Thinking…</span><span class="thinking-status" role="status" aria-live="polite">Reading the study design</span></span><span class="thinking-meta"><span class="thinking-duration">0.0s</span><span class="thinking-count">0 updates</span></span><span class="thinking-chevron" aria-hidden="true">⌄</span></summary><div class="thinking-content"><p class="thinking-note">Research activity, source results and verification checks.</p><ol class="thinking-steps"></ol></div>`;
+  $("log").appendChild(thinkingPanel);
+  return thinkingPanel;
+}
+
+function setThinkingStatus(message) {
+  if (thinkingPanel) thinkingPanel.querySelector(".thinking-status").textContent = message;
+}
+
+function syncActivity() {
+  $("activity-log").innerHTML = $("log").innerHTML;
+  $("activity-log").querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+}
+
+function finishThinking(complete, message) {
+  if (!thinkingPanel) return;
+  thinkingPanel.classList.remove("is-running");
+  thinkingPanel.classList.add(complete ? "is-complete" : "is-stopped");
+  thinkingPanel.querySelector(".thinking-title").textContent = complete ? "Review complete" : "Review stopped";
+  thinkingPanel.querySelector(".thinking-duration").textContent = `${((performance.now() - startedAt) / 1000).toFixed(1)}s`;
+  setThinkingStatus(complete ? "Evidence, findings and remaining gaps are ready to inspect." : message || "Open the activity to inspect the interruption.");
+  thinkingPanel.open = !complete;
+  syncActivity();
+}
+
 function addTimeline(kind, html) {
   $("trace-empty").style.display = "none";
-  const item = document.createElement("div");
-  item.className = `tl n-${kind} anim`;
-  item.innerHTML = `<div class="tl-node">${ICON[kind]}</div><div class="tl-label">${LABEL[kind]}</div><div class="tl-body">${html}</div>`;
-  $("log").appendChild(item);
-  item.scrollIntoView({ block: "end", behavior: "smooth" });
+  const item = document.createElement(kind === "you" ? "div" : "li");
+  if (kind === "you") {
+    item.className = "tl n-you anim";
+    item.innerHTML = `<div class="tl-node">${ICON.you}</div><div class="tl-label">You</div><div class="tl-body">${html}</div>`;
+    $("log").appendChild(item);
+  } else {
+    const panel = ensureThinkingPanel();
+    item.className = `activity-step n-${kind}`;
+    item.innerHTML = `<span class="activity-step-icon" aria-hidden="true">${ICON[kind]}</span><div class="tl-body">${html}</div>`;
+    panel.querySelector(".thinking-steps").appendChild(item);
+    activityCount += 1;
+    panel.querySelector(".thinking-count").textContent = `${activityCount} ${activityCount === 1 ? "update" : "updates"}`;
+    if (kind === "ask") {
+      panel.open = true;
+      setThinkingStatus("Waiting for a study detail");
+      item.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }
   return item.querySelector(".tl-body");
 }
 
 function startClock() {
   clearInterval(timer);
   startedAt = performance.now();
-  timer = setInterval(() => { $("c-el").textContent = `${((performance.now() - startedAt) / 1000).toFixed(1)}s`; }, 100);
+  timer = setInterval(() => {
+    const elapsed = `${((performance.now() - startedAt) / 1000).toFixed(1)}s`;
+    $("c-el").textContent = elapsed;
+    if (thinkingPanel) thinkingPanel.querySelector(".thinking-duration").textContent = elapsed;
+  }, 100);
 }
 function stopClock() { clearInterval(timer); }
 
@@ -97,7 +144,8 @@ function traceEvent(event) {
   };
   const [kind, label] = mapping[event.type] ?? ["think", event.type];
   const details = event.data ? `<details class="raw"><summary>Structured details</summary><div class="tool-box">${esc(JSON.stringify(event.data, null, 2))}</div></details>` : "";
-  addTimeline(kind, `<b>${esc(label)}</b><br>${esc(event.message)}${event.tool ? `<div class="tool-box"><span class="tool-name">${esc(event.tool)}</span></div>` : ""}${details}`);
+  addTimeline(kind, `<span class="activity-step-label">${esc(label)}</span>${esc(event.message)}${event.tool ? `<div class="tool-box"><span class="tool-name">${esc(event.tool)}</span></div>` : ""}${details}`);
+  setThinkingStatus(event.message);
   if (event.type === "tool-completed") {
     const count = event.data?.trialCount || event.data?.literatureCount || 0;
     $("c-src").textContent = String(Number($("c-src").textContent) + 1);
@@ -293,7 +341,7 @@ function renderReview(payload) {
   $("sf-note").textContent = "Counts come from this run. No deduplication or exclusion count is claimed unless the execution trace records it.";
 
   review.trace.filter((event) => ["applicability-screened", "verification-completed"].includes(event.type)).forEach(traceEvent);
-  $("activity-log").innerHTML = $("log").innerHTML;
+  syncActivity();
   $("workspace").classList.add("review-mode");
   selectPane("p-review");
   $("review-panel").classList.remove("empty"); $("rp-empty").hidden = true; $("rp-main").hidden = false; $("rp-main").style.display = "flex";
@@ -314,6 +362,8 @@ async function start(text) {
   const currentRun = ++runId;
   originalText = text;
   fields = {};
+  thinkingPanel = null;
+  activityCount = 0;
   $("landing").hidden = true; $("workspace").hidden = false; $("workspace").classList.remove("review-mode"); $("log").innerHTML = '<div class="trace-empty" id="trace-empty"><div class="te-icon" aria-hidden="true">ACT</div><div>Agent trace will appear here</div></div>';
   $("c-src").textContent = "0"; $("c-scr").textContent = "0"; $("c-kep").textContent = "0"; $("c-el").textContent = "0.0s";
   $("rp-main").hidden = true; $("rp-empty").hidden = false; $("review-panel").classList.add("empty");
@@ -339,10 +389,13 @@ async function start(text) {
     setStage(2); addTimeline("think", "The agent is selecting the next evidence tool from the remaining design questions.");
     const result = await runResearch(conceptFromFields());
     if (currentRun !== runId) return;
-    setStage(3); addTimeline("done", "Evidence collection is complete. The structured review is ready in the right panel.");
-    renderReview(result); setStage(4); stopClock();
+    const complete = result.review.status === "complete";
+    setStage(3); addTimeline(complete ? "done" : "rep", complete ? "The structured review and evidence trail are ready." : "The investigation stopped; available evidence and gaps remain reviewable.");
+    renderReview(result); setStage(complete ? 4 : 3); stopClock();
+    finishThinking(complete, result.review.stopReason);
   } catch (error) {
     stopClock(); addTimeline("rep", `<span style="color:var(--red)">${esc(error.message)}</span>`);
+    finishThinking(false, error.message);
   }
 }
 
