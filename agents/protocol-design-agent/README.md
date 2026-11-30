@@ -17,6 +17,37 @@ Given a study concept, synopsis, or protocol excerpt, the application:
 
 Current live sources are ClinicalTrials.gov API v2 and PubMed E-utilities. EU CTIS, FDA, EMA, and ICH integrations are identified as planned and are not counted as searched.
 
+## High-level architecture
+
+```mermaid
+flowchart TD
+    A[Study concept or protocol excerpt] --> B[Extract stated study details]
+    B --> C[Reviewer confirms details and questions]
+    C --> D[Bounded agent investigation]
+    D --> E[Search ClinicalTrials.gov and PubMed]
+    E --> F[Retain records, passages, queries and retrieval times]
+    F --> G[Screen study applicability and verify source fields]
+    G --> H{Evidence paths resolved or limit reached?}
+    H -- More research needed --> D
+    H -- Ready or stopped --> I[Summary, question answers and explicit gaps]
+    I --> J[Reviewer inspects cited evidence and exports PDF]
+```
+
+The browser collects the review scope; the Node server keeps the model key and
+runs the OpenAI Agents SDK tool loop. Questions are confirmed before evidence
+search. Sparse results or failures can trigger another bounded search. Shared
+state retains inputs, source observations, decisions, gaps and execution budgets.
+The verification layer screens applicability and checks retained source fields;
+it does not establish clinical suitability or semantic entailment of all prose.
+The reviewer receives a summary first, followed by answers, next steps and cited
+evidence. Search completion can still leave unanswered questions.
+
+The web runtime uses `src/sdk-agent.ts`; `src/agent.ts` supplies the deterministic
+CLI/evaluation planner. Both use the shared evidence, comparison and analysis
+modules. The browser's presentation layer translates source fields into readable
+labels while preserving the underlying audit record. Run state is in memory;
+resumable execution is not implemented.
+
 ## Comparator applicability and claim verification
 
 A registry hit is a **candidate**, not automatically a comparable trial. The
@@ -165,6 +196,7 @@ It uses the same public ClinicalTrials.gov and PubMed tools but is not the hoste
 npm run typecheck
 npm test
 npm run eval -- evals/latest-results.json
+npm run eval:reviewer -- evals/reviewer-latest-results.json
 npm run benchmark:check
 ```
 
@@ -335,3 +367,20 @@ and CLI output for engineering audit. Presentation does not change evidence
 values or convert an uncertain comparison into a supported finding.
 
 PDF reports contain the review summary, answers, limitations and cited source references. Full study criteria remain accessible from Evidence and the original source links.
+
+### Evaluation tracking
+
+| Suite | Tracks | Report |
+| --- | --- | --- |
+| Agent engineering | Adaptive search, evidence gaps, provenance, contradictions and budgets | [Latest engineering run](evals/latest-results.json) |
+| Reviewer experience | Completed indicators, readable evidence, preserved clinical symbols, missing values, safe failure messages, publication counts, scope-before-search and summary ordering | [Latest reviewer run](evals/reviewer-latest-results.json) |
+| Frozen-source replay | Ten public-record-derived development cases and source integrity | [Replay results](evals/benchmark/last-replay.json) |
+
+The reviewer suite has nine scenarios: seven execute presentation behavior and
+two inspect client/HTML workflow contracts. It is not a full browser test. Each
+run records individual pass/fail outcomes, timestamp, Node version and a SHA-256
+of the evaluated files. CI runs all three suites and uploads JSON artifacts for
+per-run comparison; a failure blocks the verification job. Reports are snapshots,
+not a longitudinal performance dashboard. See [evaluation details](evals/README.md)
+and [recorded validation](evals/RESULTS.md). No clinical accuracy or expert
+citation-entailment score is available; expert adjudication remains pending.

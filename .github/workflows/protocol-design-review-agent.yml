@@ -43,6 +43,9 @@ jobs:
       - name: Run engineering evaluations
         run: npm run eval -- evals/latest-results.json
 
+      - name: Evaluate reviewer experience
+        run: npm run eval:reviewer -- evals/reviewer-latest-results.json
+
       - name: Replay frozen public-record cases
         run: npm run benchmark:check -- evals/benchmark-results
 
@@ -53,4 +56,5 @@ jobs:
           name: protocol-engineering-evals
           path: |
             agents/protocol-design-agent/evals/latest-results.json
+            agents/protocol-design-agent/evals/reviewer-latest-results.json
             agents/protocol-design-agent/evals/benchmark-results/summary.json

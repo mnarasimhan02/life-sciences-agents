@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "suite": "reviewer-experience-v1",
+  "clinicalValidation": false,
+  "browserE2E": false,
+  "runAt": "2026-11-30T16:00:17.481Z",
+  "node": "v26.13.1",
+  "commit": null,
+  "sourceSha256": "6fe60938332df8aa516702f8ef11675067a0e4263d918ce153538196ab1053ae",
+  "casesAttempted": 9,
+  "casesPassed": 9,
+  "results": [
+    {
+      "id": "completed-review-has-no-active-spinner",
+      "kind": "behavior",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "finished-progress-removes-running-state",
+      "kind": "behavior",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "evidence-is-readable-with-audit-input-unchanged",
+      "kind": "behavior",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "missing-is-distinct-from-zero-and-false",
+      "kind": "behavior",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "clinical-operators-and-negation-survive-cleanup",
+      "kind": "behavior",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "source-failures-do-not-expose-service-details",
+      "kind": "behavior",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "literature-progress-counts-publications",
+      "kind": "behavior",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "question-confirmation-precedes-search-call",
+      "kind": "source-contract",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "summary-and-answers-precede-design-detail",
+      "kind": "source-contract",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

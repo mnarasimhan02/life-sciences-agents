@@ -1,5 +1,18 @@
 # Recorded validation
 
+## README architecture and reviewer evaluations — November 30, 2026
+
+- High-level architecture is documented inline in the agent README.
+- New reviewer-experience suite: 9 / 9 passed (7 behavior checks, 2 source contracts).
+- Agent engineering suite: 13 / 13 passed.
+- Frozen public-record replay: 10 / 10 passed; expert adjudication remains pending.
+- Regression tests: 46 passed, 2 opt-in live checks skipped. Typecheck passed.
+- [Reviewer report](reviewer-latest-results.json) records individual outcomes and
+  evaluated-file hashes. GitHub Actions runs the suite and retains each report.
+- No live model/API run or full browser test was performed for this documentation
+  and evaluation change. These results measure engineering contracts, not clinical
+  accuracy, semantic citation entailment or superiority over another workflow.
+
 ## Reviewer-facing presentation update — November 30, 2026
 
 - Typecheck and JavaScript syntax checks passed.

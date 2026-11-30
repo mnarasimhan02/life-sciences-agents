@@ -14,7 +14,8 @@
     "test:e2e:model": "RUN_MODEL_E2E=1 node --experimental-strip-types --test tests/model-e2e.test.ts",
     "typecheck": "tsc --noEmit",
     "eval": "node --experimental-strip-types evals/run.ts",
-    "benchmark:check": "node --experimental-strip-types evals/benchmark/run.ts"
+    "benchmark:check": "node --experimental-strip-types evals/benchmark/run.ts",
+    "eval:reviewer": "node --experimental-strip-types evals/reviewer-experience.ts"
   },
   "devDependencies": {
     "@types/node": "^22.19.19",

@@ -46,3 +46,27 @@ from the fully synthetic engineering fixtures in `run.ts`. Run
 `npm run benchmark:check` to validate hashes and replay scenarios offline.
 All expert labels remain pending. The ten passing engineering contracts are not
 clinical accuracy or citation-entailment results.
+
+## Reviewer-experience regression evaluations
+
+```bash
+npm run eval:reviewer -- evals/reviewer-latest-results.json
+```
+
+Nine synthetic scenarios track seven executable presentation behaviors and two
+source contracts. Behaviors cover static completed-stage checkmarks, stopping
+progress animation for completed/interrupted runs, readable source facts without
+mutating audit inputs, missing versus zero/false values, clinical operators and
+negation, safe source-failure messages, and literature counts. Source contracts
+check confirmation-before-search and summary/answers-before-detail ordering.
+These two checks inspect code/HTML and cannot prove end-to-end browser behavior.
+The behavior harness executes the production progress functions in an isolated
+Node VM with a minimal DOM substitute; it does not measure rendered CSS or layout.
+
+The JSON report records case IDs, check kind, pass/fail, errors, run timestamp,
+Node version, CI commit when available, and a hash of the evaluated client,
+HTML, formatter and runner. This is not a latency benchmark. CI retains a report per workflow run. Compare stable case IDs
+across artifacts to track regressions. To add coverage, add a uniquely named case
+and rerun the suite; do not update results without executing it. All nine checks
+must pass. No API key, network, clinical gold labels or fabricated source evidence
+is required. This suite provides no clinical performance metric.

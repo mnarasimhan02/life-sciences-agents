@@ -93,6 +93,8 @@ Reviews a structured study concept against public trial and literature evidence,
 
 **Runnable implementation:** [agents/protocol-design-agent](agents/protocol-design-agent)
 
+**Architecture:** [high-level review flow](agents/protocol-design-agent/README.md#high-level-architecture) · **Reviewer evaluations:** [scope and tracking](agents/protocol-design-agent/README.md#evaluation-tracking)
+
 **Executable evaluation:** run `npm run eval` from the agent directory · [measured results](agents/protocol-design-agent/evals/RESULTS.md)
 
 **Release readiness:** [launch checklist](agents/protocol-design-agent/LAUNCH_CHECKLIST.md) · [evaluation plan](agents/protocol-design-agent/evals/EVALUATION_PLAN.md)
