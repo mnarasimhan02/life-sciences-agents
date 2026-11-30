@@ -187,6 +187,11 @@ export class Session {
         verifySource(source);
         if (source.kind !== "current" || source.nctId !== s.nctId)
           throw new Error("Study identity mismatch.");
+        if (source.retrievalMode === "browser-capture")
+          addGap(
+            s,
+            "Historical evidence uses records captured from the registry’s public history pages. Direct history downloads were unavailable; check the source dates and linked records before relying on the comparison.",
+          );
         s.sources.push(source);
       }
       if (action === "history") {
@@ -197,6 +202,11 @@ export class Session {
         verifySource(source);
         if (source.kind !== "history-index" || source.nctId !== s.nctId)
           throw new Error("History identity mismatch.");
+        if (source.retrievalMode === "browser-capture")
+          addGap(
+            s,
+            "Historical evidence uses records captured from the registry’s public history pages. Direct history downloads were unavailable; check the source dates and linked records before relying on the comparison.",
+          );
         s.sources.push(source);
         s.versions = parseVersions(source.payload);
         try {
@@ -212,7 +222,7 @@ export class Session {
         }
         this.trace(
           "observation",
-          `${s.versions.length} historical versions were listed.${s.selected.length ? ` Selected versions ${s.selected[0]!.version} and ${s.selected[1]!.version}.` : ""}`,
+          `${s.versions.length} historical versions were listed.${s.selected.length ? ` Selected versions ${s.selected[0]!.version + 1} and ${s.selected[1]!.version + 1}.` : ""}`,
         );
       }
       if (action === "read-before" || action === "read-after") {
@@ -228,6 +238,11 @@ export class Session {
           source.version !== selected.version
         )
           throw new Error("Source identity mismatch.");
+        if (source.retrievalMode === "browser-capture")
+          addGap(
+            s,
+            "Historical evidence uses records captured from the registry’s public history pages. Direct history downloads were unavailable; check the source dates and linked records before relying on the comparison.",
+          );
         s.sources.push(source);
       }
       if (action === "compare") {
@@ -261,7 +276,8 @@ export class Session {
               : "One of the selected historical records could not be verified. A complete before-and-after comparison is unavailable.";
       addGap(s, gap);
       this.trace("limitation", gap);
-      if (["current", "history", "search"].includes(action)) s.terminal = true;
+      if (["current", "history", "search", "compare"].includes(action))
+        s.terminal = true;
       return { ok: false, limitation: gap, next: this.next() };
     }
   }
@@ -304,9 +320,14 @@ export function reportFor(state: State): Report {
       state,
       "This is a net comparison of two registry versions. Intermediate changes or reversions are not enumerated, and the full protocol and amendment rationale were not reviewed.",
     );
+  if (state.scope.mode === "date-range")
+    addGap(
+      state,
+      "Comparison boundaries use registry submission dates. The date a version became publicly available has not been established by this comparison.",
+    );
   const scopeNote =
     state.selected.length === 2
-      ? `Compared registry version ${state.selected[0]!.version} (${state.selected[0]!.date ?? "date unavailable"}) with version ${state.selected[1]!.version} (${state.selected[1]!.date ?? "date unavailable"}).${state.scope.mode === "date-range" ? " Versions were selected at or before your requested dates." : ""}`
+      ? `Compared registry version ${state.selected[0]!.version + 1} (${state.selected[0]!.date ?? "date unavailable"}) with version ${state.selected[1]!.version + 1} (${state.selected[1]!.date ?? "date unavailable"}).${state.scope.mode === "date-range" ? " Versions were selected by submission date at or before your requested dates." : ""}`
       : state.scope.mode === "latest-two"
         ? "Requested scope: the two latest listed historical versions."
         : state.scope.mode === "date-range"

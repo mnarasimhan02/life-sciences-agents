@@ -3,12 +3,12 @@
   "suite": "registry-change-engineering-v1",
   "clinicalValidation": false,
   "fixtureType": "synthetic",
-  "runAt": "2026-11-30T16:49:36.569Z",
+  "runAt": "2026-11-30T21:25:27.462Z",
   "node": "v26.13.1",
   "commit": null,
-  "sourceSha256": "5d189016c90d0c9d42ed503adf5f6e179da16d4d13f03e1693b843b3b8f47699",
-  "casesAttempted": 22,
-  "casesPassed": 22,
+  "sourceSha256": "bf09c3dcd289d2d74511ea4589f41fd20a9721bd53747241c868e6ab9d4cfec8",
+  "casesAttempted": 25,
+  "casesPassed": 25,
   "results": [
     {
       "id": "verified-field-difference-with-two-source-references",
@@ -117,6 +117,21 @@
     },
     {
       "id": "ending-date-goals-are-not-silently-interpreted-as-start-dates",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "nested-history-and-zero-based-version-contract",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "captured-fields-retain-source-passages-and-clinical-operators",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "capture-version-date-and-url-must-match",
       "passed": true,
       "error": null
     }

@@ -21,32 +21,47 @@ actions and observations, not private chain-of-thought. The indicator stops for
 completed, limited, failed and cancelled runs. Developer fields and source paths
 are retained in the downloadable evidence record rather than the normal review.
 
-## Try a real study
+## Try the working historical example
 
-Click **Try a real study** in the app, then **Review changes**. This loads:
+Click **Try a real study**, then **Review changes**:
 
-> Review registry changes for NCT02569398
+> Review registry changes for NCT02142738
 
-This is the [atabecestat Alzheimer’s prevention study](https://clinicaltrials.gov/study/NCT02569398)
-whose current record was verified in the recorded live run. The button loads only
-a goal; the agent retrieves evidence afresh. No result is preloaded. If registry
-history remains inaccessible, expect current study details and an explicit
-limitation rather than a historical change claim.
+This is [KEYNOTE-024](https://clinicaltrials.gov/study/NCT02142738?tab=history),
+a pembrolizumab lung cancer study. On November 30, 2026, its public history table
+listed 49 versions. We captured the actual displayed records for versions 1
+(2014-05-16), 48 (2021-06-08) and 49 (2022-05-17) through the normal public browser
+interface. No history values were invented or embedded in production code.
 
-### Help and the example flow
+The recorded model-directed comparison of versions 1 and 49 completed with nine
+reported field differences, including enrollment from 300 estimated to 305 actual.
+These are observations from that run, not clinical performance metrics.
 
-The header **Help** button explains the full flow: load the real study, choose
-scope, start the investigation, inspect the summary and source-backed differences,
-then download the brief or evidence record. **Load the real example** closes Help
-and fills the goal without starting a paid model run. Help includes actual goal
-examples, reporting-gap explanations and the observed unavailable-history outcome.
+To reproduce the working example from a clean checkout, explicitly restore the
+[captured primary-source evidence](evals/keynote-history-capture.json):
+
+```bash
+npm run evidence:restore -- evals/keynote-history-capture.json
+```
+
+The restore checks the current live record against the capture's fingerprint and
+retains original capture dates. If that check fails, refresh the browser capture;
+do not edit the fingerprint to force a match. The app does not silently load this
+report or use synthetic fixtures as evidence. This machine's source cache is
+already populated. The three retained pages support the default first/latest and
+latest-two scopes; other date ranges may require additional captured versions.
+
+The **Help** panel explains the exact example flow and its source limits.
+**Load the real example** fills a goal without starting a paid model run.
 
 ## Comparison scope
 
 - **NCT ID alone:** first versus latest listed historical version.
 - **“Review the latest update for NCT…”:** the two latest listed versions.
 - **Two ISO dates or date controls:** the latest listed version at or before each
-  boundary. A single starting date compares its as-of record with the latest version.
+  boundary, using registry submission dates. These can precede public posting;
+  this comparison does not establish what was publicly available on a given day.
+  A single starting date compares its as-of submission with the latest version.
 - Ambiguous natural-language dates require clarification. An ending date alone
   requires both dates using the controls. A missing baseline is not replaced with
   a future version. Chosen version numbers and dates are displayed in the brief.
@@ -54,7 +69,10 @@ examples, reporting-gap explanations and the observed unavailable-history outcom
 The comparison covers 14 predefined registry fields across study status and stated
 stopping reason, enrollment count/type, eligibility, primary/secondary outcome
 definitions, and key dates with their estimated/actual types. It compares complete
-reported outcome objects, including assessment descriptions and time windows.
+reported outcome objects for JSON records. Browser captures compare the full
+displayed primary/secondary outcome blocks, including assessment descriptions
+and time windows. Displayed wording/order changes can be included; they are not
+automatically clinical changes. Mixed page/JSON comparisons are refused.
 Whitespace and array ordering are normalized for equality; substantive wording,
 negation, numeric values and clinical operators remain distinct. The audit retains
 original values and exact field paths.
@@ -96,6 +114,7 @@ as an explicit baseline and fallback, not presented as a model-directed run.
 | `model.ts` | SDK model/tool loop and bounded continuation | Replaceable model driver |
 | `agent.ts` | State, action prerequisites, budgets, completion and progress events | Run controller and event log |
 | `registry.ts` | Bounded retrieval, retry rules, source identity and hashes | Injected source/tool adapter |
+| `browser-capture.ts` | Captured page parsing, provenance checks and persistent source cache | Replaceable evidence store |
 | `compare.ts` | Deterministic changes with two source references | Evidence-based task evaluator |
 | `http-app.ts`, `server.ts` and `public/` | Streaming local app and readable evidence views | UI independent of model prose |
 
@@ -106,26 +125,43 @@ controls. Runtime deadlines also bound providers that ignore cancellation.
 There are no durable checkpoints, resumable jobs or shared model adapters across
 all portfolio agents yet. These are the next harness work, not completed features.
 
-## Source availability and observed live result
+## History retrieval and source provenance
 
-The current record uses the public ClinicalTrials.gov API v2. Version history uses
-the website's internal history endpoints, which are not a stable public API
-contract and may be blocked. See the official [record-history explanation](https://clinicaltrials.gov/study-basics/how-to-read-study-record).
+The current record uses public API v2. The corrected website history adapter uses
+`/api/int/studies/{id}?history=true` and reads `history.changes`. Historical record
+URLs use **zero-based API version IDs**; public page links and reviewer labels use
+**one-based display numbers**. The published [cthist implementation](https://github.com/cran/cthist/blob/master/R/clinicaltrials_gov_dates.R)
+and [version reader](https://github.com/cran/cthist/blob/master/R/clinicaltrials_gov_version.R)
+document these conventions. The website's internal endpoints remain an unstable
+contract and direct downloads still return 403 in this environment.
 
-On November 30, 2026, a live model-directed run retrieved and verified the current
-record for NCT02569398, then encountered unavailable history. It correctly returned
-**limited evidence**, one retained current source and no historical comparison.
-The [live run record](evals/live-run.json) preserves the actual source payload,
-retrieval time, parsed-JSON hash, progress and limitation. The browser was checked
-for readable current facts, citations and a stopped completion indicator.
+The fallback uses records actually captured from the normal public history pages.
+It does not circumvent access controls or present captures as fresh API downloads.
+Source evidence includes original page text, URL, capture time, displayed version,
+matching history-table date and exact passages for projected fields. The source
+cache is under ignored `.runs/history/`. An initial browser capture is an
+**operator-assisted acquisition step**, not an autonomous browser capability of
+the deployed SDK runtime. Other trials without accessible history or captures
+still return an explicit limitation.
 
-**A successful live historical comparison has not been demonstrated in this
-environment.** Synthetic engineering scenarios exercise that path; they are not
-live evidence or clinical gold labels. The agent never substitutes the current
-record for a historical version or interprets inaccessible history as no changes.
+Before using captured history, the current live record's parsed-JSON fingerprint
+must match the fingerprint retained when the captures were imported. A changed
+current record invalidates this fallback. A selected version missing from the
+capture remains unavailable; the current record is never substituted. All history
+index entries are preserved, so a partial cache cannot redefine “latest two”.
 
-Hashes detect changes to retained parsed JSON; they are not registry signatures,
-proof of source truth or clinical validation.
+A local origin-checked import page at `/capture` accepts a capture bundle from a
+trusted browser operator and binds it to a freshly retrieved current record.
+It runs on loopback with the app; it is not an authenticated public ingestion API.
+Do not expose it publicly without access controls. Capture identity, URLs, version
+headings, dates, field projections and retained JSON integrity are checked.
+These are consistency checks on an operator-supplied capture, **not independent
+proof that a browser visited the URL**, a registry signature or clinical validation.
+
+The [successful historical comparison](evals/history-comparison-live.json) records
+the actual model-directed run and its captured source evidence. The earlier
+[unavailable-history run](evals/live-run.json) is retained as an earlier observation.
+Source hashes detect retained-data changes; they do not establish clinical truth.
 
 ## Run locally
 
@@ -148,12 +184,13 @@ user authentication and hosted access controls are not configured for this agent
 The no-model CLI uses the same source and comparison controls:
 
 ```bash
-npm run review -- "Review registry changes for NCT02569398"
+npm run review -- "Review registry changes for NCT02142738"
 ```
 
 The CLI exports a JSON report to stdout. Add shell redirection to retain it.
 Runs are in memory until downloaded or redirected; there is no hidden server-side
-review database. A browser disconnect aborts its active investigation.
+review database. The source-evidence cache persists independently of run state.
+A browser disconnect aborts its active investigation.
 
 ## Evaluations and tracking
 
@@ -167,7 +204,7 @@ The [engineering report](evals/latest-results.json) records individual scenario
 IDs and outcomes, a run timestamp, Node version and SHA-256 of evaluated source,
 UI and evaluation files. CI runs typecheck, tests and evaluations independently
 of the other apps, then retains the JSON artifact for per-run regression tracking.
-The local verification run passed **32 tests** and **22 engineering scenarios**,
+The local verification run passed **44 tests** and **25 engineering scenarios**,
 with typecheck and JavaScript syntax checks passing. These checks include the HTTP
 streaming adapter and a static completion indicator.
 
@@ -185,10 +222,14 @@ Coverage includes:
 - ambiguous and uniquely resolved study searches;
 - tool budgets, deadlines, pre-cancelled runs and premature model completion;
 - actual SDK tool execution using a clearly scripted test model;
-- bounded HTTP retries, access failures, response size and readable presentation.
+- bounded HTTP retries, access failures, response size and readable presentation;
+- nested history metadata, API/display numbering, captured-source integrity, stale
+  evidence rejection, exact passages, missing versions and mixed-representation refusal.
 
-All engineering inputs are explicitly synthetic and kept under `evals/`. They are
-not served as production evidence. There are no expert-adjudicated clinical labels,
+Synthetic engineering fixtures are explicitly labelled and kept under `evals/`;
+they are not served as production evidence. Separately named live-run and capture
+files retain actual retrieved primary-source evidence. Restoring the real capture
+requires an explicit command and freshness checks. There are no expert-adjudicated clinical labels,
 held-out clinical benchmark or accuracy/entailment/superiority claims. The live run
 is a single integration observation, not a performance score.
 

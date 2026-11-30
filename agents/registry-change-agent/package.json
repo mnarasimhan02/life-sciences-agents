@@ -11,7 +11,8 @@
     "review": "node --experimental-strip-types src/cli.ts",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "eval": "node --experimental-strip-types evals/run.ts"
+    "eval": "node --experimental-strip-types evals/run.ts",
+    "evidence:restore": "node --experimental-strip-types src/restore-capture.ts"
   },
   "dependencies": {
     "@openai/agents": "^0.22.0",

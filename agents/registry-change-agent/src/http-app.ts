@@ -1,3 +1,5 @@
+import { RegistryClient } from "./registry.ts";
+import { saveBundle, type CaptureBundle } from "./browser-capture.ts";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { RegistryChangeAgent } from "./agent.ts";
@@ -8,6 +10,8 @@ const files: Record<string, [string, string]> = {
   "/app.js": ["app.js", "text/javascript"],
   "/style.css": ["style.css", "text/css"],
   "/presentation.js": ["presentation.js", "text/javascript"],
+  "/capture": ["capture.html", "text/html"],
+  "/capture.js": ["capture.js", "text/javascript"],
 };
 const json = (
   res: import("node:http").ServerResponse,
@@ -47,7 +51,10 @@ export function createHandler(
       res.end(await readFile(new URL(`../public/${name}`, import.meta.url)));
       return;
     }
-    if (req.method !== "POST" || path !== "/api/review/stream") {
+    if (
+      req.method !== "POST" ||
+      !["/api/review/stream", "/api/history/capture"].includes(path)
+    ) {
       json(res, 404, { error: "Page not found." });
       return;
     }
@@ -63,12 +70,35 @@ export function createHandler(
       for await (const chunk of req) {
         const buffer = Buffer.from(chunk);
         bytes += buffer.length;
-        if (bytes > 12_000) throw new Error("The review request is too large.");
+        if (bytes > (path === "/api/history/capture" ? 2_000_000 : 12_000))
+          throw new Error("The review request is too large.");
         chunks.push(buffer);
       }
-      const request = JSON.parse(
-        Buffer.concat(chunks).toString("utf8"),
-      ) as Request;
+      const input = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+      if (path === "/api/history/capture") {
+        const nctId = input?.index?.nctId;
+        if (typeof nctId !== "string" || !/^NCT\d{8}$/.test(nctId))
+          throw new Error("Enter a valid NCT ID in the source capture.");
+        const current = await new RegistryClient().current(
+          nctId,
+          AbortSignal.timeout(15000),
+        );
+        const bundle = {
+          schemaVersion: 1,
+          index: input.index,
+          pages: input.pages,
+          currentSha256: current.sha256,
+        } as CaptureBundle;
+        await saveBundle(bundle);
+        json(res, 200, {
+          saved: true,
+          nctId,
+          historyEntries: bundle.index.rows.length,
+          capturedPages: bundle.pages.length,
+        });
+        return;
+      }
+      const request = input as Request;
       // Validate before sending streaming headers.
       const { resolveGoal } = await import("./goal.ts");
       resolveGoal(request);

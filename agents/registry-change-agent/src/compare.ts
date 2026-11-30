@@ -99,11 +99,19 @@ export function readField(source: Source, path: string): Observation {
     value = node[key];
   }
   // Null is unreported, not proof that a criterion or outcome was removed.
+  const browserField = record(record(source.payload).browserFields)[path];
+  const citation = record(browserField);
   return {
+    ...(typeof citation.passage === "string"
+      ? { passage: citation.passage }
+      : {}),
     present: present && value !== null && value !== undefined,
     value: (value ?? null) as Json,
     sourceId: source.id,
-    field: `protocolSection.${path}`,
+    field:
+      source.sourceFormat === "registry-page"
+        ? `Registry page: ${String(citation.label ?? path)}`
+        : `protocolSection.${path}`,
   };
 }
 export function canonical(value: Json): string {
@@ -120,6 +128,13 @@ export function canonical(value: Json): string {
 export function compareRecords(before: Source, after: Source): Comparison {
   verifySource(before);
   verifySource(after);
+  if (
+    (before.sourceFormat ?? "registry-json") !==
+    (after.sourceFormat ?? "registry-json")
+  )
+    throw new Error(
+      "Record representations differ; they cannot establish a reliable field comparison.",
+    );
   if (
     before.kind !== "historical" ||
     after.kind !== "historical" ||

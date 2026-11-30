@@ -11,30 +11,106 @@
     <header>
       <a class="brand" href="/"
         >Registry Change Review<span>Life Sciences Agents</span></a
-      ><div class="header-actions"><button id="help-open" class="secondary" type="button" aria-haspopup="dialog">Help</button><span class="codex">〈〉 Built with Codex</span></div>
+      >
+      <div class="header-actions">
+        <button
+          id="help-open"
+          class="secondary"
+          type="button"
+          aria-haspopup="dialog"
+        >
+          Help</button
+        ><span class="codex">〈〉 Built with Codex</span>
+      </div>
     </header>
     <dialog id="help-dialog" aria-labelledby="help-title">
-      <div class="help-heading"><h2 id="help-title">How to review registry changes</h2><button id="help-close" class="secondary" type="button" aria-label="Close help">Close</button></div>
-      <p>Use this review to check what a trial’s registry record reports at two points in time and identify questions for the study team.</p>
+      <div class="help-heading">
+        <h2 id="help-title">How to review registry changes</h2>
+        <button
+          id="help-close"
+          class="secondary"
+          type="button"
+          aria-label="Close help"
+        >
+          Close
+        </button>
+      </div>
+      <p>
+        Use this review to check what a trial’s registry record reports at two
+        points in time and identify questions for the study team.
+      </p>
       <h3>Try the real example</h3>
-      <p><a href="https://clinicaltrials.gov/study/NCT02569398" target="_blank" rel="noopener noreferrer">NCT02569398 — atabecestat Alzheimer’s prevention study</a></p>
+      <p>
+        <a
+          href="https://clinicaltrials.gov/study/NCT02142738"
+          target="_blank"
+          rel="noopener noreferrer"
+          >NCT02142738 — KEYNOTE-024 lung cancer study</a
+        >
+      </p>
       <ol class="help-flow">
-        <li><strong>Load the study.</strong> Close Help and select <b>Try a real study</b>. The goal becomes “Review registry changes for NCT02569398”.</li>
-        <li><strong>Choose your scope.</strong> Leave the dates empty to compare the first and latest available versions. To inspect the most recent update, enter “Review the latest update for NCT02569398”.</li>
-        <li><strong>Start the investigation.</strong> Select <b>Review changes</b>. The agent verifies the study, looks for its history and retrieves the records needed for comparison. Expand the progress panel to follow its actions.</li>
-        <li><strong>Read the outcome.</strong> When both versions are available, start with the summary, then inspect each earlier/later value and its linked source. A reporting gap means a value was not reported in one version; it does not prove an addition or removal.</li>
-        <li><strong>Follow up and save.</strong> Use the reviewer follow-up beside each difference. Select <b>Download review</b> for the brief or <b>Download evidence record</b> for the retained supporting records.</li>
+        <li>
+          <strong>Load the study.</strong> Close Help and select
+          <b>Try a real study</b>. The goal becomes “Review registry changes for
+          NCT02142738”.
+        </li>
+        <li>
+          <strong>Choose your scope.</strong> Leave the dates empty to compare
+          the first and latest available versions. To inspect the most recent
+          update, enter “Review the latest update for NCT02142738”.
+        </li>
+        <li>
+          <strong>Start the investigation.</strong> Select
+          <b>Review changes</b>. The agent verifies the study, looks for its
+          history and retrieves the records needed for comparison. Expand the
+          progress panel to follow its actions.
+        </li>
+        <li>
+          <strong>Read the outcome.</strong> When both versions are available,
+          start with the summary, then inspect each earlier/later value and its
+          linked source. A reporting gap means a value was not reported in one
+          version; it does not prove an addition or removal.
+        </li>
+        <li>
+          <strong>Follow up and save.</strong> Use the reviewer follow-up beside
+          each difference. Select <b>Download review</b> for the brief or
+          <b>Download evidence record</b> for the retained supporting records.
+        </li>
       </ol>
       <h3>What happens with this example today?</h3>
-      <p>In our recorded live check, the current study record was retrieved, but historical records were unavailable. The app showed <b>“A historical comparison is not available”</b>, current study details and a source link. It did not claim that nothing changed. A fresh run may differ as source availability changes.</p>
+      <p>
+        This example has source-linked records captured from the registry’s
+        public history pages. The default goal compares the first and latest
+        versions. “Latest update” compares the two most recent versions. The
+        review labels captured evidence and its dates. If the current study
+        record changes, the saved evidence must be refreshed before it can be
+        used. Other studies may still have unavailable history.
+      </p>
       <h3>Other goals you can enter</h3>
       <ul>
-        <li>“Review the latest update for NCT02569398” — requests the two most recent listed versions.</li>
-        <li>“Review registry changes for NCT02569398 from 2018-01-01 to 2020-01-01” — requests records at or before those dates; comparison requires both records to be available.</li>
-        <li>“Find the atabecestat EPOCH study and review its registry changes” — searches for the study and asks you to choose if several studies match.</li>
+        <li>
+          “Review the latest update for NCT02142738” — requests the two most
+          recent listed versions.
+        </li>
+        <li>
+          “Review registry changes for NCT02142738 from 2014-05-16 to
+          2022-05-17” — requests records at or before those dates; comparison
+          requires both records to be available.
+        </li>
+        <li>
+          “Find the KEYNOTE-024 study and review its registry changes” —
+          searches for the study and asks you to choose if several studies
+          match.
+        </li>
       </ul>
       <h3>What this review cannot tell you</h3>
-      <p>Registry differences alone do not explain why a change occurred or establish its clinical importance, statistical adequacy or regulatory acceptance. A comparison of two versions can miss intermediate changes and reversions. Review the full protocol and amendment rationale with the study team when those questions matter.</p>
+      <p>
+        Registry differences alone do not explain why a change occurred or
+        establish its clinical importance, statistical adequacy or regulatory
+        acceptance. A comparison of two versions can miss intermediate changes
+        and reversions. Review the full protocol and amendment rationale with
+        the study team when those questions matter.
+      </p>
       <button id="help-example" type="button">Load the real example</button>
     </dialog>
     <main>
@@ -56,11 +132,23 @@
           placeholder="Enter an NCT ID, or describe a study and what you want to compare…"
         ></textarea>
         <div class="example">
-          <button id="try-example" class="secondary" type="button">Try a real study</button>
-          <p>Atabecestat Alzheimer’s prevention study · NCT02569398.
-            <a href="https://clinicaltrials.gov/study/NCT02569398" target="_blank" rel="noopener noreferrer">View registry record</a>
+          <button id="try-example" class="secondary" type="button">
+            Try a real study
+          </button>
+          <p>
+            KEYNOTE-024 lung cancer study · NCT02142738.
+            <a
+              href="https://clinicaltrials.gov/study/NCT02142738"
+              target="_blank"
+              rel="noopener noreferrer"
+              >View registry record</a
+            >
           </p>
-          <p class="example-note">Loads a review goal for a live search. If history is unavailable, the review will explain the limitation.</p>
+          <p class="example-note">
+            Loads the verified KEYNOTE-024 example. Historical evidence uses
+            labelled browser-captured records when direct downloads are
+            unavailable.
+          </p>
         </div>
         <details class="scope-options">
           <summary>Choose comparison dates (optional)</summary>
@@ -69,9 +157,10 @@
             ><label>To<input type="date" id="to-date" /></label>
           </div>
           <p>
-            Uses the latest listed version at or before each date. Without
-            dates, compares the first and latest versions; ask for the “latest
-            update” to compare the two most recent.
+            Uses the latest listed version submitted at or before each date.
+            Submission dates can precede public posting. Without dates, compares
+            the first and latest versions; ask for the “latest update” to
+            compare the two most recent.
           </p>
         </details>
         <div class="form-footer">

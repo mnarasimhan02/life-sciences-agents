@@ -1,3 +1,9 @@
+import { page, bundle } from "./capture-fixtures.ts";
+import {
+  pagePayload,
+  indexPayload,
+  validateBundle,
+} from "../src/browser-capture.ts";
 import assert from "node:assert/strict";
 import { RegistryChangeAgent } from "../src/agent.ts";
 import { compareRecords } from "../src/compare.ts";
@@ -331,6 +337,49 @@ export const scenarios: Array<{
         () => resolveGoal({ goal: `Review ${ID} before 2021-01-01` }),
         /ending-date/,
       );
+    },
+  },
+  {
+    id: "nested-history-and-zero-based-version-contract",
+    check() {
+      assert.equal(
+        parseVersions({
+          history: {
+            changes: [
+              { version: 0, date: "2020-01-01" },
+              { version: 1, date: "2021-01-01" },
+            ],
+          },
+        })[0]!.version,
+        0,
+      );
+      assert.equal(
+        (indexPayload(bundle().index) as any).history.changes[0].version,
+        0,
+      );
+    },
+  },
+  {
+    id: "captured-fields-retain-source-passages-and-clinical-operators",
+    check() {
+      const parsed = pagePayload(page(1));
+      assert.equal(
+        (parsed.study.protocolSection.designModule as any).enrollmentInfo.count,
+        80,
+      );
+      assert.match(
+        parsed.browserFields["eligibilityModule.eligibilityCriteria"]!.passage,
+        /exclude Hb <9; no prior/,
+      );
+    },
+  },
+  {
+    id: "capture-version-date-and-url-must-match",
+    check() {
+      validateBundle(bundle());
+      const invalid = bundle();
+      invalid.pages[0]!.url = "https://example.org/record";
+      assert.throws(() => validateBundle(invalid));
     },
   },
 ];

@@ -73,7 +73,7 @@ export function fixtureRegistry(overrides: Partial<Registry> = {}): Registry {
             { version: 2, date: "2021-01-01" },
           ],
         },
-        `https://clinicaltrials.gov/api/int/studies/${ID}/history`,
+        `https://clinicaltrials.gov/api/int/studies/${ID}?history=true`,
       );
     },
     async version(_id: string, v: Version) {

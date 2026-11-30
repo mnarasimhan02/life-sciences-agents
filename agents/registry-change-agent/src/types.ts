@@ -14,6 +14,9 @@ export type Scope = {
 export type Version = { version: number; date: string | null };
 export type Candidate = { nctId: string; title: string; url: string };
 export type Source = {
+  boundCurrentSha256?: string;
+  retrievalMode?: "live" | "browser-capture";
+  sourceFormat?: "registry-json" | "registry-page";
   id: string;
   kind: "current" | "history-index" | "historical";
   nctId: string;
@@ -26,6 +29,7 @@ export type Source = {
   payload: unknown;
 };
 export type Observation = {
+  passage?: string;
   present: boolean;
   value: Json;
   sourceId: string;

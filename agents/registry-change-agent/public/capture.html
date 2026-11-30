@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Import source records · Registry Change Review</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/capture.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Import browser-captured history</h1>
+      <p>
+        This local evidence tool accepts records read from the public
+        ClinicalTrials.gov history pages. It retains the original page text,
+        source links and capture dates. Imported records are labelled
+        browser-captured evidence in the review.
+      </p>
+      <form id="capture-form">
+        <label for="capture-data">Source capture</label
+        ><textarea id="capture-data" required></textarea
+        ><button type="submit">Save captured records</button>
+      </form>
+      <p id="capture-status" role="status"></p>
+      <p><a href="/">Return to review</a></p>
+    </main>
+  </body>
+</html>

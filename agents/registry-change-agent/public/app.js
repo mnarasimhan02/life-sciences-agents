@@ -91,7 +91,7 @@ function render(report) {
       const source = report.sources.find((s) => s.id === observation.sourceId);
       if (source)
         col.append(
-          link(`Registry version ${source.version}`, source.recordUrl),
+          link(`Registry version ${source.version + 1}`, source.recordUrl),
         );
       row.append(col);
     }
@@ -110,12 +110,12 @@ function render(report) {
           ? "Current study record"
           : source.kind === "history-index"
             ? "Available record history"
-            : `Registry version ${source.version}`,
+            : `Registry version ${source.version + 1}`,
         source.recordUrl,
       ),
       node(
         "p",
-        `Record date: ${date(source.date)} · Retrieved: ${date(source.retrievedAt)}`,
+        `${source.retrievalMode === "browser-capture" ? "Browser-captured evidence · " : ""}Record date: ${date(source.date)} · Retrieved: ${date(source.retrievedAt)}`,
       ),
     );
     $("sources").append(card);
@@ -263,7 +263,7 @@ $("download").addEventListener("click", () => {
     "## Sources",
     ...r.sources.map(
       (s) =>
-        `- ${s.kind === "historical" ? `Version ${s.version}` : "Registry record"}: ${s.recordUrl} (retrieved ${s.retrievedAt})`,
+        `- ${s.kind === "historical" ? `Version ${s.version + 1}` : "Registry record"}: ${s.recordUrl} (retrieved ${s.retrievedAt})`,
     ),
   );
   download(
@@ -285,7 +285,7 @@ fetch("/api/health")
 
 $("try-example").addEventListener("click", () => {
   if (controller) return;
-  $("goal").value = "Review registry changes for NCT02569398";
+  $("goal").value = "Review registry changes for NCT02142738";
   $("from-date").value = "";
   $("to-date").value = "";
   $("goal").focus();

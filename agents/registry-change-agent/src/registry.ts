@@ -1,3 +1,9 @@
+import {
+  indexPayload,
+  pagePayload,
+  loadBundle,
+  type CaptureBundle,
+} from "./browser-capture.ts";
 import { createHash } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import { validDate } from "./goal.ts";
@@ -15,12 +21,13 @@ export function identifier(payload: unknown): string | null {
   return typeof id === "string" ? id : null;
 }
 export function parseVersions(payload: unknown): Version[] {
-  const rows = record(payload).changes;
+  const root = record(payload);
+  const rows = record(root.history).changes ?? root.changes;
   if (!Array.isArray(rows))
     throw new Error("The version history response could not be read.");
   const versions: Version[] = rows.map((raw) => {
     const row = record(raw);
-    if (!Number.isInteger(row.version) || Number(row.version) < 1)
+    if (!Number.isInteger(row.version) || Number(row.version) < 0)
       throw new Error(
         "The version history contains an invalid version number.",
       );
@@ -62,7 +69,7 @@ export function makeSource(
     version,
     date,
     url,
-    recordUrl: `https://clinicaltrials.gov/study/${nctId}${kind === "historical" ? `?tab=history&a=${version}` : kind === "history-index" ? "?tab=history" : ""}`,
+    recordUrl: `https://clinicaltrials.gov/study/${nctId}${kind === "historical" ? `?tab=history&a=${version! + 1}` : kind === "history-index" ? "?tab=history" : ""}`,
     retrievedAt: new Date().toISOString(),
     sha256: createHash("sha256").update(JSON.stringify(payload)).digest("hex"),
     payload,
@@ -70,8 +77,12 @@ export function makeSource(
 }
 export class RegistryClient implements Registry {
   private readonly transport: typeof fetch;
-  constructor(transport: typeof fetch = fetch) {
+  private readonly fingerprints = new Map<string, string>();
+  private readonly captures = new Map<string, CaptureBundle>();
+  private readonly captureDirectory: string | undefined;
+  constructor(transport: typeof fetch = fetch, captureDirectory?: string) {
     this.transport = transport;
+    this.captureDirectory = captureDirectory;
   }
   async json(url: string, signal: AbortSignal): Promise<unknown> {
     for (let attempt = 0; attempt < 3; attempt++) {
@@ -121,7 +132,7 @@ export class RegistryClient implements Registry {
     const payload = await this.json(url, signal);
     const status = record(protocol(payload).statusModule);
     const date = record(status.lastUpdatePostDateStruct).date;
-    return makeSource(
+    const source = makeSource(
       "current",
       nctId,
       payload,
@@ -129,18 +140,70 @@ export class RegistryClient implements Registry {
       null,
       typeof date === "string" ? date : null,
     );
+    this.fingerprints.set(nctId, source.sha256);
+    return source;
   }
   async history(nctId: string, signal: AbortSignal): Promise<Source> {
-    const url = `https://clinicaltrials.gov/api/int/studies/${nctId}/history`;
-    const payload = await this.json(url, signal);
-    parseVersions(payload);
-    return makeSource("history-index", nctId, payload, url);
+    const url = `https://clinicaltrials.gov/api/int/studies/${nctId}?history=true`;
+    try {
+      const payload = await this.json(url, signal);
+      parseVersions(payload);
+      return makeSource("history-index", nctId, payload, url);
+    } catch (error) {
+      signal.throwIfAborted();
+      const fingerprint = this.fingerprints.get(nctId);
+      if (!fingerprint) throw error;
+      let bundle: CaptureBundle;
+      try {
+        bundle = await loadBundle(nctId, fingerprint, this.captureDirectory);
+      } catch {
+        throw error;
+      }
+      this.captures.set(nctId, bundle);
+      const source = makeSource(
+        "history-index",
+        nctId,
+        indexPayload(bundle.index),
+        bundle.index.url,
+      );
+      source.sourceFormat = "registry-page";
+      source.retrievalMode = "browser-capture";
+      source.boundCurrentSha256 = bundle.currentSha256;
+      source.retrievedAt = bundle.index.capturedAt;
+      verifySource(source);
+      return source;
+    }
   }
   async version(
     nctId: string,
     version: Version,
     signal: AbortSignal,
   ): Promise<Source> {
+    signal.throwIfAborted();
+    const bundle = this.captures.get(nctId);
+    if (bundle) {
+      const capture = bundle.pages.find(
+        (page) => pagePayload(page).studyVersion === version.version,
+      );
+      if (!capture)
+        throw new Error(
+          "The requested version is not in the verified browser capture.",
+        );
+      const source = makeSource(
+        "historical",
+        nctId,
+        pagePayload(capture),
+        capture.url,
+        version.version,
+        version.date,
+      );
+      source.sourceFormat = "registry-page";
+      source.retrievalMode = "browser-capture";
+      source.boundCurrentSha256 = bundle.currentSha256;
+      source.retrievedAt = capture.capturedAt;
+      verifySource(source);
+      return source;
+    }
     const url = `https://clinicaltrials.gov/api/int/studies/${nctId}/history/${version.version}`;
     return makeSource(
       "historical",
@@ -175,10 +238,40 @@ export class RegistryClient implements Registry {
 }
 
 export function verifySource(source: Source): void {
-  const expected =
-    source.kind === "current"
+  const isPage = source.sourceFormat === "registry-page";
+  const expected = isPage
+    ? `https://clinicaltrials.gov/study/${source.nctId}?tab=history${source.kind === "historical" ? `&a=${source.version! + 1}` : ""}`
+    : source.kind === "current"
       ? `https://clinicaltrials.gov/api/v2/studies/${source.nctId}`
-      : `https://clinicaltrials.gov/api/int/studies/${source.nctId}/history${source.kind === "historical" ? `/${source.version}` : ""}`;
+      : source.kind === "history-index"
+        ? `https://clinicaltrials.gov/api/int/studies/${source.nctId}?history=true`
+        : `https://clinicaltrials.gov/api/int/studies/${source.nctId}/history/${source.version}`;
+  if (isPage) {
+    if (
+      source.kind === "current" ||
+      source.retrievalMode !== "browser-capture" ||
+      !/^[a-f0-9]{64}$/.test(source.boundCurrentSha256 ?? "")
+    )
+      throw new Error(
+        "Browser evidence is missing its origin and freshness binding.",
+      );
+    const raw = record(source.payload).browserCapture;
+    const reconstructed =
+      source.kind === "history-index"
+        ? indexPayload(raw as any)
+        : pagePayload(raw as any);
+    if (
+      JSON.stringify(reconstructed) !== JSON.stringify(source.payload) ||
+      record(raw).capturedAt !== source.retrievedAt ||
+      (source.kind === "historical" &&
+        !String(record(raw).pageText).startsWith(
+          `Viewing V${source.version! + 1} (${source.date})`,
+        ))
+    )
+      throw new Error(
+        "Browser evidence does not match its retained source capture.",
+      );
+  }
   if (
     source.url !== expected ||
     !Number.isFinite(Date.parse(source.retrievedAt)) ||
@@ -192,7 +285,7 @@ export function verifySource(source: Source): void {
   if (
     source.kind === "historical" &&
     (!Number.isInteger(source.version) ||
-      source.version! < 1 ||
+      source.version! < 0 ||
       (record(source.payload).studyVersion !== undefined &&
         Number(record(source.payload).studyVersion) !== source.version))
   )

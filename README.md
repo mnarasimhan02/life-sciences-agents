@@ -134,9 +134,9 @@ reviewer follow-up; unavailable history remains an explicit limitation.
 with a labelled deterministic baseline, action limits and deadline controls.
 
 **Current verification:** engineering scenarios cover source integrity, missing
-values, version/date selection, ambiguity and bounded execution. The recorded live
-run verified the current record but could not access history; a live historical
-comparison is not yet demonstrated. These are engineering results, not clinical
+values, version/date selection, ambiguity and bounded execution. A real KEYNOTE-024 comparison now uses labelled browser-captured historical
+records, with freshness and provenance checks. Direct server history downloads
+remain unavailable; uncaptured studies can still return limited evidence. These are engineering results, not clinical
 validation. See the agent README for the measured report and harness seams.
 
 ### 04 · Regulatory Precedent Agent — planned
