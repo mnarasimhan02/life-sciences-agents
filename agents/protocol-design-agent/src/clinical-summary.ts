@@ -38,42 +38,42 @@ export function buildClinicianSummary(state: Readonly<AgentState>, assessments: 
         if (question.topic === "endpoint") {
             const hits = trials.filter(({ trial }) => concept.primaryEndpoint && trial.primaryOutcomes.some((outcome) => normalizeText(outcome.measure) === normalizeText(concept.primaryEndpoint!)));
             refs = collect(hits, ({ trial }) => trial.primaryOutcomes.flatMap((outcome, i) => normalizeText(outcome.measure) === normalizeText(concept.primaryEndpoint ?? "") ? [`protocolSection.outcomesModule.primaryOutcomes[${i}].measure`, `protocolSection.outcomesModule.primaryOutcomes[${i}].timeFrame`, `protocolSection.outcomesModule.primaryOutcomes[${i}].description`] : []));
-            text = !concept.primaryEndpoint ? "A primary endpoint has not been specified, so the proposal cannot yet be compared with reported outcomes." : hits.length ? `${hits.length} retrieved registry record(s) report the same endpoint label as the proposal. This documents reported use, not validation or applicability of the full endpoint definition.` : "An exact endpoint-label match was not established in the retained candidate set. Different wording may still describe related measures and requires source review.";
+            text = !concept.primaryEndpoint ? "A primary endpoint has not been specified, so the proposal cannot yet be compared with reported outcomes." : hits.length ? `${hits.length} retrieved registry record(s) name the same primary outcome as the proposal. This shows reported use, not validation or a match in how and when the outcome was assessed.` : "The studies found do not yet establish a comparable outcome definition. Review differences in naming and measurement before drawing conclusions.";
             status = !concept.primaryEndpoint || !concept.endpointTimeFrame || !concept.endpointAssessmentMethod ? "needs-input" : hits.length ? "evidence-found" : "limited-evidence";
             nextStep = !concept.endpointTimeFrame || !concept.endpointAssessmentMethod ? "Specify the endpoint assessment method and assessment window, then compare the complete definitions." : "Review the cited measurement definitions and population context before adopting an endpoint precedent.";
         }
         else if (question.topic === "population") {
             const records = trials.filter(({ trial }) => trial.eligibilityCriteria);
             refs = collect(records, () => ["protocolSection.eligibilityModule.eligibilityCriteria"]);
-            text = !concept.population ? "The target population is missing. Retrieved eligibility criteria cannot establish applicability without it." : records.length ? `Eligibility text is available for ${records.length} retained candidate(s). Cohort equivalence has ${included.length ? "only passed conservative text screening for the included set" : "not been established by automated screening"}; age, prior therapy and disease setting still need clinical comparison.` : "No usable eligibility text was retained for population comparison.";
+            text = !concept.population ? "The target population is missing. Retrieved eligibility criteria cannot establish applicability without it." : records.length ? `Eligibility criteria are available for ${records.length} study record(s). Review age, prior treatment and disease setting to establish how closely these populations match the proposal.` : "No usable eligibility text was retained for population comparison.";
             status = !concept.population || !concept.treatmentSetting ? "needs-input" : records.length ? "limited-evidence" : "not-assessed";
             nextStep = "Confirm the disease setting, prior therapies and key eligibility restrictions; review differences in the cited records.";
         }
         else if (question.topic === "comparator") {
             const records = trials.filter(({ trial }) => trial.allocation);
             refs = collect(records, () => ["protocolSection.designModule.designInfo.allocation", "protocolSection.armsInterventionsModule.interventions[*].name"]);
-            text = !concept.comparator ? "A control or comparator has not been specified." : records.length ? `Allocation and intervention information is available for ${records.length} retained candidate(s). These fields provide design context; they do not justify the proposed comparator (${concept.comparator}) or establish clinical equipoise.` : `The proposed comparator is ${concept.comparator}; the retained records do not establish its suitability.`;
+            text = !concept.comparator ? "A control or comparator has not been specified." : records.length ? `Allocation and intervention information is available for ${records.length} study record(s). These details provide design context; they do not justify the proposed comparator (${concept.comparator}) or establish clinical equipoise.` : `The proposed comparator is ${concept.comparator}; the retained records do not establish its suitability.`;
             status = !concept.comparator ? "needs-input" : "limited-evidence";
             nextStep = "Review control-group differences against the intended population and obtain targeted clinical or regulatory evidence where needed.";
         }
         else if (question.topic === "enrollment") {
             const records = trials.filter(({ assessment, trial }) => assessment.decision === "include" && trial.enrollment != null && trial.enrollment > 0);
             refs = collect(records, () => ["protocolSection.designModule.enrollmentInfo.count"]);
-            text = !concept.enrollmentTarget ? "Planned enrollment was not supplied." : enrollmentMedian != null ? `The proposal enrolls ${concept.enrollmentTarget} participants; the included-set enrollment median is ${enrollmentMedian}. This is a descriptive comparison, not a power or feasibility assessment.` : "No defensible enrollment comparison is available because applicable comparator evidence was not established. Raw search-hit enrollment counts were not used as a substitute.";
+            text = !concept.enrollmentTarget ? "Planned enrollment was not supplied." : enrollmentMedian != null ? `The proposal enrolls ${concept.enrollmentTarget} participants; the median enrollment among the studies used for comparison is ${enrollmentMedian}. This is a descriptive comparison, not a power or feasibility assessment.` : "Enrollment has not been benchmarked because an appropriate comparison group of studies has not yet been confirmed. The number of participants in a search result alone does not justify the proposed sample size.";
             status = !concept.enrollmentTarget ? "needs-input" : enrollmentMedian != null ? "evidence-found" : "limited-evidence";
             nextStep = "Establish an applicable comparator set and review the statistical assumptions separately before relying on a sample-size comparison.";
         }
         else if (question.topic === "duration") {
             const records = trials.filter(({ trial }) => trial.primaryOutcomes.some((outcome) => outcome.timeFrame));
             refs = collect(records, ({ trial }) => trial.primaryOutcomes.flatMap((outcome, i) => outcome.timeFrame ? [`protocolSection.outcomesModule.primaryOutcomes[${i}].timeFrame`] : []));
-            text = records.length ? `Primary-outcome assessment windows are available for ${records.length} retained candidate(s). These are measurement windows; they do not establish overall participant follow-up or an appropriate study duration.` : "The retained evidence did not provide a usable primary-outcome assessment window.";
+            text = records.length ? `Primary-outcome assessment windows are available for ${records.length} study record(s). These are measurement windows; they do not establish overall participant follow-up or an appropriate study duration.` : "The retained evidence did not provide a usable primary-outcome assessment window.";
             status = !concept.endpointTimeFrame ? "needs-input" : records.length ? "evidence-found" : "limited-evidence";
             nextStep = "Keep the primary endpoint assessment window separate from overall study duration and follow-up requirements.";
         }
         else {
-            text = "This question was retained in the review scope. The current registry and endpoint-literature searches do not provide a verified answer to this custom question.";
+            text = "This question was retained in the review scope. The available trial records and publications do not provide a confirmed answer to this question.";
             status = "not-assessed";
-            nextStep = "Commission a targeted evidence review for this question; do not infer an answer from the retrieved comparator counts.";
+            nextStep = "Commission a targeted evidence review for this question; do not infer an answer from the number of studies found.";
         }
         // Failed searches cannot become an affirmative answer or evidence of absence.
         if (!state.completedTools.includes("clinical-trials-search")) {
@@ -87,15 +87,15 @@ export function buildClinicianSummary(state: Readonly<AgentState>, assessments: 
     if (assessments.some((assessment) => assessment.contradictoryEvidence.length))
         priorities.unshift("Resolve conflicting source versions before using affected records as precedent.");
     if (!priorities.length)
-        priorities.push(included.length ? "Review the included records for clinical applicability beyond the supplied text and fields." : "Review candidate applicability before relying on comparative estimates.");
+        priorities.push(included.length ? "Review the patient, treatment and outcome differences before applying these studies to the proposal." : "Confirm which studies are appropriate for comparison before relying on their estimates.");
     const missingEndpointDefinition = topics.has("endpoint") && (!concept.primaryEndpoint || !concept.endpointTimeFrame || !concept.endpointAssessmentMethod);
     return {
         headline: !state.completedTools.includes("clinical-trials-search") ? "Evidence review interrupted" : missingEndpointDefinition ? "Preliminary review: clarify the endpoint definition" : included.length ? "Reported design precedent identified; clinical review remains necessary" : "Preliminary review: comparator applicability needs review",
-        overview: !state.completedTools.includes("clinical-trials-search") ? "The registry evidence could not be assessed in this run. Review the source failure and repeat the investigation before drawing conclusions." : included.length ? "Some candidates passed the supplied screening criteria. The answers below distinguish reported design features from judgments that need clinical or statistical review." : "The retrieved records provide design context, but an applicable comparator set has not yet been established. The answers below separate available evidence from missing input and decisions requiring further review.",
-        evidenceNote: `${state.comparables.length} registry candidate(s) retained. ${state.completedTools.includes("pubmed-endpoint-search") ? `${state.literature.length} PubMed record(s) retained.` : state.failures.some((failure) => failure.tool === "pubmed-endpoint-search") ? "PubMed search was unavailable." : "PubMed was not searched."} Literature retrieval alone is not an endpoint-validation finding.`,
+        overview: !state.completedTools.includes("clinical-trials-search") ? "The registry evidence could not be assessed in this run. Review the source failure and repeat the investigation before drawing conclusions." : included.length ? "Some studies provide relevant design context. The answers below distinguish reported study details from decisions that need clinical or statistical review." : "Studies were found, but their fit with the proposed design has not yet been confirmed. The answers below separate available evidence from missing input and decisions requiring further review.",
+        evidenceNote: `${state.comparables.length} study record(s) found. ${state.completedTools.includes("pubmed-endpoint-search") ? `${state.literature.length} publications found through PubMed.` : state.failures.some((failure) => failure.tool === "pubmed-endpoint-search") ? "PubMed search was unavailable." : "PubMed was not searched."} Literature retrieval alone is not an endpoint-validation finding.`,
         priorities: priorities.slice(0, 3),
         questionAnswers: questions.map(answer),
         inputGaps,
-        screeningNote: "Automated screening uses conservative text and field agreement. Zero automatically included studies does not mean there is no relevant evidence. Per-record decisions and verification details are available in Candidates and Evidence.",
+        screeningNote: "Studies that need more reviewer assessment can still provide useful context. Check the patient population, treatments and outcome definitions before using another study to justify a design choice. Study comparisons and original sources are available in the other tabs.",
     };
 }

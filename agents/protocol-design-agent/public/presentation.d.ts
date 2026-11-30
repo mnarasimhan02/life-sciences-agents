@@ -1,0 +1,12 @@
+import type { EvidenceSource, TraceEvent, StudyConcept, ComparisonDimension } from '../src/types.ts';
+export function plainText(value: unknown): string;
+export function displayValue(value: unknown, kind?: string): string;
+export function sourceSections(source: Partial<Pick<EvidenceSource, 'fields' | 'type' | 'passage'>>): Array<{label: string; text: string; long: boolean}>;
+export function readableDate(value: string | null | undefined): string;
+export function sourceName(tool: string | undefined): string;
+export function businessText(value: unknown): string;
+export function reviewError(value: unknown): string;
+export function traceSummary(event: TraceEvent): {label: string; message: string};
+export function dimensionView(dimension: ComparisonDimension): {label: string; status: string; note: string};
+export function decisionLabel(value: string | undefined): string;
+export function searchFocus(event: TraceEvent, concept: StudyConcept): string;

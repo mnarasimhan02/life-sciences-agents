@@ -306,7 +306,7 @@ Reported endpoint-label use can be shown as a narrow observation even when full
 comparator applicability has not been established; it is not endpoint validation.
 Enrollment comparisons still use only fully included candidates.
 
-Technical per-trial claim and verification labels live under Evidence. Candidate
+Per-trial source facts and links live under Evidence; raw technical claim checks remain in machine-readable audit output. Candidate
 screening remains under Candidates; the main review no longer leads with a long
 list of unresolved records. Standards are marked unassessed rather than given
 unsupported compliance verdicts. Custom questions outside current tool coverage
@@ -318,3 +318,20 @@ The JSON/API accepts optional `reviewQuestions` (one to ten entries containing
 `comparator`, `enrollment`, `duration`, and `other`. CLI callers that omit them
 receive the default review agenda. `clinicianSummary.questionAnswers` retains the
 confirmed question text, answer scope, next step and exact evidence references.
+
+## Reviewer-facing language
+
+Study evidence is presented with plain-language labels such as Condition studied,
+Treatments studied, Who could join the study and Primary outcome. Arrays and
+registry codes are formatted for reading; article and source text is rendered as
+plain text, with markup removed while clinical comparisons and symbols are
+preserved. Dates are displayed in a readable local format.
+
+The review, study comparisons, search history, progress log and PDF share these
+presentation rules. Raw schema paths, search syntax, tool names, JSON details and
+service errors are not shown in the reviewer interface. Original source records,
+exact fields, queries and full traces remain available in machine-readable API
+and CLI output for engineering audit. Presentation does not change evidence
+values or convert an uncertain comparison into a supported finding.
+
+PDF reports contain the review summary, answers, limitations and cited source references. Full study criteria remain accessible from Evidence and the original source links.

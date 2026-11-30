@@ -11,7 +11,7 @@ test("summary separates reported endpoint use from unresolved comparator applica
     const report = buildReview(state());
     assert.equal(report.comparableTrials.length, 0);
     assert.equal(report.clinicianSummary.questionAnswers.find((a) => a.question.topic === "endpoint")?.status, "needs-input");
-    assert.match(report.clinicianSummary.questionAnswers.find((a) => a.question.topic === "endpoint")!.answer, /report the same endpoint label/);
+    assert.match(report.clinicianSummary.questionAnswers.find((a) => a.question.topic === "endpoint")!.answer, /name the same primary outcome/);
     assert.equal(report.operationalAssessment.comparableEnrollmentMedian, null);
     assert.ok(report.clinicianSummary.inputGaps.some((gap) => gap.field === "endpointTimeFrame"));
     assert.ok(report.clinicianSummary.inputGaps.some((gap) => gap.field === "endpointAssessmentMethod"));
@@ -21,7 +21,7 @@ test("a reported endpoint label does not promote a population mismatch to a full
     assert.equal(report.comparableTrials.length, 0);
     const answer = report.clinicianSummary.questionAnswers.find((a) => a.question.topic === "endpoint")!;
     assert.equal(answer.status, "evidence-found");
-    assert.match(answer.answer, /not validation or applicability/);
+    assert.match(answer.answer, /not validation/);
     for (const ref of answer.evidence)
         assert.ok(report.evidenceLibrary.some((source) => source.id === ref.sourceId && source.fields.some((field) => field.path === ref.fieldPath && field.passage === ref.passage)));
 });
@@ -30,7 +30,7 @@ test("confirmed questions persist in order and custom questions are not answered
     const report = buildReview(state({ ...concept, reviewQuestions: questions }));
     assert.deepEqual(report.clinicianSummary.questionAnswers.map((a) => a.question), questions);
     assert.equal(report.clinicianSummary.questionAnswers[0]?.status, "not-assessed");
-    assert.match(report.clinicianSummary.questionAnswers[1]!.answer, /No defensible enrollment comparison/);
+    assert.match(report.clinicianSummary.questionAnswers[1]!.answer, /Enrollment has not been benchmarked/);
 });
 test("source failure is an interrupted assessment rather than negative evidence", () => {
     const s = createState(concept);

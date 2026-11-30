@@ -1,5 +1,6 @@
+import { plainText, displayValue, sourceSections, readableDate, sourceName, businessText, reviewError, traceSummary, dimensionView, decisionLabel, searchFocus } from "./presentation.js";
 const $ = (id) => document.getElementById(id);
-const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
+const esc = (value) => plainText(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]);
 const EXAMPLE = "Planning a randomized phase 2 trial of a PD-1 inhibitor versus docetaxel in adults with previously treated advanced non-small cell lung cancer. The primary endpoint is progression-free survival. We plan to enroll 180 participants and follow them for 52 weeks.";
 
 const FIELDS = [
@@ -53,13 +54,13 @@ function ensureThinkingPanel() {
   if (thinkingPanel) return thinkingPanel;
   thinkingPanel = document.createElement("details");
   thinkingPanel.className = "thinking-group is-running";
-  thinkingPanel.innerHTML = `<summary class="thinking-summary"><span class="thinking-indicator" aria-hidden="true"></span><span class="thinking-heading"><span class="thinking-title">Thinking…</span><span class="thinking-status" role="status" aria-live="polite">Reading the study design</span></span><span class="thinking-meta"><span class="thinking-duration">0.0s</span><span class="thinking-count">0 updates</span></span><span class="thinking-chevron" aria-hidden="true">⌄</span></summary><div class="thinking-content"><p class="thinking-note">Research activity, source results and verification checks.</p><ol class="thinking-steps"></ol></div>`;
+  thinkingPanel.innerHTML = `<summary class="thinking-summary"><span class="thinking-indicator" aria-hidden="true"></span><span class="thinking-heading"><span class="thinking-title">Thinking…</span><span class="thinking-status" role="status" aria-live="polite">Reading the study design</span></span><span class="thinking-meta"><span class="thinking-duration">0.0s</span><span class="thinking-count">0 updates</span></span><span class="thinking-chevron" aria-hidden="true">⌄</span></summary><div class="thinking-content"><p class="thinking-note">Research progress, study comparisons and evidence checks.</p><ol class="thinking-steps"></ol></div>`;
   $("log").appendChild(thinkingPanel);
   return thinkingPanel;
 }
 
 function setThinkingStatus(message) {
-  if (thinkingPanel) thinkingPanel.querySelector(".thinking-status").textContent = message;
+  if (thinkingPanel) thinkingPanel.querySelector(".thinking-status").textContent = plainText(message);
 }
 
 function syncActivity() {
@@ -179,10 +180,10 @@ function traceEvent(event) {
     "tool-failed": ["rep", "Tool unavailable"], replanned: ["rep", "Replanning"],
     "budget-exhausted": ["rep", "Budget reached"], "run-completed": ["done", "Complete"], "run-failed": ["rep", "Stopped"],
   };
-  const [kind, label] = mapping[event.type] ?? ["think", event.type];
-  const details = event.data ? `<details class="raw"><summary>Structured details</summary><div class="tool-box">${esc(JSON.stringify(event.data, null, 2))}</div></details>` : "";
-  addTimeline(kind, `<span class="activity-step-label">${esc(label)}</span>${esc(event.message)}${event.tool ? `<div class="tool-box"><span class="tool-name">${esc(event.tool)}</span></div>` : ""}${details}`);
-  setThinkingStatus(event.message);
+  const [kind] = mapping[event.type] ?? ["think"];
+  const update = traceSummary(event);
+  addTimeline(kind, `<span class="activity-step-label">${esc(update.label)}</span>${esc(update.message)}`);
+  setThinkingStatus(update.message);
   if (event.type === "tool-completed") {
     const count = event.data?.trialCount || event.data?.literatureCount || 0;
     $("c-src").textContent = String(Number($("c-src").textContent) + 1);
@@ -228,13 +229,14 @@ function supportingSources(ids = []) {
 }
 
 function pdfText(value) {
-  return String(value ?? "")
+  return plainText(value)
+    .replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/±/g, "+/-").replace(/×/g, " x ").replace(/[µμ]/g, "micro").replace(/α/g, "alpha").replace(/β/g, "beta")
     .replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
     .replace(/[\u2013\u2014]/g, "-").replace(/\u2026/g, "...")
     .normalize("NFKD").replace(/[^\x20-\x7E]/g, "?");
 }
 function wrapPdfText(value, width) {
-  const words = pdfText(value).split(/\s+/).filter(Boolean);
+  const words = pdfText(plainText(value)).split(/\s+/).filter(Boolean);
   const lines = [];
   let line = "";
   for (const word of words) {
@@ -251,7 +253,6 @@ function createReviewPdf(review) {
     ...(review.bottomLine.sourceIds ?? []),
     ...review.designChecks.flatMap((check) => check.sourceIds ?? []),
     ...review.clinicianSummary.questionAnswers.flatMap((item) => item.sourceIds),
-    ...(review.findings ?? []).flatMap((finding) => [...finding.evidence, ...finding.contradictoryEvidence].map((ref) => ref.sourceId)),
   ]);
   const sources = review.evidenceLibrary.filter((source) => referencedIds.has(source.id));
   const blocks = [
@@ -267,31 +268,31 @@ function createReviewPdf(review) {
     { text: "DESIGN FINDINGS", size: 11, bold: true, after: 6 },
     ...review.designChecks.flatMap((check) => [
       { text: `${check.choice} - ${check.verdict}`, size: 10, bold: true, after: 3 },
-      { text: `${check.text} ${(check.sourceIds ?? []).map((id) => `[${id}]`).join(" ")}`, size: 10, indent: 10, after: 8 },
+      { text: `${businessText(check.text)} ${(check.sourceIds ?? []).map((id) => `[${id}]`).join(" ")}`, size: 10, indent: 10, after: 8 },
     ]),
-    { text: "CANDIDATE APPLICABILITY", size: 11, bold: true, after: 6 },
-    ...(review.comparatorAssessments ?? []).map((assessment) => ({ text: `${assessment.nctId}: ${assessment.decision}. ${assessment.reasons.join(" ")}`, size: 10, after: 8 })),
-    { text: "VERIFICATION", size: 11, bold: true, after: 6 },
-    { text: "Checks cover field values and provenance, not clinical suitability or semantic equivalence.", size: 10, after: 8 },
     { text: "EVIDENCE GAPS", size: 11, bold: true, after: 6 },
-    ...(review.evidenceGaps.length ? review.evidenceGaps : ["No material gap was recorded in this bounded run."]).map((gap) => ({ text: `- ${gap}`, size: 10, after: 5 })),
+    ...(review.evidenceGaps.length ? review.evidenceGaps : ["No material gap was recorded in this bounded run."]).map((gap) => ({ text: `- ${businessText(gap)}`, size: 10, after: 5 })),
     { text: "CITED SOURCES", size: 11, bold: true, after: 6 },
     ...sources.flatMap((source) => [
       { text: `[${source.id}] ${source.title}`, size: 10, bold: true, after: 3 },
-      { text: source.passage, size: 9, indent: 10, after: 3 },
+      { text: `Retrieved ${readableDate(source.retrievedAt)}. Read the original source for the full study details.`, size: 9, indent: 10, after: 3 },
       { text: source.url, size: 8, indent: 10, after: 9 },
     ]),
     { text: "Decision support only. This review does not create or approve a protocol and requires qualified clinical, statistical, regulatory and operational review.", size: 8, after: 0 },
   ];
   const pages = [[]];
   let y = 744;
-  for (const block of blocks) {
+  for (const [blockIndex, block] of blocks.entries()) {
     const size = block.size ?? 10;
     const indent = block.indent ?? 0;
     const maxChars = Math.max(28, Math.floor((504 - indent) / (size * .52)));
     const lines = wrapPdfText(block.text, maxChars);
     const needed = lines.length * (size + 4) + (block.after ?? 0);
-    if (y - needed < 52) { pages.push([]); y = 744; }
+    const nextBlock = blocks[blockIndex + 1];
+    const nextSize = nextBlock?.size ?? 10;
+    const nextWidth = Math.max(28, Math.floor((504 - (nextBlock?.indent ?? 0)) / (nextSize * .52)));
+    const keepWithNext = block.bold && nextBlock ? Math.min(600, wrapPdfText(nextBlock.text, nextWidth).length * (nextSize + 4) + (nextBlock.after ?? 0)) : 0;
+    if (y - needed - keepWithNext < 52) { pages.push([]); y = 744; }
     for (const line of lines) {
       if (y - (size + 4) < 52) { pages.push([]); y = 744; }
       pages.at(-1).push({ text: line, x: 54 + indent, y, size, bold: block.bold });
@@ -341,38 +342,40 @@ function renderReview(payload) {
   $("rv-bottom").innerHTML = `<section class="clinical-summary"><h2>${esc(brief.headline)}</h2><p>${esc(brief.overview)}</p><p class="summary-coverage">${esc(brief.evidenceNote)}</p></section>`;
   $("rv-priorities").innerHTML = brief.priorities.map((priority) => `<li>${esc(priority)}</li>`).join("");
   const statusLabels = { "evidence-found": "Reported evidence", "needs-input": "Clarify protocol details", "limited-evidence": "Further review needed", "not-assessed": "Not answered by this search" };
-  $("rv-answers").innerHTML = brief.questionAnswers.map((item) => `<article class="question-answer"><div class="answer-label"><span class="verdict ${item.status === "evidence-found" ? "v-ok" : "v-caution"}">${statusLabels[item.status]}</span></div><h3>${esc(item.question.text)}</h3><p>${esc(item.answer)}</p><p class="answer-next"><b>Next:</b> ${esc(item.nextStep)}</p>${supportingSources(item.sourceIds)}</article>`).join("");
-  $("rv-screening-note").textContent = brief.screeningNote;
+  $("rv-answers").innerHTML = brief.questionAnswers.map((item) => `<article class="question-answer"><div class="answer-label"><span class="verdict ${item.status === "evidence-found" ? "v-ok" : "v-caution"}">${statusLabels[item.status]}</span></div><h3>${esc(item.question.text)}</h3><p>${esc(businessText(item.answer))}</p><p class="answer-next"><b>Next:</b> ${esc(businessText(item.nextStep))}</p>${supportingSources(item.sourceIds)}</article>`).join("");
+  $("rv-screening-note").textContent = businessText(brief.screeningNote);
   $("rv-study-details").innerHTML = FIELDS.map((definition) => `<p><b>${esc(definition.label)}:</b> ${esc(review.concept[definition.key] ?? "Not specified")}</p>`).join("");
   $("rv-checks").innerHTML = review.designChecks.map((check) => {
     const label = check.verdict === "supported" ? "Direct precedent" : check.verdict === "caution" ? "Needs review" : "No evidence";
     const className = check.verdict === "supported" ? "v-ok" : check.verdict === "caution" ? "v-caution" : "v-gap";
-    return `<tr><td>${esc(check.choice)}</td><td><span class="verdict ${className}">${label}</span></td><td>${esc(check.text)} ${citationButtons(check.sourceIds)}</td></tr>`;
+    return `<tr><td>${esc(check.choice)}</td><td><span class="verdict ${className}">${label}</span></td><td>${esc(businessText(check.text))} ${citationButtons(check.sourceIds)}</td></tr>`;
   }).join("");
   $("rv-actions").innerHTML = (review.designOptions.length ? review.designOptions : ["Review the evidence and remaining gaps with the study team."]).map((action, index) => `<div class="action-card"><div class="ac-label">Action ${index + 1}</div><div class="ac-title">Design decision</div><div class="ac-body">${esc(action)}</div></div>`).join("");
   $("rv-std").innerHTML = standardRows(review).map(([standard, status, text]) => `<tr><td>${standard}</td><td><span class="verdict ${status === "Missing" ? "v-gap" : "v-caution"}">${status}</span></td><td style="color:var(--mute);font-size:13px">${esc(text)}</td></tr>`).join("");
   const conflictIds = [...new Set((review.findings ?? []).flatMap((finding) => finding.contradictoryEvidence.map((ref) => ref.sourceId)))];
   $("rv-contra").innerHTML = conflictIds.length ? `Conflicting retrieved versions require review. ${citationButtons(conflictIds)}` : "No conflicting versions were observed in this run; agreement across all evidence was not established.";
-  $("rv-findings").innerHTML = (review.findings ?? []).filter((finding) => finding.scope.aspect === "applicability" || finding.verification.status === "suppressed").map((finding) => `<details class="finding-card"><summary><span class="verdict v-${finding.verification.status === "suppressed" ? "gap" : "caution"}">${esc(finding.claimType)} · ${esc(finding.verification.status)}</span> ${esc(finding.scope.nctId ?? "Evidence gap")}</summary><p>${esc(finding.statement)}</p>${citationButtons([...new Set(finding.evidence.map((ref) => ref.sourceId))])}<ul>${[...finding.applicabilityLimits, ...finding.missingInformation, ...finding.verification.issues].map((text) => `<li>${esc(text)}</li>`).join("")}</ul></details>`).join("");
-  $("rv-verification").textContent = "Field and provenance verification only. Clinical suitability and semantic equivalence require expert review.";
-  $("rv-limits").innerHTML = (review.evidenceGaps.length ? review.evidenceGaps : ["No material gap was recorded in this bounded run."]).map((gap) => `<li>${esc(gap)}</li>`).join("");
+  $("rv-limits").innerHTML = (review.evidenceGaps.length ? review.evidenceGaps : ["No material gap was recorded in this bounded run."]).map((gap) => `<li>${esc(businessText(gap))}</li>`).join("");
 
   const assessments = review.comparatorAssessments ?? [];
   $("bench-stat").textContent = `${trials.length} candidates · ${review.comparableTrials.length} included`;
   $("bench-note").textContent = `Uncertain and excluded candidates do not contribute to endpoint or enrollment precedent. ${enrollments.length ? `Included-set enrollment median: ${enrollmentMedian}.` : "No included-set enrollment comparison is available."}`;
   $("bench-body").innerHTML = trials.map((trial) => {
     const assessment = assessments.find((assessment) => assessment.nctId === trial.nctId);
-    return `<tr><td><a href="${esc(trial.url)}" target="_blank" rel="noopener">${esc(trial.nctId)}</a></td><td><span class="verdict ${assessment?.decision === "include" ? "v-ok" : assessment?.decision === "exclude" ? "v-gap" : "v-caution"}">${esc(assessment?.decision ?? "uncertain")}</span></td><td>${esc(trial.phase.join(", "))}</td><td>${esc(trial.enrollment ?? "—")}</td><td>${esc(trial.primaryOutcomes?.[0]?.measure ?? "—")}</td></tr><tr><td colspan="5"><details><summary>Applicability reasons and evidence</summary>${(assessment?.dimensions ?? []).map((dimension) => `<p><b>${esc(dimension.dimension)} · ${esc(dimension.status)}</b><br>${esc(dimension.reason)} ${citationButtons([...new Set(dimension.evidence.map((ref) => ref.sourceId))])}</p>`).join("")}<p>${esc(assessment?.applicabilityLimits.join(" ") ?? "")}</p></details></td></tr>`;
+    return `<tr><td><a href="${esc(trial.url)}" target="_blank" rel="noopener">${esc(trial.nctId)}</a></td><td><span class="verdict ${assessment?.decision === "include" ? "v-ok" : assessment?.decision === "exclude" ? "v-gap" : "v-caution"}">${esc(decisionLabel(assessment?.decision))}</span></td><td>${esc(displayValue(trial.phase, "phase"))}</td><td>${esc(trial.enrollment ?? "—")}</td><td>${esc(trial.primaryOutcomes?.[0]?.measure ?? "—")}</td></tr><tr><td colspan="5"><details><summary>Applicability reasons and evidence</summary>${(assessment?.dimensions ?? []).map((dimension) => { const view = dimensionView(dimension); return `<p><b>${esc(view.label)} · ${esc(view.status)}</b><br>${esc(view.note)} ${citationButtons([...new Set(dimension.evidence.map((ref) => ref.sourceId))])}</p>`; }).join("")}<p>Review patient, treatment and measurement differences before applying this study to the proposal.</p></details></td></tr>`;
   }).join("") || "<tr><td colspan='5'>No registry candidates were retrieved.</td></tr>";
 
-  const coverage = review.sourceCoverage.map((source) => `${source.source}: ${source.status}${source.status === "completed" ? ` (${source.records})` : ""}`).join(" · ");
-  $("ev-banner").textContent = `Live evidence only. ${coverage}. Planned source families are not counted.`;
-  $("ev-list").innerHTML = review.evidenceLibrary.map((source) => `<div class="ev-card" id="ev-${esc(source.id)}" data-source="${esc(source.id)}"><div class="ev-head"><span class="ev-id">[${esc(source.id)}]</span><span class="tag t-${source.type}">${esc(source.type)}</span><span class="ev-title">${esc(source.title)}</span></div><blockquote>${esc(source.passage)}</blockquote><div class="ev-foot"><a href="${esc(source.url)}" target="_blank" rel="noopener">Open source</a><span>${esc(source.identifier)}</span><span>${esc(source.retrievedAt ?? "Retrieval time unavailable")}</span><button class="mark-source" type="button">Flag for review (local)</button></div></div>`).join("") || "<p>No evidence passage was retained.</p>";
-  $("ev-list").querySelectorAll(".mark-source").forEach((button) => { button.onclick = () => { const card = button.closest(".ev-card"); card.classList.toggle("excluded"); button.textContent = card.classList.contains("excluded") ? "Clear local flag" : "Flag for review (local)"; }; });
+  const coverage = review.sourceCoverage.map((source) => `${sourceName(source.source)}: ${{ completed: "searched", failed: "unavailable", "not-run": "not searched" }[source.status]}${source.status === "completed" ? ` (${source.records} records)` : ""}`).join(" · ");
+  $("ev-banner").textContent = `Supporting evidence. ${coverage}. Unavailable sources were not assessed.`;
+  $("ev-list").innerHTML = review.evidenceLibrary.map((source) => {
+    const sections = sourceSections(source);
+    const content = sections.map((section) => section.long ? `<details class="evidence-section"><summary>${esc(section.label)}</summary><div class="source-excerpt">${esc(section.text)}</div></details>` : `<dl class="evidence-fact"><dt>${esc(section.label)}</dt><dd>${esc(section.text)}</dd></dl>`).join("");
+    return `<article class="ev-card" id="ev-${esc(source.id)}" data-source="${esc(source.id)}"><div class="ev-head"><span class="ev-id">[${esc(source.id)}]</span><span class="tag t-${source.type}">${source.type === "Registry" ? "Trial record" : "Research article"}</span><span class="ev-title">${esc(source.title.startsWith(source.identifier + ": ") ? source.title.slice(source.identifier.length + 2) : source.title)}</span></div><div class="evidence-facts">${content || "<p>Details are available in the original source.</p>"}</div><div class="ev-foot"><a href="${esc(source.url)}" target="_blank" rel="noopener">Read original source</a><span>${esc(source.identifier)}</span><span>Retrieved ${esc(readableDate(source.retrievedAt))}</span><button class="mark-source" type="button" title="Add a follow-up flag; this does not change the study comparison.">Flag for follow-up</button></div></article>`;
+  }).join("") || "<p>No supporting study record was available in this review.</p>";
+  $("ev-list").querySelectorAll(".mark-source").forEach((button) => { button.onclick = () => { const card = button.closest(".ev-card"); card.classList.toggle("excluded"); button.textContent = card.classList.contains("excluded") ? "Clear flag" : "Flag for follow-up"; }; });
 
   const completed = review.trace.filter((event) => event.type === "tool-completed");
-  $("sf-rows").innerHTML = completed.map((event) => `<div class="sf-row"><code>${esc(event.tool)}</code><span>${esc(event.data?.query ?? "Query preserved in execution trace")}</span><span>${esc(event.timestamp)}</span><b>${esc(event.data?.trialCount || event.data?.literatureCount || 0)}</b></div>`).join("") || "<p>No completed search was recorded.</p>";
-  $("sf-note").textContent = "Counts come from this run. No deduplication or exclusion count is claimed unless the execution trace records it.";
+  $("sf-rows").innerHTML = completed.map((event) => `<div class="sf-row"><span>${esc(sourceName(event.tool))}</span><span>${esc(searchFocus(event, review.concept))}</span><span>${esc(readableDate(event.timestamp))}</span><b>${esc(event.data?.trialCount || event.data?.literatureCount || 0)}</b></div>`).join("") || "<p>No completed search was recorded.</p>";
+  $("sf-note").textContent = "This history shows the sources searched, the study topics used and the number of results returned during this review.";
 
   review.trace.filter((event) => ["applicability-screened", "verification-completed"].includes(event.type)).forEach(traceEvent);
   syncActivity();
@@ -414,20 +417,20 @@ async function start(text) {
     if (currentRun !== runId) return;
     fields = payload.extraction;
     const found = FIELDS.filter((definition) => fields[definition.key]?.value).length;
-    reading.textContent = `Extracted ${found} study details. Confirm the review questions and fill any known gaps before searching.`;
+    reading.textContent = `Found ${found} study details. Confirm the review questions and fill any known gaps before searching.`;
     renderFields(); setStage(1);
     await confirmReviewScope();
     if (currentRun !== runId) return;
-    setStage(2); addTimeline("think", "The agent is selecting the next evidence tool from the remaining design questions.");
+    setStage(2); addTimeline("think", "Preparing the searches for your review questions.");
     const result = await runResearch(conceptFromFields());
     if (currentRun !== runId) return;
     const complete = result.review.status === "complete";
-    setStage(3); addTimeline(complete ? "done" : "rep", complete ? "The structured review and evidence trail are ready." : "The investigation stopped; available evidence and gaps remain reviewable.");
+    setStage(3); addTimeline(complete ? "done" : "rep", complete ? "The review summary and supporting evidence are ready." : "The investigation stopped; available evidence and gaps remain reviewable.");
     renderReview(result); setStage(complete ? 4 : 3); stopClock();
-    finishThinking(complete, result.review.stopReason);
+    finishThinking(complete, complete ? null : reviewError(result.review.stopReason));
   } catch (error) {
-    stopClock(); addTimeline("rep", `<span style="color:var(--red)">${esc(error.message)}</span>`);
-    finishThinking(false, error.message);
+    stopClock(); addTimeline("rep", `<span style="color:var(--red)">${esc(reviewError(error.message))}</span>`);
+    finishThinking(false, reviewError(error.message));
   }
 }
 
@@ -448,6 +451,6 @@ $("calc-btn").onclick = () => {
 $("export-pdf").onclick = exportReviewPdf;
 
 fetch("/api/health").then((response) => response.json()).then((health) => {
-  document.querySelector("#topbar .badge").title = health.agentModeAvailable ? "Agent ready" : "Agent unavailable · configure OPENAI_API_KEY";
+  document.querySelector("#topbar .badge").title = health.agentModeAvailable ? "Agent ready" : "Review service unavailable. Please contact your administrator.";
   $("start-btn").disabled = !health.agentModeAvailable;
 }).catch(() => { document.querySelector("#topbar .badge").title = "Agent unavailable"; $("start-btn").disabled = true; });

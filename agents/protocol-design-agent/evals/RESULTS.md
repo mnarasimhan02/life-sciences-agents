@@ -1,5 +1,27 @@
 # Recorded validation
 
+## Reviewer-facing presentation update — November 30, 2026
+
+- Typecheck and JavaScript syntax checks passed.
+- Regression suite: 46 passed; 2 opt-in integration checks skipped.
+- Synthetic engineering suite: 13 / 13 passed; frozen-source scenarios: 10 / 10 passed.
+- A live browser review checked the summary, study comparisons, evidence, search
+  history and progress views. A complete rendered-text scan found no raw field
+  paths, tool identifiers, query syntax, debug details or literal markup.
+- Source cards use reviewer labels, readable values and local-format dates.
+  Original source fields and passages remain unchanged in the audit record.
+- A reviewer-report export was generated from a live public-source review. All
+  nine pages were checked for technical-content leakage; the first and last pages
+  were rendered for layout review. The report contains summary, answers, limits
+  and source references rather than full source-record dumps.
+- Clinical comparisons and symbols are preserved during markup cleanup. A
+  literature-progress count issue found during browser inspection was corrected
+  and covered by a regression test.
+
+These checks validate presentation and data handling, not clinical correctness.
+Earlier integration results below retain their original run context.
+
+
 Clinician-facing review workflow release candidate, run on November 29, 2026
 (America/New_York), using Node v26.13.1. These are engineering observations,
 not clinical performance measurements.

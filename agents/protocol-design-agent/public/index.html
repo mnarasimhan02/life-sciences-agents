@@ -336,6 +336,16 @@ details.raw summary { cursor: pointer; }
 .review-detail > summary { font-size: 13px; font-weight: 600; }
 @media(max-width:700px) { .intake-grid { grid-template-columns: 1fr; } #workspace.review-mode #rail { display: none; } }
 #workspace.awaiting-scope .stage-item.active .si { animation: none; border-top-color: currentColor; }
+.evidence-facts { margin: 12px 0; }
+.evidence-fact { display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; line-height: 1.55; }
+.evidence-fact dt { color: var(--mute); }
+.evidence-fact dd { margin: 0; overflow-wrap: anywhere; }
+.evidence-section { margin: 12px 0; font-size: 13px; }
+.evidence-section summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.source-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 8px; line-height: 1.7; color: var(--ink); }
+@media(max-width: 700px) { .evidence-fact { grid-template-columns: 1fr; gap: 3px; } }
+.rp-tabs { overflow-x: auto; }
+.rp-tab { white-space: nowrap; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -397,7 +407,7 @@ details.raw summary { cursor: pointer; }
       <div class="help-step"><b>01 · READ</b><span>Extract stated design choices and retain their source wording.</span></div><div class="help-step"><b>02 · CLARIFY</b><span>Ask only about missing details that affect the review.</span></div>
       <div class="help-step"><b>03 · RESEARCH</b><span>Search live public trial and literature sources.</span></div><div class="help-step"><b>04 · REVIEW</b><span>Return cited findings, gaps and specialist questions.</span></div>
     </div></section>
-    <section class="help-section"><h3>What you receive</h3><div class="help-item"><span>A cited summary, design findings, comparable trials, evidence passages, exact search records and a PDF export containing the summary and citations.</span></div></section>
+    <section class="help-section"><h3>What you receive</h3><div class="help-item"><span>A cited summary, design findings, comparable trials, relevant study details, search history and a PDF export containing the summary and citations.</span></div></section>
     <div class="help-note"><b>Decision support only.</b> The agent does not create or approve a protocol. Outputs require qualified clinical, statistical, regulatory and operational review. ClinicalTrials.gov and PubMed are live; other source families shown in the app are planned integrations.</div>
   </div>
 </dialog>
@@ -418,8 +428,8 @@ details.raw summary { cursor: pointer; }
       <div class="rail-label">Coverage</div>
       <div class="counter-grid">
         <div class="counter-cell"><div class="cv" id="c-src">0</div><div class="ck">searches</div></div>
-        <div class="counter-cell"><div class="cv" id="c-scr">0</div><div class="ck">candidate records</div></div>
-        <div class="counter-cell"><div class="cv" id="c-kep">0</div><div class="ck">auto-included</div></div>
+        <div class="counter-cell"><div class="cv" id="c-scr">0</div><div class="ck">study records</div></div>
+        <div class="counter-cell"><div class="cv" id="c-kep">0</div><div class="ck">comparison studies</div></div>
         <div class="counter-cell"><div class="cv" id="c-el">0.0s</div><div class="ck">elapsed</div></div>
       </div>
     </div>
@@ -444,10 +454,10 @@ details.raw summary { cursor: pointer; }
     <div id="rp-main" hidden style="display:flex;flex-direction:column;height:100%;">
       <div class="rp-tabs" role="tablist">
         <button class="rp-tab on" data-pane="p-review" role="tab">Review</button>
-        <button class="rp-tab" data-pane="p-bench" role="tab">Candidates</button>
+        <button class="rp-tab" data-pane="p-bench" role="tab">Study comparisons</button>
         <button class="rp-tab" data-pane="p-evidence" role="tab">Evidence</button>
-        <button class="rp-tab" data-pane="p-flow" role="tab">Search</button>
-        <button class="rp-tab" data-pane="p-activity" role="tab">Activity</button>
+        <button class="rp-tab" data-pane="p-flow" role="tab">Search history</button>
+        <button class="rp-tab" data-pane="p-activity" role="tab">Review progress</button>
       </div>
       <div class="rp-content" id="rp-content">
 
@@ -477,11 +487,11 @@ details.raw summary { cursor: pointer; }
 
         <!-- BENCHMARK PANE -->
         <div class="rp-pane" id="p-bench">
-          <div class="rp-h">Candidate applicability <span id="bench-stat"></span></div>
+          <div class="rp-h">Study comparisons <span id="bench-stat"></span></div>
           <p style="font-size:13px;color:var(--mute);margin-bottom:14px" id="bench-note"></p>
           <div style="overflow-x:auto">
             <table class="dc-table" id="bench-tbl">
-              <thead><tr><th>Trial</th><th>Decision</th><th>Phase</th><th>N</th><th>Endpoint</th></tr></thead>
+              <thead><tr><th>Trial</th><th>Review assessment</th><th>Phase</th><th>Participants</th><th>Endpoint</th></tr></thead>
               <tbody id="bench-body"></tbody>
             </table>
           </div>
@@ -491,16 +501,14 @@ details.raw summary { cursor: pointer; }
         <div class="rp-pane" id="p-evidence">
           <div class="ev-banner" id="ev-banner"></div>
           <div id="ev-list"></div>
-          <details class="review-detail"><summary>Technical claim verification</summary>
-            <p id="rv-verification" class="finding-note"></p><div id="rv-findings"></div>
-          </details>
+
         </div>
 
         <!-- SEARCH FLOW PANE -->
         <div class="rp-pane" id="p-flow">
-          <div class="rp-h">Reproducible search flow</div>
+          <div class="rp-h">Search history</div>
           <div style="overflow-x:auto">
-            <div class="sf-row"><span>Source</span><span>Query (exact)</span><span>Retrieved</span><span>Records</span></div>
+            <div class="sf-row"><span>Source</span><span>Study topics searched</span><span>Retrieved</span><span>Records</span></div>
             <div id="sf-rows"></div>
           </div>
           <div style="margin-top:16px;font-size:12px;color:var(--faint)" id="sf-note"></div>
@@ -508,8 +516,8 @@ details.raw summary { cursor: pointer; }
 
         <!-- AUDITABLE AGENT ACTIVITY -->
         <div class="rp-pane" id="p-activity">
-          <div class="rp-h">Agent activity <span>Decisions, tool calls and observations</span></div>
-          <p style="font-size:13px;color:var(--mute);margin-bottom:18px">The activity log is retained for auditability. It is secondary to the review deliverable.</p>
+          <div class="rp-h">Agent activity <span>Research progress and source checks</span></div>
+          <p style="font-size:13px;color:var(--mute);margin-bottom:18px">See which research steps were completed and where further review is needed.</p>
           <div id="activity-log"></div>
         </div>
 
