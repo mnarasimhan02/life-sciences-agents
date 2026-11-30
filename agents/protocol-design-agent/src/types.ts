@@ -7,6 +7,10 @@ export type StudyConcept = {
   intervention?: string;
   mechanism?: string;
   population?: string;
+  populationCriteria?: { minimumAge?: string; maximumAge?: string; sex?: string; healthyVolunteers?: boolean };
+  treatmentSetting?: string;
+  endpointTimeFrame?: string;
+  endpointAssessmentMethod?: string;
   primaryEndpoint?: string;
   comparator?: string;
   enrollmentTarget?: number;
@@ -19,6 +23,7 @@ export type StudyConcept = {
 export type Outcome = {
   measure: string;
   timeFrame: string | null;
+  description?: string | null;
 };
 
 export type ComparableTrial = {
@@ -34,6 +39,7 @@ export type ComparableTrial = {
   allocation: string | null;
   masking: string | null;
   eligibilityCriteria: string | null;
+  populationCharacteristics?: { minimumAge: string | null; maximumAge: string | null; sex: string | null; healthyVolunteers: boolean | null };
   url: string;
 };
 
@@ -58,6 +64,9 @@ export type EvidenceSource = {
   retrievedAt: string | null;
   retrievalAction: number | null;
   query: string | null;
+  fields: EvidenceField[];
+  retrievalMode?: "tool-result" | "snapshot-replay" | "synthetic-injection";
+  snapshotSha256?: string | null;
 };
 
 export type DesignCheck = {
@@ -68,6 +77,7 @@ export type DesignCheck = {
 };
 
 export type ToolResult = {
+  sourceProvenance?: { retrievedAt: string; url: string; snapshotSha256: string; mode: "snapshot-replay" | "synthetic-injection" };
   tool: ToolName;
   ok: boolean;
   mode?: SearchMode;
@@ -78,6 +88,8 @@ export type ToolResult = {
 };
 
 export type TraceType =
+  | "applicability-screened"
+  | "verification-completed"
   | "evidence-conflict"
   | "run-started"
   | "model-decision"
@@ -138,6 +150,10 @@ export type EndpointAssessment = {
 };
 
 export type DesignReview = {
+  candidateTrials: ComparableTrial[];
+  comparatorAssessments: ComparatorAssessment[];
+  findings: ReviewFinding[];
+  verificationSummary: { mode: "structural-and-deterministic"; verified: number; narrowed: number; suppressed: number; unresolved: number; limitations: string[] };
   stopReason: string | null;
   unresolvedPaths: string[];
   runId: string;
@@ -172,3 +188,50 @@ export interface AgentTool {
   readonly name: ToolName;
   execute(state: Readonly<AgentState>, decision: Extract<PlanDecision, { kind: "use-tool" }>, signal: AbortSignal): Promise<ToolResult>;
 }
+
+export type EvidenceField = { path: string; value: unknown; passage: string };
+export type EvidenceReference = { sourceId: string; fieldPath: string; passage: string };
+export type ComparisonDimension = {
+  dimension: "condition" | "phase" | "population" | "treatment-setting" | "intervention" | "endpoint" | "follow-up";
+  status: "match" | "mismatch" | "uncertain" | "not-specified";
+  proposed: string | null;
+  observed: string | null;
+  reason: string;
+  evidence: EvidenceReference[];
+};
+export type EndpointComparison = {
+  measure: "text-match" | "different-text" | "missing";
+  timeFrame: "text-match" | "different-text" | "missing";
+  assessmentMethod: "text-match" | "different-text" | "missing";
+  outcomeIndex: number | null;
+  decision: "same-reported-definition" | "uncertain";
+  limitations: string[];
+};
+export type ComparatorAssessment = {
+  nctId: string;
+  sourceId: string;
+  decision: "include" | "exclude" | "uncertain";
+  scope: "proposed-design-precedent";
+  reasons: string[];
+  dimensions: ComparisonDimension[];
+  endpoint: EndpointComparison;
+  missingInformation: string[];
+  applicabilityLimits: string[];
+  contradictoryEvidence: EvidenceReference[];
+};
+export type ReviewFinding = {
+  id: string;
+  claimType: "observation" | "inference" | "unknown";
+  statement: string;
+  scope: { nctId: string | null; aspect: string };
+  evidence: EvidenceReference[];
+  observations: Array<{ reference: EvidenceReference; value: unknown }>;
+  contradictoryEvidence: EvidenceReference[];
+  applicabilityLimits: string[];
+  missingInformation: string[];
+  verification: {
+    mode: "structural-and-deterministic";
+    status: "verified" | "narrowed" | "suppressed" | "unresolved";
+    issues: string[];
+  };
+};

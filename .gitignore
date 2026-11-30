@@ -16,3 +16,6 @@ node_modules/
 coverage.xml
 htmlcov/
 
+
+# Generated benchmark replay reviews
+agents/protocol-design-agent/evals/benchmark-results/

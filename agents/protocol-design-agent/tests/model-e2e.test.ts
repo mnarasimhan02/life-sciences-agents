@@ -24,9 +24,10 @@ test("model extraction through live evidence review returns cited user-facing da
   };
   const result = await new SdkProtocolDesignAgent().review(concept);
   assert.equal(result.review.status, "complete");
-  assert.ok(result.review.comparableTrials.length > 0);
+  assert.ok(result.review.candidateTrials.length > 0);
   assert.ok(result.review.evidenceLibrary.length > 0);
   assert.ok(result.review.evidenceLibrary.every((source) => /^https:\/\//.test(source.url)));
-  assert.ok(result.review.designChecks.some((check) => check.sourceIds.length > 0));
+  assert.ok(result.review.findings.some((finding) => finding.evidence.length > 0));
+  assert.ok(result.review.comparatorAssessments.length > 0);
   assert.ok(result.review.trace.some((event) => event.type === "tool-completed" && typeof event.data?.query === "string"));
 });

@@ -12,12 +12,64 @@ Given a study concept, synopsis, or protocol excerpt, the application:
 2. asks focused questions only when a material review field is missing;
 3. lets the model select and call live evidence tools;
 4. replans after sparse results or tool failure;
-5. returns cited findings, comparable trials, evidence gaps, exact search records, and reviewer questions; and
+5. screens every retrieved candidate with cited include/exclude/uncertain reasons, verifies structured findings, and returns explicit gaps; and
 6. exports the review summary and cited sources as a PDF.
 
 Current live sources are ClinicalTrials.gov API v2 and PubMed E-utilities. EU CTIS, FDA, EMA, and ICH integrations are identified as planned and are not counted as searched.
 
-## Why this is a true agent
+## Comparator applicability and claim verification
+
+A registry hit is a **candidate**, not automatically a comparable trial. The
+review retains every candidate and reports seven dimensions: condition, phase,
+population, treatment setting, intervention, endpoint definition and the reported
+primary-outcome assessment window. Each dimension records the proposed value,
+observed value, reason and exact source-field references.
+
+- **Include** means the required supplied text/field constraints pass conservative
+  screening. It does not establish clinical suitability. Unspecified treatment
+  setting and unprovided eligibility details remain explicit limitations.
+- **Exclude** records a direct phase-set discrepancy or an explicit incompatible
+  sex/healthy-volunteer constraint. Exclusion is scoped to proposed-design precedent.
+- **Uncertain** preserves missing inputs, differing names or definitions, unresolved
+  setting, ambiguous outcomes, incomplete provenance and conflicting record versions.
+
+Only included candidates contribute to enrollment medians or endpoint precedent.
+Uncertain and excluded records remain visible in the **Candidates** tab with
+reasons and source citations. Search broadening uses included counts, not raw hits.
+
+Endpoint review compares the reported measure, assessment description and window.
+It preserves punctuation, inequalities and negation. Shared names alone are not
+equivalence, and synonyms, time-unit conversions and line-of-therapy inference are
+not guessed. Population inclusion currently requires an identical normalized full
+eligibility narrative, with any additional supplied structured constraints also
+matching. Matching age fields alone is insufficient. These deliberately strict
+rules can leave all live candidates uncertain; they are an auditable baseline,
+not a validated semantic comparator model.
+
+`findings` distinguish observations, inferences and unknowns. They retain exact
+source fields/passages, observed values, applicability limits, missing information,
+and contradictory evidence. Verification checks field/value agreement, passages,
+entity scope, canonical registry URL and retrieval provenance. Invalid support
+suppresses the finding; deterministic applicability inferences remain narrowed.
+This checks structural support and generated field statements, **not semantic
+entailment of arbitrary model prose or clinical validity**. Conflicting versions
+are retained as separately cited evidence and cannot support inclusion.
+
+## Benchmark development set
+
+[Ten public-record-derived cases](evals/benchmark/README.md) ship with frozen raw
+registry responses, exact field provenance, source timestamps and SHA-256 hashes.
+Controlled perturbations are explicitly labelled; they are not historical clinical
+errors. All ten cases remain pending expert adjudication, with no clinical gold
+labels or reported clinical accuracy. An [adjudication template](evals/benchmark/ADJUDICATION_TEMPLATE.json)
+is provided. All cases are development cases, not held-out evaluation data.
+
+```bash
+npm run benchmark:check
+npm run benchmark:check -- /tmp/protocol-benchmark-results
+```
+
+## Agent execution
 
 This is not retrieval followed by a fixed summary. The OpenAI Agents SDK runs a bounded model → tool → observation loop:
 
@@ -113,6 +165,7 @@ It uses the same public ClinicalTrials.gov and PubMed tools but is not the hoste
 npm run typecheck
 npm test
 npm run eval -- evals/latest-results.json
+npm run benchmark:check
 ```
 
 Optional live integration checks:
@@ -127,7 +180,7 @@ Optional model-directed end-to-end test, which incurs API usage:
 OPENAI_API_KEY=... npm run test:e2e:model
 ```
 
-Test coverage includes adaptive search, sparse evidence, tool failure and replanning, budget exhaustion, invalid concepts, phase filtering, production data-integrity guards, and source traceability.
+Test coverage includes adaptive search, sparse evidence, tool failure and replanning, budget exhaustion, invalid concepts, phase screening, candidate applicability, claim verification, frozen-source integrity, production data-integrity guards, and source traceability.
 
 Passing automated checks are not evidence of clinical validity. See [evals/README.md](evals/README.md) and [evals/EVALUATION_PLAN.md](evals/EVALUATION_PLAN.md).
 
@@ -202,10 +255,9 @@ This project is in active development. No clinical-performance, citation-entailm
 
 The shared review builder used by the CLI and web runtime retains every retrieved record in its evidence library.
 Each source records the query, retrieval timestamp, and trace action sequence;
-unknown provenance is represented as null. Registry update dates and literature publication dates are retained, and structured fields, abstracts and metadata are distinguished. Endpoint precedent uses normalized
-exact matching, not semantic equivalence. Literature search hits are retained
+unknown provenance is represented as null. Registry update dates and literature publication dates are retained, and structured fields, abstracts and metadata are distinguished. Endpoint precedent requires matching reported name, assessment description and window after conservative text normalization; semantic equivalence is not inferred. Literature search hits are retained
 for inspection and do not automatically support endpoint suitability claims.
-Enrollment medians describe only the retrieved set and are not power estimates.
+Enrollment medians describe only the included set and are not power estimates.
 Criterion counts and calculated visit rates are descriptive inputs; no validated
 complexity or burden score is claimed. Missing information remains an explicit gap.
 
@@ -225,3 +277,6 @@ Retry-After where present, and obey the run deadline. These HTTP attempts are
 inside a tool invocation; the reported tool-call budget counts invocations.
 SDK control tests use a scripted model adapter with synthetic evidence, and
 exercise the real SDK tool loop without claiming live model performance.
+
+Registry searches are bounded to one page of at most 50 records per search mode.
+Coverage is not exhaustive, and negative findings apply only to the retained set.

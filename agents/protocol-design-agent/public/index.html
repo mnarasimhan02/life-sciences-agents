@@ -270,6 +270,12 @@ details.raw summary { cursor: pointer; }
 @media (max-width: 1050px) { #workspace { grid-template-columns: 230px minmax(0,1fr); } .rp-pane { padding:22px 24px 40px } }
 @media (max-width: 850px) { #landing{background:var(--bg)}.landing-grid{grid-template-columns:1fr;gap:24px}.land-inner{padding:22px;max-width:680px}.land-inner h1{font-size:36px;max-width:none}.land-lead{margin-bottom:12px}.entry-panel{box-shadow:var(--shadow-md)}.composer textarea{min-height:130px}.help-steps{grid-template-columns:1fr 1fr}.help-step:nth-child(2){border-right:0}.help-step{border-bottom:1px solid var(--border)} }
 @media (max-width: 700px) { #app { height:100vh;overflow:hidden } #workspace { display:block;overflow:auto } #rail { border-right:0;border-bottom:1px solid var(--border) } #trace,#review-panel { max-height:none;overflow:visible } .trace-inner { padding:16px } .sf-row { grid-template-columns:1fr } #topbar .portfolio { display:none }.land-inner{padding:16px}.land-inner h1{font-size:30px}.land-lead{font-size:14px;line-height:1.5}.land-boundary{display:none}.entry-head{padding:14px 16px 10px}.composer textarea{padding:14px 16px;min-height:112px;font-size:14px}.coverage-note{display:none}.help-grid,.help-steps{grid-template-columns:1fr}.help-step{border-right:0}.help-body{padding:16px}.help-head{padding:16px} }
+.finding-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 13px; }
+.finding-card summary { cursor: pointer; }
+.finding-card p, .finding-card li { margin: 8px 0; line-height: 1.5; }
+.finding-card ul { padding-left: 18px; color: var(--mute); }
+.finding-note { font-size: 12px; color: var(--mute); margin-bottom: 10px; }
+.ev-card blockquote { max-height: 220px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -378,7 +384,7 @@ details.raw summary { cursor: pointer; }
     <div id="rp-main" hidden style="display:flex;flex-direction:column;height:100%;">
       <div class="rp-tabs" role="tablist">
         <button class="rp-tab on" data-pane="p-review" role="tab">Review</button>
-        <button class="rp-tab" data-pane="p-bench" role="tab">Benchmark</button>
+        <button class="rp-tab" data-pane="p-bench" role="tab">Candidates</button>
         <button class="rp-tab" data-pane="p-evidence" role="tab">Evidence</button>
         <button class="rp-tab" data-pane="p-flow" role="tab">Search</button>
         <button class="rp-tab" data-pane="p-activity" role="tab">Activity</button>
@@ -388,6 +394,9 @@ details.raw summary { cursor: pointer; }
         <!-- REVIEW PANE -->
         <div class="rp-pane on" id="p-review">
           <div id="rv-bottom"></div>
+          <div class="rp-h">Structured findings</div>
+          <p id="rv-verification" class="finding-note"></p>
+          <div id="rv-findings"></div>
           <div class="rp-h">Design check</div>
           <table class="dc-table">
             <thead><tr><th>Choice</th><th>Verdict</th><th>Finding</th></tr></thead>
@@ -423,11 +432,11 @@ details.raw summary { cursor: pointer; }
 
         <!-- BENCHMARK PANE -->
         <div class="rp-pane" id="p-bench">
-          <div class="rp-h">Comparable-trial benchmark <span id="bench-stat"></span></div>
+          <div class="rp-h">Candidate applicability <span id="bench-stat"></span></div>
           <p style="font-size:13px;color:var(--mute);margin-bottom:14px" id="bench-note"></p>
           <div style="overflow-x:auto">
             <table class="dc-table" id="bench-tbl">
-              <thead><tr><th>Trial</th><th>Phase</th><th>N</th><th>Alloc.</th><th>Endpoint</th><th>Status</th></tr></thead>
+              <thead><tr><th>Trial</th><th>Decision</th><th>Phase</th><th>N</th><th>Endpoint</th></tr></thead>
               <tbody id="bench-body"></tbody>
             </table>
           </div>

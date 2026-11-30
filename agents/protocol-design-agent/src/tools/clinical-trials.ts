@@ -11,7 +11,7 @@ function strings(value: unknown): string[] {
   return array(value).map(string).filter((item): item is string => Boolean(item));
 }
 
-function normalizeStudy(value: unknown): ComparableTrial | null {
+export function normalizeStudy(value: unknown): ComparableTrial | null {
   const study = record(value);
   const protocol = object(study, "protocolSection");
   const identification = object(protocol, "identificationModule");
@@ -39,12 +39,13 @@ function normalizeStudy(value: unknown): ComparableTrial | null {
       .filter((item): item is string => Boolean(item)),
     primaryOutcomes: array(outcomes.primaryOutcomes).map((item) => {
       const outcome = record(item);
-      return { measure: string(outcome.measure) ?? "Unspecified outcome", timeFrame: string(outcome.timeFrame) };
+      return { measure: string(outcome.measure) ?? "", timeFrame: string(outcome.timeFrame), description: string(outcome.description) };
     }),
     enrollment: number(enrollmentInfo.count),
     allocation: string(designInfo.allocation),
     masking: string(maskingInfo.masking),
     eligibilityCriteria: string(eligibility.eligibilityCriteria),
+    populationCharacteristics: { minimumAge: string(eligibility.minimumAge), maximumAge: string(eligibility.maximumAge), sex: string(eligibility.sex), healthyVolunteers: typeof eligibility.healthyVolunteers === "boolean" ? eligibility.healthyVolunteers : null },
     url: `https://clinicaltrials.gov/study/${nctId}`,
   };
 }
@@ -84,8 +85,7 @@ export class ClinicalTrialsSearchTool implements AgentTool {
       const payload = record(await getJson(url, signal));
       const trials = array(payload.studies)
         .map(normalizeStudy)
-        .filter((item): item is ComparableTrial => Boolean(item))
-        .filter((trial) => phaseMatches(state.concept.phase, trial.phase));
+        .filter((item): item is ComparableTrial => Boolean(item));
       return { tool: this.name, ok: true, mode, trials, query };
     } catch (error) {
       return { tool: this.name, ok: false, mode, trials: [], query, error: error instanceof Error ? error.message : String(error) };

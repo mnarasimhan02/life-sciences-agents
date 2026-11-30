@@ -1,3 +1,4 @@
+import { includedCount } from "./comparators.ts";
 import type { AgentState, PlanDecision } from "./types.ts";
 
 export type PlannerOptions = {
@@ -21,12 +22,12 @@ export class ProtocolDesignPlanner {
       };
     }
 
-    if (state.comparables.length < this.minimumComparables && !state.attemptedSearchModes.includes("broadened")) {
+    if (includedCount(state) < this.minimumComparables && !state.attemptedSearchModes.includes("broadened")) {
       return {
         kind: "use-tool",
         tool: "clinical-trials-search",
         mode: "broadened",
-        reason: `Only ${state.comparables.length} focused comparator(s) were found; broaden to condition and phase before judging the design.`,
+        reason: `Only ${includedCount(state)} candidate(s) passed applicability screening; broaden to condition and phase before judging the design.`,
       };
     }
 

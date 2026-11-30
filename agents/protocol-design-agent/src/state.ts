@@ -69,7 +69,7 @@ export function applyResult(state: AgentState, result: ToolResult): void {
     if (existing < 0) state.comparables.push(trial);
     else if (JSON.stringify(state.comparables[existing]) !== JSON.stringify(trial)) {
       gap(state, `Conflicting retrieved versions of ${trial.nctId}; retained the first record and both observations in the trace. Do not assume a historical or causal explanation.`);
-      trace(state, "evidence-conflict", `Different records were retrieved for ${trial.nctId}.`, { tool: result.tool, data: { identifier: trial.nctId, retained: state.comparables[existing], conflicting: trial, query: result.query } });
+      trace(state, "evidence-conflict", `Different records were retrieved for ${trial.nctId}.`, { tool: result.tool, data: { identifier: trial.nctId, retained: state.comparables[existing], conflicting: trial, query: result.query, sourceProvenance: result.sourceProvenance } });
     }
   }
   for (const record of result.literature ?? []) {
@@ -82,6 +82,7 @@ export function applyResult(state: AgentState, result: ToolResult): void {
       trialCount: result.trials?.length ?? 0,
       literatureCount: result.literature?.length ?? 0,
       query: result.query,
+      sourceProvenance: result.sourceProvenance,
       identifiers: [...(result.trials ?? []).map((trial) => trial.nctId), ...(result.literature ?? []).map((record) => record.pmid)],
     },
   });

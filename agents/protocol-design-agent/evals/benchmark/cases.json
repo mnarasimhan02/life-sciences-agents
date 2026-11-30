@@ -1,0 +1,1080 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "0.1.0",
+  "split": "development",
+  "clinicalGold": false,
+  "description": "Ten public-record-derived review inputs with explicit engineering perturbations. No retrospective expert labels or model-performance claims.",
+  "cases": [
+    {
+      "id": "same-record-calibration",
+      "title": "Same-record text/field calibration",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "baseline",
+      "sourceIds": [
+        "NCT02542293"
+      ],
+      "input": {
+        "condition": "Non Small Cell Lung Carcinoma NSCLC",
+        "phase": "Phase 3",
+        "intervention": "Durvalumab +Tremelimumab",
+        "population": "Inclusion Criteria:\n\nFor inclusion in the study, patients should fulfill the following criteria:\n\n* Aged at least 18 years\n* Documented evidence of Stage IV NSCLC\n* No activating EGFR mutation or ALK rearrangement\n* No prior chemotherapy or any other systemic therapy for recurrent/metastatic NSCLC\n* World Health Organization (WHO) Performance Status of 0 or 1\n* No Prior exposure to Immune Mediated Therapy (IMT), including, but not limited to, other antiCTLA4, antiPD1, anti PDL1,or antiPDL2 antibodies, excluding therapeutic anticancer vaccines\n\nExclusion Criteria:\n\nPatients should not enter the study if any of the following exclusion criteria are fulfilled:\n\n* Mixed small cell lung cancer and NSCLC histology, sarcomatoid variant\n* Brain metastases or spinal cord compression unless the patient is stable (asymptomatic; no evidence of new or emerging brain metastases) and off steroids for at least 14 days prior to start of study treatment.\n* Active or prior documented autoimmune or inflammatory disorders (e.g., Crohn's disease, ulcerative colitis)",
+        "primaryEndpoint": "Overall Survival (OS); Global Cohort: Blood Tumor Mutational Burden (bTMB) ≥20 Mutations Per Megabase (Mut/Mb) Analysis Set",
+        "endpointTimeFrame": "From baseline (Day 1, Week 0) until death due to any cause, assessed up to the Global cohort DCO date (a maximum of approximately 44 months).",
+        "endpointAssessmentMethod": "The OS was defined as the time from the date of randomization until death due to any cause (ie, date of death or censoring - date of randomization + 1). Any participant not known to have died at the time of analysis was censored based on the last recorded date on which the participant was known to be alive. Median OS was calculated using the Kaplan-Meier technique.",
+        "enrollmentTarget": 953
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT02542293",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Non Small Cell Lung Carcinoma NSCLC",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT02542293",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT02542293",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "Durvalumab +Tremelimumab",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT02542293",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\nFor inclusion in the study, patients should fulfill the following criteria:\n\n* Aged at least 18 years\n* Documented evidence of Stage IV NSCLC\n* No activating EGFR mutation or ALK rearrangement\n* No prior chemotherapy or any other systemic therapy for recurrent/metastatic NSCLC\n* World Health Organization (WHO) Performance Status of 0 or 1\n* No Prior exposure to Immune Mediated Therapy (IMT), including, but not limited to, other antiCTLA4, antiPD1, anti PDL1,or antiPDL2 antibodies, excluding therapeutic anticancer vaccines\n\nExclusion Criteria:\n\nPatients should not enter the study if any of the following exclusion criteria are fulfilled:\n\n* Mixed small cell lung cancer and NSCLC histology, sarcomatoid variant\n* Brain metastases or spinal cord compression unless the patient is stable (asymptomatic; no evidence of new or emerging brain metastases) and off steroids for at least 14 days prior to start of study treatment.\n* Active or prior documented autoimmune or inflammatory disorders (e.g., Crohn's disease, ulcerative colitis)",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT02542293",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Overall Survival (OS); Global Cohort: Blood Tumor Mutational Burden (bTMB) ≥20 Mutations Per Megabase (Mut/Mb) Analysis Set",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT02542293",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "From baseline (Day 1, Week 0) until death due to any cause, assessed up to the Global cohort DCO date (a maximum of approximately 44 months).",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT02542293",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "The OS was defined as the time from the date of randomization until death due to any cause (ie, date of death or censoring - date of randomization + 1). Any participant not known to have died at the time of analysis was censored based on the last recorded date on which the participant was known to be alive. Median OS was calculated using the Kaplan-Meier technique.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT02542293",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 953,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "phase-mismatch",
+      "title": "Explicit phase mismatch",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "phase",
+      "sourceIds": [
+        "NCT02677896"
+      ],
+      "input": {
+        "condition": "Metastatic Hormone Sensitive Prostate Cancer",
+        "phase": "Phase 4",
+        "intervention": "Enzalutamide",
+        "population": "Inclusion Criteria:\n\n* Subject is considered an adult according to local regulation at the time of signing informed consent.\n* Subject is diagnosed with histologically or cytologically confirmed adenocarcinoma of the prostate without neuroendocrine differentiation, signet cell or small cell histology.\n* Subject has metastatic prostate cancer documented by positive bone scan (for bone disease) or metastatic lesions on computed tomography (CT) or magnetic resonance imaging (MRI) scan (for soft tissue). Subjects whose disease spread is limited to regional pelvic lymph nodes are not eligible.\n* Once randomized at day 1, subject must maintain ADT with an LHRH agonist or antagonist during study treatment or have a history of bilateral orchiectomy (i.e., medical or surgical castration).\n* Subject has an Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1.\n\nInclusion Criteria for Open-Label Extension:\n\n* Subject received randomized double-blind treatment in ARCHES\n* Subject has not met any of the discontinuation criteria in the main ARCHES protocol\n* Subject is willing to maintain ADT with LHRH agonist or antagonist or has had a bilateral orchiectomy.\n* Subject is able to swallow enzalutamide capsules whole and to comply with study requirements throughout the study\n* Subject and subject's female partner agree to follow contraception and sperm donation requirements in main protocol\n\nExclusion Criteria:\n\n* Subject has received any prior pharmacotherapy, radiation therapy or surgery for metastatic prostate cancer (the following exceptions are permitted):\n\n  * Up to 3 months of ADT with LHRH agonists or antagonists or orchiectomy with or without concurrent antiandrogens prior to day 1, with no radiographic evidence of disease progression or rising PSA levels prior to day 1;\n  * Subject may have 1 course of palliative radiation or surgical therapy to treat symptoms resulting from metastatic disease if it was administered at least 4 weeks prior to day 1;\n  * Up to 6 cycles of docetaxel therapy with final treatment administration completed within 2 months of day 1 and no evidence of disease progression during or after the completion of docetaxel therapy;\n  * Up to 6 months of ADT with LHRH agonists or antagonists or orchiectomy with or without concurrent antiandrogens prior to day 1 if subject was treated with docetaxel, with no radiographic evidence of disease progression or rising PSA levels prior to day 1;\n  * Prior ADT given for \\< 39 months in duration and \\> 9 months before randomization as neoadjuvant/adjuvant therapy.\n* Subject had a major surgery within 4 weeks prior to day 1.\n* Subject received treatment with 5-α reductase inhibitors (finasteride, dutasteride) within 4 weeks prior to day 1.\n* Subject received treatment with estrogens, cyprotoerone acetate or androgens within 4 weeks prior to day 1.\n* Subject received treatment with systemic glucocorticoids greater than the equivalent of 10 mg per day of prednisone within 4 weeks prior to day 1, intended for the treatment of prostate cancer.\n* Subject received treatment with herbal medications that have known hormonal antiprostate cancer activity and/or are known to decrease PSA levels within 4 weeks prior to day 1.\n* Subject received prior aminoglutethimide, ketoconazole, abiraterone acetate or enzalutamide for the treatment of prostate cancer or participation in a clinical study of an investigational agent that inhibits the AR or androgen synthesis (e.g., TAK-700, ARN-509, ODM-201).\n* Subject has known or suspected brain metastasis or active leptomeningeal disease.\n* Subject has absolute neutrophil count \\< 1500/μL, platelet count \\< 100000/μL or hemoglobin \\< 10 g/dL (6.2 mmol/L).\n* Subject has total bilirubin (TBL) ≥ 1.5 x the upper limit of normal (ULN) (except subjects with documented Gilbert's disease), or alanine aminotransferase (ALT) or aspartate aminotransferase (AST) ≥ 2.5 x the ULN .\n* Subject has creatinine \\> 2 mg/dL (177 μmol/L).\n* Subject has albumin \\< 3.0 g/dL (30 g/L).\n* Subject has a history of seizure or any condition that may predispose to seizure.\n* Subject has history of loss of consciousness or transient ischemic attack within 12 months prior to day 1.\n* Subject has clinically significant cardiovascular disease.\n* Subject received bisphosphonates or denosumab within 2 weeks prior to day 1 unless administered at stable dose or to treat diagnosed osteoporosis\n\nExclusion Criteria for Open-Label Extension:\n\n* Subject has taken commercially available enzalutamide (Xtandi).\n* Subject's disease has progressed radiographically during the double-blind period of the study and treatment with study drug was stopped prior to study-wide unblinding. (Note: Subjects who progressed radiographically while in the double-blind portion of the study and continued treatment per protocol are allowed to participate in the open label extension.)\n* After study-wide unblinding, subject has started any new investigational agent or anti-neoplastic therapy intended to treat prostate cancer\n* Subject has any clinically significant disorder or condition including excessive alcohol or drug abuse, or secondary malignancy, which may interfere with study participation\n* Subject has current or previously treated brain metastasis or active leptomeningeal disease\n* Subject has a history of seizure or any condition that may increase the risk of seizure",
+        "primaryEndpoint": "Radiographic Progression-Free Survival (rPFS) Based on Independent Central Review (ICR) of Bone Scan According to Prostate Cancer Clinical Trials Working Group 2 (PCWG2) Criteria",
+        "endpointTimeFrame": "From the date of randomization to the first objective evidence of rPD at any time or death (maximum duration was 26.6 months)",
+        "endpointAssessmentMethod": "rPFS was calculated as the time from the date of randomization to the first objective evidence of radiographic progression disease (rPD) at any time or death up to 24 weeks after study drug discontinuation without documented radiographic progression, whichever occurred first. rPD was defined as progressive disease by Response Evaluation Criteria in Solid Tumors version 1.1 for soft tissue disease or by appearance of 2 or more new lesions on bone scan compared to baseline or week 13 according to PCWG2 criteria, as assessed by ICR or death. In participants with no rPFS event, rPFS was censored on the date of last evaluable radiographic assessment prior to the data analysis cutoff date. In participants with no baseline radiographic assessment, participants with no postbaseline radiographic assessments and participants with all postbaseline radiographic assessments documented as \"not evaluable (NE),\" rPFS was censored on the date of randomization.",
+        "enrollmentTarget": 1150
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT02677896",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Metastatic Hormone Sensitive Prostate Cancer",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT02677896",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT02677896",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "Enzalutamide",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT02677896",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n* Subject is considered an adult according to local regulation at the time of signing informed consent.\n* Subject is diagnosed with histologically or cytologically confirmed adenocarcinoma of the prostate without neuroendocrine differentiation, signet cell or small cell histology.\n* Subject has metastatic prostate cancer documented by positive bone scan (for bone disease) or metastatic lesions on computed tomography (CT) or magnetic resonance imaging (MRI) scan (for soft tissue). Subjects whose disease spread is limited to regional pelvic lymph nodes are not eligible.\n* Once randomized at day 1, subject must maintain ADT with an LHRH agonist or antagonist during study treatment or have a history of bilateral orchiectomy (i.e., medical or surgical castration).\n* Subject has an Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1.\n\nInclusion Criteria for Open-Label Extension:\n\n* Subject received randomized double-blind treatment in ARCHES\n* Subject has not met any of the discontinuation criteria in the main ARCHES protocol\n* Subject is willing to maintain ADT with LHRH agonist or antagonist or has had a bilateral orchiectomy.\n* Subject is able to swallow enzalutamide capsules whole and to comply with study requirements throughout the study\n* Subject and subject's female partner agree to follow contraception and sperm donation requirements in main protocol\n\nExclusion Criteria:\n\n* Subject has received any prior pharmacotherapy, radiation therapy or surgery for metastatic prostate cancer (the following exceptions are permitted):\n\n  * Up to 3 months of ADT with LHRH agonists or antagonists or orchiectomy with or without concurrent antiandrogens prior to day 1, with no radiographic evidence of disease progression or rising PSA levels prior to day 1;\n  * Subject may have 1 course of palliative radiation or surgical therapy to treat symptoms resulting from metastatic disease if it was administered at least 4 weeks prior to day 1;\n  * Up to 6 cycles of docetaxel therapy with final treatment administration completed within 2 months of day 1 and no evidence of disease progression during or after the completion of docetaxel therapy;\n  * Up to 6 months of ADT with LHRH agonists or antagonists or orchiectomy with or without concurrent antiandrogens prior to day 1 if subject was treated with docetaxel, with no radiographic evidence of disease progression or rising PSA levels prior to day 1;\n  * Prior ADT given for \\< 39 months in duration and \\> 9 months before randomization as neoadjuvant/adjuvant therapy.\n* Subject had a major surgery within 4 weeks prior to day 1.\n* Subject received treatment with 5-α reductase inhibitors (finasteride, dutasteride) within 4 weeks prior to day 1.\n* Subject received treatment with estrogens, cyprotoerone acetate or androgens within 4 weeks prior to day 1.\n* Subject received treatment with systemic glucocorticoids greater than the equivalent of 10 mg per day of prednisone within 4 weeks prior to day 1, intended for the treatment of prostate cancer.\n* Subject received treatment with herbal medications that have known hormonal antiprostate cancer activity and/or are known to decrease PSA levels within 4 weeks prior to day 1.\n* Subject received prior aminoglutethimide, ketoconazole, abiraterone acetate or enzalutamide for the treatment of prostate cancer or participation in a clinical study of an investigational agent that inhibits the AR or androgen synthesis (e.g., TAK-700, ARN-509, ODM-201).\n* Subject has known or suspected brain metastasis or active leptomeningeal disease.\n* Subject has absolute neutrophil count \\< 1500/μL, platelet count \\< 100000/μL or hemoglobin \\< 10 g/dL (6.2 mmol/L).\n* Subject has total bilirubin (TBL) ≥ 1.5 x the upper limit of normal (ULN) (except subjects with documented Gilbert's disease), or alanine aminotransferase (ALT) or aspartate aminotransferase (AST) ≥ 2.5 x the ULN .\n* Subject has creatinine \\> 2 mg/dL (177 μmol/L).\n* Subject has albumin \\< 3.0 g/dL (30 g/L).\n* Subject has a history of seizure or any condition that may predispose to seizure.\n* Subject has history of loss of consciousness or transient ischemic attack within 12 months prior to day 1.\n* Subject has clinically significant cardiovascular disease.\n* Subject received bisphosphonates or denosumab within 2 weeks prior to day 1 unless administered at stable dose or to treat diagnosed osteoporosis\n\nExclusion Criteria for Open-Label Extension:\n\n* Subject has taken commercially available enzalutamide (Xtandi).\n* Subject's disease has progressed radiographically during the double-blind period of the study and treatment with study drug was stopped prior to study-wide unblinding. (Note: Subjects who progressed radiographically while in the double-blind portion of the study and continued treatment per protocol are allowed to participate in the open label extension.)\n* After study-wide unblinding, subject has started any new investigational agent or anti-neoplastic therapy intended to treat prostate cancer\n* Subject has any clinically significant disorder or condition including excessive alcohol or drug abuse, or secondary malignancy, which may interfere with study participation\n* Subject has current or previously treated brain metastasis or active leptomeningeal disease\n* Subject has a history of seizure or any condition that may increase the risk of seizure",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT02677896",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Radiographic Progression-Free Survival (rPFS) Based on Independent Central Review (ICR) of Bone Scan According to Prostate Cancer Clinical Trials Working Group 2 (PCWG2) Criteria",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT02677896",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "From the date of randomization to the first objective evidence of rPD at any time or death (maximum duration was 26.6 months)",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT02677896",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "rPFS was calculated as the time from the date of randomization to the first objective evidence of radiographic progression disease (rPD) at any time or death up to 24 weeks after study drug discontinuation without documented radiographic progression, whichever occurred first. rPD was defined as progressive disease by Response Evaluation Criteria in Solid Tumors version 1.1 for soft tissue disease or by appearance of 2 or more new lesions on bone scan compared to baseline or week 13 according to PCWG2 criteria, as assessed by ICR or death. In participants with no rPFS event, rPFS was censored on the date of last evaluable radiographic assessment prior to the data analysis cutoff date. In participants with no baseline radiographic assessment, participants with no postbaseline radiographic assessments and participants with all postbaseline radiographic assessments documented as \"not evaluable (NE),\" rPFS was censored on the date of randomization.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT02677896",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 1150,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "input",
+          "field": "phase",
+          "original": "Phase 3",
+          "replacement": "Phase 4",
+          "reason": "Controlled phase-set discrepancy, not a reported flaw in the real trial."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "endpoint-label-difference",
+      "title": "Unresolved endpoint label difference",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "endpoint-name",
+      "sourceIds": [
+        "NCT02142738"
+      ],
+      "input": {
+        "condition": "Non-Small Cell Lung Carcinoma",
+        "phase": "Phase 3",
+        "intervention": "Pembrolizumab",
+        "population": "Inclusion Criteria:\n\n* Histological or cytological diagnosis of Stage IV NSCLC lacking epidermal growth factor receptor (EGFR)-sensitizing mutation and/or anaplastic lymphoma kinase (ALK) translocation, and received no prior systemic chemotherapy treatment for their metastatic NSCLC\n* At least one radiographically measurable lesion per RECIST 1.1\n* Life expectancy of at least 3 months\n* Performance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status\n* Adequate organ function\n* No history of prior malignancy, with the exception of basal cell carcinoma of the skin, superficial bladder cancer, squamous cell carcinoma of the skin, or in situ cervical cancer, or has undergone potentially curative therapy with no evidence of that disease recurrence for 5 years since initiation of that therapy\n* Provided newly obtained formalin fixed tumor tissue from a biopsy of a tumor at the time of or AFTER the diagnosis of metastatic disease has been made AND from a site not previously irradiated\n* PD-L1 strong expressing tumor as determined by immunohistochemistry (IHC) at a central laboratory\n* Female participants must have a negative pregnancy test at screening if of childbearing potential or be of non-childbearing potential\n* Female participants of childbearing potential and male partners with female partners of childbearing potential must agree to use 2 adequate barrier methods of contraception during the study and for 120 days after last dose of study drug and up to 180 days after last dose of chemotherapy\n\nExclusion Criteria:\n\n* EGFR sensitizing mutation and/or ALK translocation\n* Has received systemic therapy for the treatment of their stage IV NSCLC. Completion of treatment with chemotherapy and/or radiation as part of neoadjuvant/adjuvant therapy is allowed as long as therapy was completed at least 6 months prior to the diagnosis of metastatic disease.\n* Currently participating or has participated in a study of an investigational agent or using an investigational device within 4 weeks of first dose of study drug\n* Tumor specimen is not evaluable for PD-L1 expression by the central laboratory\n* Receiving systemic steroid therapy \\< 3 days prior to first dose of study drug or receiving any other form of immunosuppressive medication\n* Expected to require any other form of systemic or localized antineoplastic therapy during the study\n* Received prior systemic cytotoxic chemotherapy, biological therapy, major surgery within 3 weeks of first dose of study drug; received thoracic radiation therapy of \\> 30 gray (Gy) within 6 months of first dose of study drug\n* Received prior therapy with an anti-programmed cell death protein 1 (anti-PD-1), anti-PD-L1, anti-programmed cell death-ligand 2 (anti-PD-L2), anti-CD137 (4-1BB ligand, a member of the Tumor Necrosis Factor Receptor \\[TNFR\\] family), or anti-Cytotoxic T-lymphocyte-associated antigen-4 (anti-CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\n* Has untreated central nervous system (CNS) metastases and/or carcinomatous meningitis\n* Active autoimmune disease that has required systemic treatment in past 2 years\n* Allogenic tissue/solid organ transplant\n* Interstitial lung disease or pneumonitis that has required oral or IV steroids\n* Received or will receive a live vaccine within 30 days prior to first dose of study drug\n* Active infection requiring IV systemic therapy\n* Known history of human immunodeficiency virus (HIV)\n* Known active tuberculosis, or hepatitis B or C\n* Known psychiatric or substance abuse disorders that would interfere with cooperation with the requirements of the study\n* Is, at the time of signing informed consent, a regular user (including \"recreational use\") of any illicit drugs or had a recent history (within the last year) of substance abuse (including alcohol)\n* Pregnant or breastfeeding, or expecting to conceive or father children during the study and through 120 days after last dose of pembrolizumab or 180 days after last dose of SOC chemotherapy\n* Immediate family member who is investigational site or sponsor staff directly involved with this study",
+        "primaryEndpoint": "Progression Free Survival (PFS) Rate at Month 6 (alternative definition proposed)",
+        "endpointTimeFrame": "Month 6",
+        "endpointAssessmentMethod": "PFS was defined as the time from randomization to documented disease progression per Response Evaluation Criteria in Solid Tumors version 1.1 (RECIST 1.1) or death due to any cause, whichever occurred first and was based on blinded independent central radiologists' (BICR) review. Progressive Disease (PD) was defined as ≥20% increase in the sum of diameters of target lesions and an absolute increase of ≥5 mm. (Note: the appearance of one or more new lesions was also considered progression). Participants were evaluated every 9 weeks with radiographic imaging to assess their response to treatment. The data cutoff was 09-May-2016. The PFS rate at Month 6 was calculated.",
+        "enrollmentTarget": 305
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT02142738",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Non-Small Cell Lung Carcinoma",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT02142738",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT02142738",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "Pembrolizumab",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT02142738",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n* Histological or cytological diagnosis of Stage IV NSCLC lacking epidermal growth factor receptor (EGFR)-sensitizing mutation and/or anaplastic lymphoma kinase (ALK) translocation, and received no prior systemic chemotherapy treatment for their metastatic NSCLC\n* At least one radiographically measurable lesion per RECIST 1.1\n* Life expectancy of at least 3 months\n* Performance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status\n* Adequate organ function\n* No history of prior malignancy, with the exception of basal cell carcinoma of the skin, superficial bladder cancer, squamous cell carcinoma of the skin, or in situ cervical cancer, or has undergone potentially curative therapy with no evidence of that disease recurrence for 5 years since initiation of that therapy\n* Provided newly obtained formalin fixed tumor tissue from a biopsy of a tumor at the time of or AFTER the diagnosis of metastatic disease has been made AND from a site not previously irradiated\n* PD-L1 strong expressing tumor as determined by immunohistochemistry (IHC) at a central laboratory\n* Female participants must have a negative pregnancy test at screening if of childbearing potential or be of non-childbearing potential\n* Female participants of childbearing potential and male partners with female partners of childbearing potential must agree to use 2 adequate barrier methods of contraception during the study and for 120 days after last dose of study drug and up to 180 days after last dose of chemotherapy\n\nExclusion Criteria:\n\n* EGFR sensitizing mutation and/or ALK translocation\n* Has received systemic therapy for the treatment of their stage IV NSCLC. Completion of treatment with chemotherapy and/or radiation as part of neoadjuvant/adjuvant therapy is allowed as long as therapy was completed at least 6 months prior to the diagnosis of metastatic disease.\n* Currently participating or has participated in a study of an investigational agent or using an investigational device within 4 weeks of first dose of study drug\n* Tumor specimen is not evaluable for PD-L1 expression by the central laboratory\n* Receiving systemic steroid therapy \\< 3 days prior to first dose of study drug or receiving any other form of immunosuppressive medication\n* Expected to require any other form of systemic or localized antineoplastic therapy during the study\n* Received prior systemic cytotoxic chemotherapy, biological therapy, major surgery within 3 weeks of first dose of study drug; received thoracic radiation therapy of \\> 30 gray (Gy) within 6 months of first dose of study drug\n* Received prior therapy with an anti-programmed cell death protein 1 (anti-PD-1), anti-PD-L1, anti-programmed cell death-ligand 2 (anti-PD-L2), anti-CD137 (4-1BB ligand, a member of the Tumor Necrosis Factor Receptor \\[TNFR\\] family), or anti-Cytotoxic T-lymphocyte-associated antigen-4 (anti-CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\n* Has untreated central nervous system (CNS) metastases and/or carcinomatous meningitis\n* Active autoimmune disease that has required systemic treatment in past 2 years\n* Allogenic tissue/solid organ transplant\n* Interstitial lung disease or pneumonitis that has required oral or IV steroids\n* Received or will receive a live vaccine within 30 days prior to first dose of study drug\n* Active infection requiring IV systemic therapy\n* Known history of human immunodeficiency virus (HIV)\n* Known active tuberculosis, or hepatitis B or C\n* Known psychiatric or substance abuse disorders that would interfere with cooperation with the requirements of the study\n* Is, at the time of signing informed consent, a regular user (including \"recreational use\") of any illicit drugs or had a recent history (within the last year) of substance abuse (including alcohol)\n* Pregnant or breastfeeding, or expecting to conceive or father children during the study and through 120 days after last dose of pembrolizumab or 180 days after last dose of SOC chemotherapy\n* Immediate family member who is investigational site or sponsor staff directly involved with this study",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT02142738",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Progression Free Survival (PFS) Rate at Month 6",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT02142738",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "Month 6",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT02142738",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "PFS was defined as the time from randomization to documented disease progression per Response Evaluation Criteria in Solid Tumors version 1.1 (RECIST 1.1) or death due to any cause, whichever occurred first and was based on blinded independent central radiologists' (BICR) review. Progressive Disease (PD) was defined as ≥20% increase in the sum of diameters of target lesions and an absolute increase of ≥5 mm. (Note: the appearance of one or more new lesions was also considered progression). Participants were evaluated every 9 weeks with radiographic imaging to assess their response to treatment. The data cutoff was 09-May-2016. The PFS rate at Month 6 was calculated.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT02142738",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 305,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "input",
+          "field": "primaryEndpoint",
+          "original": "Progression Free Survival (PFS) Rate at Month 6",
+          "replacement": "Progression Free Survival (PFS) Rate at Month 6 (alternative definition proposed)",
+          "reason": "Controlled endpoint-name difference; no clinical synonym label is supplied."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "assessment-window-difference",
+      "title": "Same endpoint name, altered assessment window",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "window",
+      "sourceIds": [
+        "NCT02477826"
+      ],
+      "input": {
+        "condition": "Non-Small Cell Lung Cancer",
+        "phase": "Phase 3",
+        "intervention": "Nivolumab",
+        "population": "Inclusion Criteria:\n\n* Subjects with histologically confirmed Stage IV or recurrent NSCLC squamous or non-squamous histology, with no prior systemic anticancer therapy\n* Subjects must have programmed death-ligand 1 (PD -L1) immunohistochemical (IHC) testing, with results, performed by the central lab during the Screening period\n* Eastern Cooperative Oncology Group (ECOG) Performance Status of ≤ 1\n* Measurable disease by CT or MRI per response evaluation criteria in solid tumors version 1.1 (RECIST 1.1) criteria\n\nExclusion Criteria:\n\n* Subjects with untreated Central nervous system (CNS) metastases are excluded\n* Subjects with an active, known or suspected autoimmune disease are excluded\n* Any positive test for hepatitis B virus or hepatitis C virus or human immunodeficiency virus (HIV) indicating acute or chronic infection\n\nOther protocol defined inclusion/exclusion criteria apply",
+        "primaryEndpoint": "Progression-Free Survival Per BICR",
+        "endpointTimeFrame": "From randomization untill disease progression or death, whichever occurs first (up to approximately 481 weeks); alternate window proposed",
+        "endpointAssessmentMethod": "Progression-Free Survival then (PFS) is defined as the time between the date of randomization and the date of first documented disease progression, based on BICR assessments (per RECIST v1.1), or death due to any cause, whichever occurs first based on Kaplan-Meier estimates. Progressive Disease (PD): At least a 20% increase in the sum of diameters of target lesions, taking as reference the smallest sum during the study (this includes the baseline sum if that is the smallest on study). In addition to the relative increase of 20%, the sum must also demonstrate an absolute increase of at least 5 mm.",
+        "enrollmentTarget": 2747
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT02477826",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Non-Small Cell Lung Cancer",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT02477826",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT02477826",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "Nivolumab",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT02477826",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n* Subjects with histologically confirmed Stage IV or recurrent NSCLC squamous or non-squamous histology, with no prior systemic anticancer therapy\n* Subjects must have programmed death-ligand 1 (PD -L1) immunohistochemical (IHC) testing, with results, performed by the central lab during the Screening period\n* Eastern Cooperative Oncology Group (ECOG) Performance Status of ≤ 1\n* Measurable disease by CT or MRI per response evaluation criteria in solid tumors version 1.1 (RECIST 1.1) criteria\n\nExclusion Criteria:\n\n* Subjects with untreated Central nervous system (CNS) metastases are excluded\n* Subjects with an active, known or suspected autoimmune disease are excluded\n* Any positive test for hepatitis B virus or hepatitis C virus or human immunodeficiency virus (HIV) indicating acute or chronic infection\n\nOther protocol defined inclusion/exclusion criteria apply",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT02477826",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Progression-Free Survival Per BICR",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT02477826",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "From randomization untill disease progression or death, whichever occurs first (up to approximately 481 weeks)",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT02477826",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "Progression-Free Survival then (PFS) is defined as the time between the date of randomization and the date of first documented disease progression, based on BICR assessments (per RECIST v1.1), or death due to any cause, whichever occurs first based on Kaplan-Meier estimates. Progressive Disease (PD): At least a 20% increase in the sum of diameters of target lesions, taking as reference the smallest sum during the study (this includes the baseline sum if that is the smallest on study). In addition to the relative increase of 20%, the sum must also demonstrate an absolute increase of at least 5 mm.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT02477826",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 2747,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "input",
+          "field": "endpointTimeFrame",
+          "original": "From randomization untill disease progression or death, whichever occurs first (up to approximately 481 weeks)",
+          "replacement": "From randomization untill disease progression or death, whichever occurs first (up to approximately 481 weeks); alternate window proposed",
+          "reason": "Controlled assessment-window difference, not a historical protocol change."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "missing-assessment-method",
+      "title": "Missing endpoint assessment description",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "method",
+      "sourceIds": [
+        "NCT01673867"
+      ],
+      "input": {
+        "condition": "Non-Squamous Cell Non-small Cell Lung Cancer",
+        "phase": "Phase 3",
+        "intervention": "Nivolumab",
+        "population": "Inclusion Criteria:\n\n* Men \\& women ≥18 years of age\n* Subjects with histologically or cytologically-documented non-squamous cell NSCLC who present with Stage IIIB/IV disease or recurrent or progressive disease following multimodal therapy (radiation therapy, surgical resection, or definitive chemoradiation therapy for locally advanced disease) and who will receive study therapy as second or third line of treatment for advanced disease\n* Disease recurrence or progression during/after one prior platinum doublet-based chemotherapy regimen for advanced or metastatic disease\n* Measurable disease by Computed tomography (CT)/Magnetic resonance imaging (MRI) per RECIST 1.1 criteria\n* Eastern Cooperative Oncology Group (ECOG) performance status ≤1\n* A formalin fixed, paraffin-embedded (FFPE) tumor tissue block or unstained slides of tumor sample (archival or recent) must be available for biomarker evaluation. Specimens must be received by the central lab prior to randomization. Biopsy should be excisional, incisional or core needle. Fine needle aspiration is insufficient\n\nExclusion Criteria:\n\n* Subjects with untreated central nervous system (CNS) metastases are excluded. Subjects are eligible if CNS metastases are asymptomatic or treated and subjects are neurologically returned to baseline for at least 2 weeks prior to enrollment. In addition, subjects must be either off corticosteroids, or on a stable or decreasing dose of ≤10mg daily prednisone (or equivalent)\n* Subjects with carcinomatous meningitis\n* Subjects with active or recent history of known or suspected autoimmune disease. Subjects with Type 1 diabetes mellitus, hypothyroidism only requiring hormone replacement, or skin disorders (vitiligo, psoriasis, or alopecia) not requiring systemic treatment are permitted to enroll\n* Subjects with a condition requiring systemic treatment with either corticosteroids or other immunosuppressive medications within 14 days of randomization\n* Prior therapy with anti-programmed death-1 (anti-PD-1), anti-programmed cell death ligand 1 (anti-PD-L1), anti-programmed cell death ligand 2 (anti-PD-L2), anti-cluster of differentiation 137 (anti-CD137), or anti-Cytotoxic T lymphocyte-associated antigen 4 (anti-CTLA-4) antibody (including Ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\n* Prior treatment with Docetaxel\n* Treatment with any investigational agent within 14 days of first administration of study treatment\n\nOther protocol-defined inclusion/exclusion criteria apply",
+        "primaryEndpoint": "Overall Survival (OS) Time in Months for All Randomized Participants at Primary Endpoint",
+        "endpointTimeFrame": "Randomization until 413 deaths, up to March 2015 (approximately 29 months)",
+        "enrollmentTarget": 582
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT01673867",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Non-Squamous Cell Non-small Cell Lung Cancer",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT01673867",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT01673867",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "Nivolumab",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT01673867",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n* Men \\& women ≥18 years of age\n* Subjects with histologically or cytologically-documented non-squamous cell NSCLC who present with Stage IIIB/IV disease or recurrent or progressive disease following multimodal therapy (radiation therapy, surgical resection, or definitive chemoradiation therapy for locally advanced disease) and who will receive study therapy as second or third line of treatment for advanced disease\n* Disease recurrence or progression during/after one prior platinum doublet-based chemotherapy regimen for advanced or metastatic disease\n* Measurable disease by Computed tomography (CT)/Magnetic resonance imaging (MRI) per RECIST 1.1 criteria\n* Eastern Cooperative Oncology Group (ECOG) performance status ≤1\n* A formalin fixed, paraffin-embedded (FFPE) tumor tissue block or unstained slides of tumor sample (archival or recent) must be available for biomarker evaluation. Specimens must be received by the central lab prior to randomization. Biopsy should be excisional, incisional or core needle. Fine needle aspiration is insufficient\n\nExclusion Criteria:\n\n* Subjects with untreated central nervous system (CNS) metastases are excluded. Subjects are eligible if CNS metastases are asymptomatic or treated and subjects are neurologically returned to baseline for at least 2 weeks prior to enrollment. In addition, subjects must be either off corticosteroids, or on a stable or decreasing dose of ≤10mg daily prednisone (or equivalent)\n* Subjects with carcinomatous meningitis\n* Subjects with active or recent history of known or suspected autoimmune disease. Subjects with Type 1 diabetes mellitus, hypothyroidism only requiring hormone replacement, or skin disorders (vitiligo, psoriasis, or alopecia) not requiring systemic treatment are permitted to enroll\n* Subjects with a condition requiring systemic treatment with either corticosteroids or other immunosuppressive medications within 14 days of randomization\n* Prior therapy with anti-programmed death-1 (anti-PD-1), anti-programmed cell death ligand 1 (anti-PD-L1), anti-programmed cell death ligand 2 (anti-PD-L2), anti-cluster of differentiation 137 (anti-CD137), or anti-Cytotoxic T lymphocyte-associated antigen 4 (anti-CTLA-4) antibody (including Ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\n* Prior treatment with Docetaxel\n* Treatment with any investigational agent within 14 days of first administration of study treatment\n\nOther protocol-defined inclusion/exclusion criteria apply",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT01673867",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Overall Survival (OS) Time in Months for All Randomized Participants at Primary Endpoint",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT01673867",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "Randomization until 413 deaths, up to March 2015 (approximately 29 months)",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT01673867",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "Overall survival was defined as the time from randomization to the date of death. A participant who has not died will be censored at last known date alive. OS will be followed continuously while participants are on the study drug and every 3 months via in-person or phone contact after participants discontinue the study drug. Median and hazard ratio computed using Kaplan-Meier method.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT01673867",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 582,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "input",
+          "field": "endpointAssessmentMethod",
+          "original": "Overall survival was defined as the time from randomization to the date of death. A participant who has not died will be censored at last known date alive. OS will be followed continuously while participants are on the study drug and every 3 months via in-person or phone contact after participants discontinue the study drug. Median and hazard ratio computed using Kaplan-Meier method.",
+          "replacement": null,
+          "reason": "Constructed missing input."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "missing-population",
+      "title": "Missing proposed population definition",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "population",
+      "sourceIds": [
+        "NCT01642004"
+      ],
+      "input": {
+        "condition": "Squamous Cell Non-small Cell Lung Cancer",
+        "phase": "Phase 3",
+        "intervention": "Nivolumab",
+        "primaryEndpoint": "Overall Survival (OS) Time in Months for All Randomized Participants at Primary Endpoint",
+        "endpointTimeFrame": "Randomization until 199 deaths, up to November 2014, approximately 25 months",
+        "endpointAssessmentMethod": "OS was defined as the time between the date of randomization and the date of death from any cause. Participants were censored at the date they were last known to be alive. Median OS time was calculated using Kaplan-Meier (KM) method. Hazard ratio (HR) and the corresponding Confidence Interval (CI) were estimated in a stratified Cox proportional hazards model for distribution of OS in each randomized arm. Interim analysis (Primary Endpoint) was planned to occur after at least 196 deaths, with the actual analysis occurring at 199 deaths.",
+        "enrollmentTarget": 272
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT01642004",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Squamous Cell Non-small Cell Lung Cancer",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT01642004",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT01642004",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "Nivolumab",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT01642004",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n* Men and women ≥18 years of age\n* Subjects with histologically or cytologically-documented squamous cell NSCLC who present with Stage IIIB/IV disease or with recurrent or progressive disease following multimodal therapy (radiation therapy, surgical resection or definitive chemoradiation therapy for locally advanced disease)\n* Disease recurrence or progression during/after one prior platinum doublet-based chemotherapy regimen for advanced or metastatic disease\n* Measurable disease by computed tomography (CT)/Magnetic resonance imaging (MRI) per Response Evaluation Criteria in Solid Tumors (RECIST) 1.1 criteria\n* Eastern Cooperative Oncology Group (ECOG) performance status ≤1\n* A formalin fixed, paraffin-embedded (FFPE) tumor tissue block or unstained slides of tumor sample (archival or recent) must be available for biomarker evaluation. Specimens must be received by the central lab prior to randomization. Biopsy should be excisional, incisional or core needle. Fine needle aspiration is insufficient\n\nExclusion Criteria:\n\n* Subjects with untreated central nervous system (CNS) metastases are excluded. Subjects are eligible if CNS metastases are treated and subjects are neurologically returned to baseline for at least 2 weeks prior to enrollment. In addition, subjects must be either off corticosteroids, or on a stable or decreasing dose of ≤10 mg daily prednisone (or equivalent)\n* Subjects with carcinomatous meningitis\n* Subjects with active, known or suspected autoimmune disease. Subjects with type I diabetes mellitus, hypothyroidism only requiring hormone replacement, skin disorders (such as vitiligo, psoriasis, or alopecia) not requiring systemic treatment, or conditions not expected to recur in the absence of an external trigger are permitted to enroll\n* Subjects with a condition requiring systemic treatment with either corticosteroids or other immunosuppressive medications within 14 days of randomization\n* Prior therapy with anti-Programmed death-1 (PD-1), anti-Programmed cell death ligand 1 (PD-L1), anti-Programmed cell death ligand 2 (PD-L2), anti-CD137, or anti-Cytotoxic T lymphocyte-associated antigen 4 (CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\n* Prior treatment on the first line study CA184104 first line NSCLC study\n* Prior treatment with Docetaxel\n* Subjects with interstitial lung disease that is symptomatic or may interfere with the detection or management of suspected drug-related pulmonary toxicity\n* Treatment with any investigational agent within 14 days of first administration of study treatment",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT01642004",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Overall Survival (OS) Time in Months for All Randomized Participants at Primary Endpoint",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT01642004",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "Randomization until 199 deaths, up to November 2014, approximately 25 months",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT01642004",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "OS was defined as the time between the date of randomization and the date of death from any cause. Participants were censored at the date they were last known to be alive. Median OS time was calculated using Kaplan-Meier (KM) method. Hazard ratio (HR) and the corresponding Confidence Interval (CI) were estimated in a stratified Cox proportional hazards model for distribution of OS in each randomized arm. Interim analysis (Primary Endpoint) was planned to occur after at least 196 deaths, with the actual analysis occurring at 199 deaths.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT01642004",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 272,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "input",
+          "field": "population",
+          "original": "Inclusion Criteria:\n\n* Men and women ≥18 years of age\n* Subjects with histologically or cytologically-documented squamous cell NSCLC who present with Stage IIIB/IV disease or with recurrent or progressive disease following multimodal therapy (radiation therapy, surgical resection or definitive chemoradiation therapy for locally advanced disease)\n* Disease recurrence or progression during/after one prior platinum doublet-based chemotherapy regimen for advanced or metastatic disease\n* Measurable disease by computed tomography (CT)/Magnetic resonance imaging (MRI) per Response Evaluation Criteria in Solid Tumors (RECIST) 1.1 criteria\n* Eastern Cooperative Oncology Group (ECOG) performance status ≤1\n* A formalin fixed, paraffin-embedded (FFPE) tumor tissue block or unstained slides of tumor sample (archival or recent) must be available for biomarker evaluation. Specimens must be received by the central lab prior to randomization. Biopsy should be excisional, incisional or core needle. Fine needle aspiration is insufficient\n\nExclusion Criteria:\n\n* Subjects with untreated central nervous system (CNS) metastases are excluded. Subjects are eligible if CNS metastases are treated and subjects are neurologically returned to baseline for at least 2 weeks prior to enrollment. In addition, subjects must be either off corticosteroids, or on a stable or decreasing dose of ≤10 mg daily prednisone (or equivalent)\n* Subjects with carcinomatous meningitis\n* Subjects with active, known or suspected autoimmune disease. Subjects with type I diabetes mellitus, hypothyroidism only requiring hormone replacement, skin disorders (such as vitiligo, psoriasis, or alopecia) not requiring systemic treatment, or conditions not expected to recur in the absence of an external trigger are permitted to enroll\n* Subjects with a condition requiring systemic treatment with either corticosteroids or other immunosuppressive medications within 14 days of randomization\n* Prior therapy with anti-Programmed death-1 (PD-1), anti-Programmed cell death ligand 1 (PD-L1), anti-Programmed cell death ligand 2 (PD-L2), anti-CD137, or anti-Cytotoxic T lymphocyte-associated antigen 4 (CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\n* Prior treatment on the first line study CA184104 first line NSCLC study\n* Prior treatment with Docetaxel\n* Subjects with interstitial lung disease that is symptomatic or may interfere with the detection or management of suspected drug-related pulmonary toxicity\n* Treatment with any investigational agent within 14 days of first administration of study treatment",
+          "replacement": null,
+          "reason": "Constructed missing input."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "unverified-treatment-setting",
+      "title": "Narrative setting requires review",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "setting",
+      "sourceIds": [
+        "NCT02008227"
+      ],
+      "input": {
+        "condition": "Non-Squamous Non-Small Cell Lung Cancer",
+        "phase": "Phase 3",
+        "intervention": "Atezolizumab",
+        "population": "Inclusion Criteria:\n\n* Locally advanced or metastatic (Stage IIIB, Stage IV, or recurrent) NSCLC\n* Representative formalin-fixed paraffin-embedded (FFPE) tumor specimens\n* Disease progression during or following treatment with a prior platinum-containing regimen for locally advanced, unresectable/inoperable or metastatic NSCLC or disease recurrence within 6 months of treatment with a platinum-based adjuvant/neoadjuvant regimen or combined modality (e.g., chemoradiation) regimen with curative intent\n* Measurable disease, as defined by Response Evaluation Criteria in Solid Tumors (RECIST) version 1.1\n* Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1\n\nExclusion Criteria:\n\n* Known active or untreated central nervous system (CNS) metastases\n* Malignancies other than NSCLC within 5 years prior to randomization, with the exception of those with a negligible risk of metastasis or death and treated with expected curative outcome\n* History of autoimmune disease\n* History of idiopathic pulmonary fibrosis (including pneumonitis), drug-induced pneumonitis, organizing pneumonia, or evidence of active pneumonitis on screening chest computed tomography (CT) scan. History of radiation pneumonitis in the radiation field (fibrosis) is permitted\n* Active hepatitis B or hepatitis C\n* Prior treatment with docetaxel\n* Prior treatment with cluster of differentiation 137 (CD137) agonists, anti-cytotoxic-T-lymphocyte-associated antigen 4 (anti-CTLA4), anti-programmed death-1 (anti-PD-1), or anti-PD-L1 therapeutic antibody or pathway-targeting agents",
+        "primaryEndpoint": "Percentage of Participants Who Died: Tumor Cells (TC)1/2/3 or Tumor-Infiltrating Immune Cells (IC)1/2/3 Subgroup of PP",
+        "endpointTimeFrame": "Baseline until death due to any cause (up to approximately 2.25 years)",
+        "endpointAssessmentMethod": "Percentage of participants who died among TC1/2/3 or IC1/2/3 subgroup of PP-ITT were reported. TC1 = presence of discernible programmed death-ligand 1 (PD-L1) staining of any intensity in \\>/=1% and \\<5% TCs; TC2: presence of discernible PD-L1 staining of any intensity in \\>/=5% and \\<50% TCs; TC3 = presence of discernible PD-L1 staining of any intensity in \\>/=50% TCs; IC1 = presence of discernible PD-L1 staining of any intensity in ICs covering between \\>/=1% and \\<5% of tumor area occupied by tumor cells, associated intratumoral, and contiguous peri-tumoral desmoplastic stroma; IC2 = presence of discernible PD-L1 staining of any intensity in ICs covering between \\>/=5% and \\<10% of tumor area occupied by tumor cells, associated intratumoral, and contiguous peri-tumoral desmoplastic stroma; IC3 = presence of discernible PD-L1 staining of any intensity in ICs covering \\>/=10% of tumor area occupied by tumor cells, associated intratumoral, and contiguous peri-tumoral desmoplastic stroma.",
+        "enrollmentTarget": 1225,
+        "treatmentSetting": "Previously treated disease"
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT02008227",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Non-Squamous Non-Small Cell Lung Cancer",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT02008227",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT02008227",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "Atezolizumab",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT02008227",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n* Locally advanced or metastatic (Stage IIIB, Stage IV, or recurrent) NSCLC\n* Representative formalin-fixed paraffin-embedded (FFPE) tumor specimens\n* Disease progression during or following treatment with a prior platinum-containing regimen for locally advanced, unresectable/inoperable or metastatic NSCLC or disease recurrence within 6 months of treatment with a platinum-based adjuvant/neoadjuvant regimen or combined modality (e.g., chemoradiation) regimen with curative intent\n* Measurable disease, as defined by Response Evaluation Criteria in Solid Tumors (RECIST) version 1.1\n* Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1\n\nExclusion Criteria:\n\n* Known active or untreated central nervous system (CNS) metastases\n* Malignancies other than NSCLC within 5 years prior to randomization, with the exception of those with a negligible risk of metastasis or death and treated with expected curative outcome\n* History of autoimmune disease\n* History of idiopathic pulmonary fibrosis (including pneumonitis), drug-induced pneumonitis, organizing pneumonia, or evidence of active pneumonitis on screening chest computed tomography (CT) scan. History of radiation pneumonitis in the radiation field (fibrosis) is permitted\n* Active hepatitis B or hepatitis C\n* Prior treatment with docetaxel\n* Prior treatment with cluster of differentiation 137 (CD137) agonists, anti-cytotoxic-T-lymphocyte-associated antigen 4 (anti-CTLA4), anti-programmed death-1 (anti-PD-1), or anti-PD-L1 therapeutic antibody or pathway-targeting agents",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT02008227",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[1].measure",
+          "sourceValue": "Percentage of Participants Who Died: Tumor Cells (TC)1/2/3 or Tumor-Infiltrating Immune Cells (IC)1/2/3 Subgroup of PP",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT02008227",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[1].timeFrame",
+          "sourceValue": "Baseline until death due to any cause (up to approximately 2.25 years)",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT02008227",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[1].description",
+          "sourceValue": "Percentage of participants who died among TC1/2/3 or IC1/2/3 subgroup of PP-ITT were reported. TC1 = presence of discernible programmed death-ligand 1 (PD-L1) staining of any intensity in \\>/=1% and \\<5% TCs; TC2: presence of discernible PD-L1 staining of any intensity in \\>/=5% and \\<50% TCs; TC3 = presence of discernible PD-L1 staining of any intensity in \\>/=50% TCs; IC1 = presence of discernible PD-L1 staining of any intensity in ICs covering between \\>/=1% and \\<5% of tumor area occupied by tumor cells, associated intratumoral, and contiguous peri-tumoral desmoplastic stroma; IC2 = presence of discernible PD-L1 staining of any intensity in ICs covering between \\>/=5% and \\<10% of tumor area occupied by tumor cells, associated intratumoral, and contiguous peri-tumoral desmoplastic stroma; IC3 = presence of discernible PD-L1 staining of any intensity in ICs covering \\>/=10% of tumor area occupied by tumor cells, associated intratumoral, and contiguous peri-tumoral desmoplastic stroma.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT02008227",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 1225,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "input",
+          "field": "treatmentSetting",
+          "original": null,
+          "replacement": "Previously treated disease",
+          "reason": "Constructed review question; not asserted as a fact about the source trial."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "condition-label-difference",
+      "title": "Condition label relationship unresolved",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "condition",
+      "sourceIds": [
+        "NCT02492568"
+      ],
+      "input": {
+        "condition": "Non-Small Cell Lung Cancer; subtype unspecified",
+        "phase": "Phase 2",
+        "intervention": "pembrolizumab",
+        "population": "Inclusion Criteria:\n\n1. Be willing and able to provide written informed consent/assent for the trial.\n2. Be ≥ 18 years of age on day of signing informed consent.\n3. Have measurable disease based on RECIST 1.1.\n4. Must provide newly obtained tissue from a core or excisional biopsy of a tumor lesion and are willing to have a second biopsy performed form any non-irradiated lesion after the radiation and immune-modulating treatment.\n5. Have a performance status of 0 or 1 on the ECOG Performance Scale.\n6. Stage IV NSCLC; treated with at least 1 regimen of chemotherapy.\n7. Have at least 2 separate (metastatic) lesions of which one is amenable for irradiation with a size of \\< 5 cm.\n8. Demonstrate adequate organ function:\n\n   Absolute neutrophil count (ANC) ≥1,500 /mcL; Platelets ≥100,000 / mcL; Hemoglobin ≥9 g/dL or ≥5.6 mmol/L; Serum creatinine ≤1.5 X upper limit of normal (ULN) OR measured or calculated creatinine clearance (GFR can also be used in place of creatinine or CrCl) ≥50 mL/min for subject with creatinine levels \\> 1.5 X institutional ULN; Serum total bilirubin ≤ 1.5 X ULN OR Direct bilirubin ≤ ULN for subjects with total bilirubin levels \\> 1.5 ULN; AST (SGOT) and ALT (SGPT) ≤ 2.5 X ULN OR ≤ 5 X ULN for subjects with liver metastases; International Normalized Ratio (INR) or Prothrombin Time (PT) and Activated Partial Thromboplastin Time (aPTT) ≤1.5 X ULN unless subject is receiving anticoagulant therapy as long as PT or PTT is within therapeutic range of intended use of anticoagulants.\n\n   All screening labs should be performed within 10 days of treatment initiation.\n9. Female subject of childbearing potential should have a negative urine or serum pregnancy within 72 hours prior to receiving the first dose of study medication. If the urine test is positive or cannot be confirmed as negative, a serum pregnancy test will be required.\n10. Female subjects of childbearing potential should be willing to use 2 methods of birth control or be surgically sterile, or abstain from heterosexual activity for the course of the study through 120 days after the last dose of study medication (Reference Section 5.7.2). Subjects of childbearing potential are those who have not been surgically sterilized or have not been free from menses for \\> 1 year.\n11. Male subjects should agree to use an adequate method of contraception starting with the first dose of study therapy through 120 days after the last dose of study therapy.\n\nExclusion Criteria:\n\n1. Is currently participating in or has participated in a study of an investigational agent or using an investigational device within 4 weeks of the first dose of treatment.\n2. Has a diagnosis of immunodeficiency or is receiving systemic steroid therapy or any other form of immunosuppressive therapy within 7 days prior to the first dose of trial treatment.\n3. Has had a prior monoclonal antibody within 4 weeks prior to study Day 1 or who has not recovered (i.e., ≤ Grade 1 or at baseline) from adverse events due to agents administered more than 4 weeks earlier.\n4. Has had prior chemotherapy or targeted small molecule therapy within 4 weeks prior to study Day 1 or who has not recovered (i.e., ≤ Grade 1 or at baseline) from adverse events due to a previously administered agent.\n\n   * Note: Subjects with ≤ Grade 2 neuropathy are an exception to this criterion and may qualify for the study.\n   * Note: If subjects received major surgery, they must have recovered adequately from the toxicity and/or complications from the intervention prior to starting therapy.\n5. Have had previous radical radiation to any tumor site within 6 months prior to study Day 1.\n6. Have known but untreated driver mutations of the EGFR gene or ALK translocation.\n7. Has a known additional malignancy that is progressing or requires active treatment. Exceptions include basal cell carcinoma of the skin, squamous cell carcinoma of the skin, or in situ cervical cancer that has undergone potentially curative therapy. 8. Has known active central nervous system (CNS) metastases and/or carcinomatous meningitis. Subjects with previously treated brain metastases may participate provided they are stable (without evidence of progression by imaging for at least six weeks prior to the first dose of trial treatment and any neurologic symptoms have returned to baseline), have no evidence of new or enlarging brain metastases, and are not using steroids for at least 14 days prior to trial treatment.\n\n9\\. Has an active autoimmune disease requiring systemic treatment within the past 3 months or a documented history of clinically severe autoimmune disease, or a syndrome that requires systemic steroids or immunosuppressive agents. Subjects with vitiligo or resolved childhood asthma/atopy would be an exception to this rule. Subjects that require intermittent use of bronchodilators or local steroid injections would not be excluded from the study. Subjects with hypothyroidism stable on hormone replacement or Sjögren's syndrome will not be excluded from the study.\n\n10\\. Has evidence of symptomatic interstitial lung disease or an active, non-infectious pneumonitis.\n\n11\\. Has an active infection requiring systemic therapy. 12. Has a history or current evidence of any condition, therapy, or laboratory abnormality that might confound the results of the trial, interfere with the subject's participation for the full duration of the trial, or is not in the best interest of the subject to participate, in the opinion of the treating investigator.\n\n13\\. Has known psychiatric or substance abuse disorders that would interfere with cooperation with the requirements of the trial.\n\n14\\. Is pregnant or breastfeeding, or expecting to conceive or father children within the projected duration of the trial, starting with the pre-screening or screening visit through 120 days after the last dose of trial treatment.\n\n15\\. Has received prior therapy with an anti-PD-1, anti-PD-L1, anti-PD-L2, anti-CD137, or anti-Cytotoxic T-lymphocyte-associated antigen-4 (CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways).\n\n16\\. Has a known history of Human Immunodeficiency Virus (HIV) (HIV 1/2 antibodies).\n\n17\\. Has known active Hepatitis B (e.g., HBsAg reactive) or Hepatitis C (e.g., HCV RNA \\[qualitative\\] is detected).\n\n18\\. Has received a live vaccine within 30 days prior to the first dose of trial treatment.\n\n19\\. Has had major surgery or major blood transfusions (\\>3 packed cells) in the past 3 months.",
+        "primaryEndpoint": "Overall Response Rate",
+        "endpointTimeFrame": "at 12 weeks",
+        "endpointAssessmentMethod": "Patients having a partial response or complete response are considered successes, while all other situations are considered failures.",
+        "enrollmentTarget": 92
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT02492568",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Non-Small Cell Lung Cancer",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT02492568",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE2"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT02492568",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "pembrolizumab",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT02492568",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n1. Be willing and able to provide written informed consent/assent for the trial.\n2. Be ≥ 18 years of age on day of signing informed consent.\n3. Have measurable disease based on RECIST 1.1.\n4. Must provide newly obtained tissue from a core or excisional biopsy of a tumor lesion and are willing to have a second biopsy performed form any non-irradiated lesion after the radiation and immune-modulating treatment.\n5. Have a performance status of 0 or 1 on the ECOG Performance Scale.\n6. Stage IV NSCLC; treated with at least 1 regimen of chemotherapy.\n7. Have at least 2 separate (metastatic) lesions of which one is amenable for irradiation with a size of \\< 5 cm.\n8. Demonstrate adequate organ function:\n\n   Absolute neutrophil count (ANC) ≥1,500 /mcL; Platelets ≥100,000 / mcL; Hemoglobin ≥9 g/dL or ≥5.6 mmol/L; Serum creatinine ≤1.5 X upper limit of normal (ULN) OR measured or calculated creatinine clearance (GFR can also be used in place of creatinine or CrCl) ≥50 mL/min for subject with creatinine levels \\> 1.5 X institutional ULN; Serum total bilirubin ≤ 1.5 X ULN OR Direct bilirubin ≤ ULN for subjects with total bilirubin levels \\> 1.5 ULN; AST (SGOT) and ALT (SGPT) ≤ 2.5 X ULN OR ≤ 5 X ULN for subjects with liver metastases; International Normalized Ratio (INR) or Prothrombin Time (PT) and Activated Partial Thromboplastin Time (aPTT) ≤1.5 X ULN unless subject is receiving anticoagulant therapy as long as PT or PTT is within therapeutic range of intended use of anticoagulants.\n\n   All screening labs should be performed within 10 days of treatment initiation.\n9. Female subject of childbearing potential should have a negative urine or serum pregnancy within 72 hours prior to receiving the first dose of study medication. If the urine test is positive or cannot be confirmed as negative, a serum pregnancy test will be required.\n10. Female subjects of childbearing potential should be willing to use 2 methods of birth control or be surgically sterile, or abstain from heterosexual activity for the course of the study through 120 days after the last dose of study medication (Reference Section 5.7.2). Subjects of childbearing potential are those who have not been surgically sterilized or have not been free from menses for \\> 1 year.\n11. Male subjects should agree to use an adequate method of contraception starting with the first dose of study therapy through 120 days after the last dose of study therapy.\n\nExclusion Criteria:\n\n1. Is currently participating in or has participated in a study of an investigational agent or using an investigational device within 4 weeks of the first dose of treatment.\n2. Has a diagnosis of immunodeficiency or is receiving systemic steroid therapy or any other form of immunosuppressive therapy within 7 days prior to the first dose of trial treatment.\n3. Has had a prior monoclonal antibody within 4 weeks prior to study Day 1 or who has not recovered (i.e., ≤ Grade 1 or at baseline) from adverse events due to agents administered more than 4 weeks earlier.\n4. Has had prior chemotherapy or targeted small molecule therapy within 4 weeks prior to study Day 1 or who has not recovered (i.e., ≤ Grade 1 or at baseline) from adverse events due to a previously administered agent.\n\n   * Note: Subjects with ≤ Grade 2 neuropathy are an exception to this criterion and may qualify for the study.\n   * Note: If subjects received major surgery, they must have recovered adequately from the toxicity and/or complications from the intervention prior to starting therapy.\n5. Have had previous radical radiation to any tumor site within 6 months prior to study Day 1.\n6. Have known but untreated driver mutations of the EGFR gene or ALK translocation.\n7. Has a known additional malignancy that is progressing or requires active treatment. Exceptions include basal cell carcinoma of the skin, squamous cell carcinoma of the skin, or in situ cervical cancer that has undergone potentially curative therapy. 8. Has known active central nervous system (CNS) metastases and/or carcinomatous meningitis. Subjects with previously treated brain metastases may participate provided they are stable (without evidence of progression by imaging for at least six weeks prior to the first dose of trial treatment and any neurologic symptoms have returned to baseline), have no evidence of new or enlarging brain metastases, and are not using steroids for at least 14 days prior to trial treatment.\n\n9\\. Has an active autoimmune disease requiring systemic treatment within the past 3 months or a documented history of clinically severe autoimmune disease, or a syndrome that requires systemic steroids or immunosuppressive agents. Subjects with vitiligo or resolved childhood asthma/atopy would be an exception to this rule. Subjects that require intermittent use of bronchodilators or local steroid injections would not be excluded from the study. Subjects with hypothyroidism stable on hormone replacement or Sjögren's syndrome will not be excluded from the study.\n\n10\\. Has evidence of symptomatic interstitial lung disease or an active, non-infectious pneumonitis.\n\n11\\. Has an active infection requiring systemic therapy. 12. Has a history or current evidence of any condition, therapy, or laboratory abnormality that might confound the results of the trial, interfere with the subject's participation for the full duration of the trial, or is not in the best interest of the subject to participate, in the opinion of the treating investigator.\n\n13\\. Has known psychiatric or substance abuse disorders that would interfere with cooperation with the requirements of the trial.\n\n14\\. Is pregnant or breastfeeding, or expecting to conceive or father children within the projected duration of the trial, starting with the pre-screening or screening visit through 120 days after the last dose of trial treatment.\n\n15\\. Has received prior therapy with an anti-PD-1, anti-PD-L1, anti-PD-L2, anti-CD137, or anti-Cytotoxic T-lymphocyte-associated antigen-4 (CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways).\n\n16\\. Has a known history of Human Immunodeficiency Virus (HIV) (HIV 1/2 antibodies).\n\n17\\. Has known active Hepatitis B (e.g., HBsAg reactive) or Hepatitis C (e.g., HCV RNA \\[qualitative\\] is detected).\n\n18\\. Has received a live vaccine within 30 days prior to the first dose of trial treatment.\n\n19\\. Has had major surgery or major blood transfusions (\\>3 packed cells) in the past 3 months.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT02492568",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Overall Response Rate",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT02492568",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "at 12 weeks",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT02492568",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "Patients having a partial response or complete response are considered successes, while all other situations are considered failures.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT02492568",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 92,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "input",
+          "field": "condition",
+          "original": "Non-Small Cell Lung Cancer",
+          "replacement": "Non-Small Cell Lung Cancer; subtype unspecified",
+          "reason": "Controlled non-identical condition label; clinical relatedness remains unadjudicated."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "conflicting-record-versions",
+      "title": "Injected contradictory registry versions",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "conflict",
+      "sourceIds": [
+        "NCT02296125"
+      ],
+      "input": {
+        "condition": "Locally Advanced or Metastatic EGFR Sensitising Mutation Positive Non Small Cell Lung Cancer",
+        "phase": "Phase 3",
+        "intervention": "AZD9291 80 mg/40 mg + placebo",
+        "population": "Inclusion Criteria:\n\n1. Male or female, aged at least 18 years.\n2. Pathologically confirmed adenocarcinoma of the lung.\n3. Locally advanced or metastatic NSCLC, not amenable to curative surgery or radiotherapy.\n4. The tumour harbours one of the 2 common EGFR mutations known to be associated with EGFR-TKI sensitivity (Ex19del, L858R).\n5. Mandatory provision of an unstained, archived tumour tissue sample in a quantity sufficient to allow for central analysis of EGFR mutation status.\n6. Patients must be treatment-naïve for locally advanced or metastatic NSCLC and eligible to receive first-line treatment with gefitinib or erlotinib as selected by the participating centre. Prior adjuvant and neo-adjuvant therapy is permitted(chemotherapy, radiotherapy, investigational agents).\n7. Provision of informed consent prior to any study specific procedures, sampling, and analysis.\n8. World Health Organization Performance Status of 0 to 1 with no clinically significant deterioration over the previous 2 weeks and a minimum life expectancy of 12 weeks\n\nExclusion Criteria:\n\n1. Treatment with any of the following:\n\n   * Prior treatment with any systemic anti-cancer therapy for locally advanced/metastatic NSCLC.\n   * Prior treatment with an EGFR-TKI.\n   * Major surgery within 4 weeks of the first dose of study drug.\n   * Radiotherapy treatment to more than 30% of the bone marrow or with a wide field of radiation within 4 weeks of the first dose of study drug.\n   * Patients currently receiving medications or herbal supplements known to be potent inducers of cytochrome P450 (CYP) 3A4.\n   * Alternative anti-cancer treatment\n   * Treatment with an investigational drug within five half-lives of the compound or any of its related material.\n2. Any concurrent and/or other active malignancy that has required treatment within 2 years of first dose of study drug.\n3. Spinal cord compression, symptomatic and unstable brain metastases, except for those patients who have completed definitive therapy, are not on steroids, have a stable neurologic status for at least 2 weeks after completion of the definitive therapy and steroids.\n4. Any evidence of severe or uncontrolled systemic diseases, including uncontrolled hypertension and active bleeding diatheses; or active infection including hepatitis B, hepatitis C and human immunodeficiency virus (HIV).\n5. Refractory nausea and vomiting, chronic gastrointestinal diseases, inability to swallow the formulated product, or previous significant bowel resection that would preclude adequate absorption of AZD9291.\n6. Any of the following cardiac criteria:\n\n   * Mean resting corrected QT interval (QTc) \\>470 msec, obtained from 3 ECGs, using the screening clinic ECG machine-derived QTcF value.\n   * Any clinically important abnormalities in rhythm, conduction, or morphology of resting ECG.\n   * Any patient with any factors that increase the risk of QTc prolongation or risk of arrhythmic events or unexplained sudden death under 40 years of age in first-degree relatives or any concomitant medication known to prolong the QT interval.\n7. Past medical history of ILD, drug-induced ILD, radiation pneumonitis which required steroid treatment, or any evidence of clinically active ILD.\n8. Involvement in the planning and/or conduct of the study",
+        "primaryEndpoint": "Median Progression Free Survival (PFS) (Months)",
+        "endpointTimeFrame": "At baseline and every 6 weeks for the first 18 months and then every 12 weeks relative to randomisation until progression",
+        "endpointAssessmentMethod": "Progression-free survival was defined as the time from randomization until the date of objective disease progression or death (by any cause in the absence of progression) regardless of whether the participant withdrew from randomized therapy or received another anti-cancer therapy prior to progression and was used to assess the efficacy of single agent osimertinib compared with SoC EGFR-TKI therapy as measured by PFS. The primary endpoint of PFS was based on Investigator assessment.",
+        "enrollmentTarget": 674
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT02296125",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Locally Advanced or Metastatic EGFR Sensitising Mutation Positive Non Small Cell Lung Cancer",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT02296125",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT02296125",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "AZD9291 80 mg/40 mg + placebo",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT02296125",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n1. Male or female, aged at least 18 years.\n2. Pathologically confirmed adenocarcinoma of the lung.\n3. Locally advanced or metastatic NSCLC, not amenable to curative surgery or radiotherapy.\n4. The tumour harbours one of the 2 common EGFR mutations known to be associated with EGFR-TKI sensitivity (Ex19del, L858R).\n5. Mandatory provision of an unstained, archived tumour tissue sample in a quantity sufficient to allow for central analysis of EGFR mutation status.\n6. Patients must be treatment-naïve for locally advanced or metastatic NSCLC and eligible to receive first-line treatment with gefitinib or erlotinib as selected by the participating centre. Prior adjuvant and neo-adjuvant therapy is permitted(chemotherapy, radiotherapy, investigational agents).\n7. Provision of informed consent prior to any study specific procedures, sampling, and analysis.\n8. World Health Organization Performance Status of 0 to 1 with no clinically significant deterioration over the previous 2 weeks and a minimum life expectancy of 12 weeks\n\nExclusion Criteria:\n\n1. Treatment with any of the following:\n\n   * Prior treatment with any systemic anti-cancer therapy for locally advanced/metastatic NSCLC.\n   * Prior treatment with an EGFR-TKI.\n   * Major surgery within 4 weeks of the first dose of study drug.\n   * Radiotherapy treatment to more than 30% of the bone marrow or with a wide field of radiation within 4 weeks of the first dose of study drug.\n   * Patients currently receiving medications or herbal supplements known to be potent inducers of cytochrome P450 (CYP) 3A4.\n   * Alternative anti-cancer treatment\n   * Treatment with an investigational drug within five half-lives of the compound or any of its related material.\n2. Any concurrent and/or other active malignancy that has required treatment within 2 years of first dose of study drug.\n3. Spinal cord compression, symptomatic and unstable brain metastases, except for those patients who have completed definitive therapy, are not on steroids, have a stable neurologic status for at least 2 weeks after completion of the definitive therapy and steroids.\n4. Any evidence of severe or uncontrolled systemic diseases, including uncontrolled hypertension and active bleeding diatheses; or active infection including hepatitis B, hepatitis C and human immunodeficiency virus (HIV).\n5. Refractory nausea and vomiting, chronic gastrointestinal diseases, inability to swallow the formulated product, or previous significant bowel resection that would preclude adequate absorption of AZD9291.\n6. Any of the following cardiac criteria:\n\n   * Mean resting corrected QT interval (QTc) \\>470 msec, obtained from 3 ECGs, using the screening clinic ECG machine-derived QTcF value.\n   * Any clinically important abnormalities in rhythm, conduction, or morphology of resting ECG.\n   * Any patient with any factors that increase the risk of QTc prolongation or risk of arrhythmic events or unexplained sudden death under 40 years of age in first-degree relatives or any concomitant medication known to prolong the QT interval.\n7. Past medical history of ILD, drug-induced ILD, radiation pneumonitis which required steroid treatment, or any evidence of clinically active ILD.\n8. Involvement in the planning and/or conduct of the study",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT02296125",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Median Progression Free Survival (PFS) (Months)",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT02296125",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "At baseline and every 6 weeks for the first 18 months and then every 12 weeks relative to randomisation until progression",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT02296125",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "Progression-free survival was defined as the time from randomization until the date of objective disease progression or death (by any cause in the absence of progression) regardless of whether the participant withdrew from randomized therapy or received another anti-cancer therapy prior to progression and was used to assess the efficacy of single agent osimertinib compared with SoC EGFR-TKI therapy as measured by PFS. The primary endpoint of PFS was based on Investigator assessment.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT02296125",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 674,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "injected-registry-version",
+          "field": "protocolSection.designModule.enrollmentInfo.count",
+          "original": 674,
+          "replacement": 675,
+          "reason": "Synthetic conflict injection, not evidence of a real registry history change."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    },
+    {
+      "id": "registry-unavailable",
+      "title": "Injected registry source failure",
+      "caseType": "public-record-derived-engineering-case",
+      "scenario": "outage",
+      "sourceIds": [
+        "NCT02775435"
+      ],
+      "input": {
+        "condition": "Non-small Cell Lung Cancer",
+        "phase": "Phase 3",
+        "intervention": "Pembrolizumab",
+        "population": "Inclusion Criteria:\n\n* Has a histologically or cytologically confirmed diagnosis of stage IV (M1a or M1b-American Joint Committee on Cancer \\[AJCC\\] 7th edition) squamous NSCLC.\n* Has measurable disease based on RECIST 1.1 as determined by the local site investigator/radiology assessment.\n* Has not received prior systemic treatment for metastatic NSCLC.\n* Has provided tumor tissue from locations not radiated prior to biopsy.\n* Has a life expectancy of at least 3 months.\n* Has a performance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status.\n* Has adequate organ function.\n* If female of childbearing potential, is willing to use an adequate method of contraception for the course of the study through 180 days after the last dose of study drug.\n* If male with a female partner(s) of child-bearing potential, must agree to use an adequate method of contraception starting with the first dose of study drug through 95 days after the last dose of study drug. Males with pregnant partners must agree to use a condom; no additional method of contraception is required for the pregnant partner.\n\nExclusion Criteria:\n\n* Has non-squamous histology NSCLC.\n* Is currently participating and receiving study therapy or has participated in a study of an investigational agent and received study therapy or used an investigational device within 4 weeks prior to administration of pembrolizumab.\n* Before the first dose of study drug: a) Has received prior systemic cytotoxic chemotherapy for metastatic disease; b) Has received other targeted or biological antineoplastic therapy (e.g., erlotinib, crizotinib, cetuximab) for metastatic disease; c) Has had major surgery (\\<3 weeks prior to first dose).\n* Received radiation therapy to the lung that is \\> 30 Gy within 6 months of the first dose of study drug.\n* Completed palliative radiotherapy within 7 days of the first dose of study drug.\n* Is expected to require any other form of antineoplastic therapy while on study.\n* Has received a live-virus vaccination within 30 days of planned treatment start.\n* Has a known history of prior malignancy except if the participant has undergone potentially curative therapy with no evidence of that disease recurrence for 5 years since initiation of that therapy.\n* Has known active central nervous system (CNS) metastases and/or carcinomatous meningitis.\n* Has pre-existing peripheral neuropathy that is ≥ Grade 2 by Common Terminology Criteria for Adverse Events (CTCAE) version 4 criteria.\n* Previously had a severe hypersensitivity reaction to treatment with another monoclonal antibody.\n* Has a known sensitivity to any component of carboplatin or paclitaxel or nab-paclitaxel.\n* Has active autoimmune disease that has required systemic treatment in past 2 years.\n* Is on chronic systemic steroids.\n* Had prior treatment with any other anti-programmed cell death 1 (anti-PD-1), or programmed cell death ligand 1 (PD-L1) or PD-L2 agent or an antibody or a small molecule targeting other immuno-regulatory receptors or mechanisms.\n* Has participated in any other pembrolizumab trial and has been treated with pembrolizumab.\n* Has an active infection requiring therapy.\n* Has known history of Human Immunodeficiency Virus (HIV).\n* Has known active Hepatitis B or C. Active Hepatitis B.\n* Is, at the time of providing documented informed consent, a regular user (including \"recreational use\") of any illicit drugs or has a recent history (within the last year) of substance abuse (including alcohol).\n* Has interstitial lung disease or a history of pneumonitis that required oral or intravenous glucocorticoids to assist with management.",
+        "primaryEndpoint": "Progression-free Survival (PFS) as Assessed by Response Evaluation Criteria in Solid Tumors Version 1.1 (RECIST 1.1)",
+        "endpointTimeFrame": "Up to approximately 19 months",
+        "endpointAssessmentMethod": "PFS was defined as the time from randomization to the first documented progressive disease (PD) or death due to any cause, whichever occurred first. Per Response Criteria in Solid Tumors version 1.1 (RECIST 1.1), PD was defined as ≥20% increase in the sum of diameters of target lesions. In addition to the relative increase of 20%, the sum must also have demonstrated an absolute increase of ≥5 mm. Note: The appearance of ≥1 new lesions was also considered PD. PFS as assessed by blinded independent central review per RECIST 1.1 is presented.",
+        "enrollmentTarget": 559
+      },
+      "inputProvenance": [
+        {
+          "field": "condition",
+          "sourceId": "NCT02775435",
+          "fieldPath": "protocolSection.conditionsModule.conditions[0]",
+          "sourceValue": "Non-small Cell Lung Cancer",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "phase",
+          "sourceId": "NCT02775435",
+          "fieldPath": "protocolSection.designModule.phases",
+          "sourceValue": [
+            "PHASE3"
+          ],
+          "transformation": "Registry phase labels reformatted for concept input."
+        },
+        {
+          "field": "intervention",
+          "sourceId": "NCT02775435",
+          "fieldPath": "protocolSection.armsInterventionsModule.interventions[0].name",
+          "sourceValue": "Pembrolizumab",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "population",
+          "sourceId": "NCT02775435",
+          "fieldPath": "protocolSection.eligibilityModule.eligibilityCriteria",
+          "sourceValue": "Inclusion Criteria:\n\n* Has a histologically or cytologically confirmed diagnosis of stage IV (M1a or M1b-American Joint Committee on Cancer \\[AJCC\\] 7th edition) squamous NSCLC.\n* Has measurable disease based on RECIST 1.1 as determined by the local site investigator/radiology assessment.\n* Has not received prior systemic treatment for metastatic NSCLC.\n* Has provided tumor tissue from locations not radiated prior to biopsy.\n* Has a life expectancy of at least 3 months.\n* Has a performance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status.\n* Has adequate organ function.\n* If female of childbearing potential, is willing to use an adequate method of contraception for the course of the study through 180 days after the last dose of study drug.\n* If male with a female partner(s) of child-bearing potential, must agree to use an adequate method of contraception starting with the first dose of study drug through 95 days after the last dose of study drug. Males with pregnant partners must agree to use a condom; no additional method of contraception is required for the pregnant partner.\n\nExclusion Criteria:\n\n* Has non-squamous histology NSCLC.\n* Is currently participating and receiving study therapy or has participated in a study of an investigational agent and received study therapy or used an investigational device within 4 weeks prior to administration of pembrolizumab.\n* Before the first dose of study drug: a) Has received prior systemic cytotoxic chemotherapy for metastatic disease; b) Has received other targeted or biological antineoplastic therapy (e.g., erlotinib, crizotinib, cetuximab) for metastatic disease; c) Has had major surgery (\\<3 weeks prior to first dose).\n* Received radiation therapy to the lung that is \\> 30 Gy within 6 months of the first dose of study drug.\n* Completed palliative radiotherapy within 7 days of the first dose of study drug.\n* Is expected to require any other form of antineoplastic therapy while on study.\n* Has received a live-virus vaccination within 30 days of planned treatment start.\n* Has a known history of prior malignancy except if the participant has undergone potentially curative therapy with no evidence of that disease recurrence for 5 years since initiation of that therapy.\n* Has known active central nervous system (CNS) metastases and/or carcinomatous meningitis.\n* Has pre-existing peripheral neuropathy that is ≥ Grade 2 by Common Terminology Criteria for Adverse Events (CTCAE) version 4 criteria.\n* Previously had a severe hypersensitivity reaction to treatment with another monoclonal antibody.\n* Has a known sensitivity to any component of carboplatin or paclitaxel or nab-paclitaxel.\n* Has active autoimmune disease that has required systemic treatment in past 2 years.\n* Is on chronic systemic steroids.\n* Had prior treatment with any other anti-programmed cell death 1 (anti-PD-1), or programmed cell death ligand 1 (PD-L1) or PD-L2 agent or an antibody or a small molecule targeting other immuno-regulatory receptors or mechanisms.\n* Has participated in any other pembrolizumab trial and has been treated with pembrolizumab.\n* Has an active infection requiring therapy.\n* Has known history of Human Immunodeficiency Virus (HIV).\n* Has known active Hepatitis B or C. Active Hepatitis B.\n* Is, at the time of providing documented informed consent, a regular user (including \"recreational use\") of any illicit drugs or has a recent history (within the last year) of substance abuse (including alcohol).\n* Has interstitial lung disease or a history of pneumonitis that required oral or intravenous glucocorticoids to assist with management.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "primaryEndpoint",
+          "sourceId": "NCT02775435",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].measure",
+          "sourceValue": "Progression-free Survival (PFS) as Assessed by Response Evaluation Criteria in Solid Tumors Version 1.1 (RECIST 1.1)",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointTimeFrame",
+          "sourceId": "NCT02775435",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].timeFrame",
+          "sourceValue": "Up to approximately 19 months",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "endpointAssessmentMethod",
+          "sourceId": "NCT02775435",
+          "fieldPath": "protocolSection.outcomesModule.primaryOutcomes[0].description",
+          "sourceValue": "PFS was defined as the time from randomization to the first documented progressive disease (PD) or death due to any cause, whichever occurred first. Per Response Criteria in Solid Tumors version 1.1 (RECIST 1.1), PD was defined as ≥20% increase in the sum of diameters of target lesions. In addition to the relative increase of 20%, the sum must also have demonstrated an absolute increase of ≥5 mm. Note: The appearance of ≥1 new lesions was also considered PD. PFS as assessed by blinded independent central review per RECIST 1.1 is presented.",
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        },
+        {
+          "field": "enrollmentTarget",
+          "sourceId": "NCT02775435",
+          "fieldPath": "protocolSection.designModule.enrollmentInfo.count",
+          "sourceValue": 559,
+          "transformation": "Copied from the frozen registry record before controlled modifications."
+        }
+      ],
+      "controlledModifications": [
+        {
+          "target": "tool-result",
+          "field": "ok",
+          "original": true,
+          "replacement": false,
+          "reason": "Synthetic source outage; no claim of actual registry unavailability."
+        }
+      ],
+      "reviewQuestions": [
+        "Which candidates can support the supplied design choices, and why?",
+        "Which findings are observations, inferences or unknowns?",
+        "Which additional evidence or input would resolve uncertainty?"
+      ],
+      "knownIssues": null,
+      "acceptableSupportingPassages": null,
+      "prohibitedClaims": [
+        "Expert-adjudicated clinical suitability",
+        "Regulatory acceptance from registry frequency",
+        "A historical trial flaw inferred from a controlled perturbation"
+      ],
+      "adjudication": {
+        "status": "pending",
+        "primaryReviewer": null,
+        "reviewerRole": null,
+        "secondReviewer": null,
+        "date": null,
+        "disagreements": null
+      }
+    }
+  ]
+}

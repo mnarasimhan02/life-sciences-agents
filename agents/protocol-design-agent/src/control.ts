@@ -1,3 +1,4 @@
+import { includedCount } from "./comparators.ts";
 import type { AgentBudget, AgentState, StudyConcept } from "./types.ts";
 
 export function validateConcept(concept: StudyConcept): void {
@@ -6,6 +7,16 @@ export function validateConcept(concept: StudyConcept): void {
   for (const key of ["enrollmentTarget", "durationWeeks", "plannedVisitCount"] as const) {
     const value = concept[key];
     if (value != null && (typeof value !== "number" || !Number.isFinite(value) || value <= 0)) throw new Error(`${key} must be a finite positive number.`);
+  }
+  for (const key of ["population", "treatmentSetting", "endpointTimeFrame", "endpointAssessmentMethod", "primaryEndpoint", "intervention"] as const) {
+    if (concept[key] != null && typeof concept[key] !== "string") throw new Error(`${key} must be text.`);
+  }
+  if (concept.populationCriteria != null) {
+    if (typeof concept.populationCriteria !== "object" || Array.isArray(concept.populationCriteria)) throw new Error("populationCriteria must be an object.");
+    for (const [key, value] of Object.entries(concept.populationCriteria)) {
+      if (!["minimumAge", "maximumAge", "sex", "healthyVolunteers"].includes(key)) throw new Error(`Unsupported population criterion: ${key}.`);
+      if (typeof value !== (key === "healthyVolunteers" ? "boolean" : "string")) throw new Error(`Invalid population criterion: ${key}.`);
+    }
   }
 }
 
@@ -28,7 +39,7 @@ export function withinDeadline<T>(operation: () => Promise<T>, signal: AbortSign
 export function unresolvedPaths(state: Readonly<AgentState>): string[] {
   const missing: string[] = [];
   if (!state.attemptedSearchModes.includes("focused")) missing.push("focused comparator search");
-  if (state.comparables.length < 5 && !state.attemptedSearchModes.includes("broadened")) missing.push("broadened comparator search after sparse evidence");
+  if (includedCount(state) < 5 && !state.attemptedSearchModes.includes("broadened")) missing.push("broadened comparator search after sparse evidence");
   if (state.concept.primaryEndpoint && !state.attemptedTools.includes("pubmed-endpoint-search")) missing.push("endpoint literature search");
   return missing;
 }

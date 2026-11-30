@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "identifier": "NCT02542293",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02542293",
+      "retrievedAt": "2026-11-30T00:59:17.276Z",
+      "sha256": "2bfcb26a0b0cc385cc8b0c0d015e46e4cffbd06f37fedd522f86215de6d55524",
+      "path": "snapshots/NCT02542293.json",
+      "title": "Study of Durvalumab With Tremelimumab Versus SoC as 1st Line Therapy in Metastatic Non Small-Cell Lung Cancer (NSCLC) (NEPTUNE)",
+      "recordUpdatedAt": "2026-08-06"
+    },
+    {
+      "identifier": "NCT02677896",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02677896",
+      "retrievedAt": "2026-11-30T00:59:17.315Z",
+      "sha256": "5101307970f5ff03f5d1c3af5663ddf43331d1d3efa694c9442f964b6e9c09d0",
+      "path": "snapshots/NCT02677896.json",
+      "title": "A Study of Enzalutamide Plus Androgen Deprivation Therapy (ADT) Versus Placebo Plus ADT in Patients With Metastatic Hormone Sensitive Prostate Cancer (mHSPC)",
+      "recordUpdatedAt": "2025-10-24"
+    },
+    {
+      "identifier": "NCT02142738",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02142738",
+      "retrievedAt": "2026-11-30T00:59:17.356Z",
+      "sha256": "38899c283c4a93d59cf45e846d2e4c799894df3c00c9b45ac2bf5c9af3a5b3a4",
+      "path": "snapshots/NCT02142738.json",
+      "title": "Study of Pembrolizumab (MK-3475) Compared to Platinum-Based Chemotherapies in Participants With Metastatic Non-Small Cell Lung Cancer (MK-3475-024/KEYNOTE-024)",
+      "recordUpdatedAt": "2022-06-13"
+    },
+    {
+      "identifier": "NCT02477826",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02477826",
+      "retrievedAt": "2026-11-30T00:59:17.406Z",
+      "sha256": "24ea99bcc4ba2c30cc2a7a79f3440c410509f034a1c238dee3b41ee6bbbb3a6f",
+      "path": "snapshots/NCT02477826.json",
+      "title": "An Investigational Immuno-therapy Trial of Nivolumab, or Nivolumab Plus Ipilimumab, or Nivolumab Plus Platinum-doublet Chemotherapy, Compared to Platinum Doublet Chemotherapy in Patients With Stage IV Non-Small Cell Lung Cancer (NSCLC)",
+      "recordUpdatedAt": "2025-10-30"
+    },
+    {
+      "identifier": "NCT01673867",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01673867",
+      "retrievedAt": "2026-11-30T00:59:17.448Z",
+      "sha256": "e3ea04b8bd39068dd619e66f075aae84c1edd1b8329a8722528f5ecdc59b437d",
+      "path": "snapshots/NCT01673867.json",
+      "title": "Study of BMS-936558 (Nivolumab) Compared to Docetaxel in Previously Treated Metastatic Non-squamous NSCLC",
+      "recordUpdatedAt": "2023-02-08"
+    },
+    {
+      "identifier": "NCT01642004",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT01642004",
+      "retrievedAt": "2026-11-30T00:59:17.490Z",
+      "sha256": "568d45c40d645834e4963c1f80e23fac8f386ea19e50eba4522732cb34f394ad",
+      "path": "snapshots/NCT01642004.json",
+      "title": "Study of BMS-936558 (Nivolumab) Compared to Docetaxel in Previously Treated Advanced or Metastatic Squamous Cell Non-small Cell Lung Cancer (NSCLC) (CheckMate 017)",
+      "recordUpdatedAt": "2022-12-28"
+    },
+    {
+      "identifier": "NCT02008227",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02008227",
+      "retrievedAt": "2026-11-30T00:59:17.546Z",
+      "sha256": "22e6dbf2df1de4b4a4c8fe444f372375a38ca9f859cbb26629f114e34c8d5c79",
+      "path": "snapshots/NCT02008227.json",
+      "title": "A Study of Atezolizumab Compared With Docetaxel in Participants With Locally Advanced or Metastatic Non-Small Cell Lung Cancer Who Have Failed Platinum-Containing Therapy",
+      "recordUpdatedAt": "2019-12-20"
+    },
+    {
+      "identifier": "NCT02492568",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02492568",
+      "retrievedAt": "2026-11-30T00:59:17.579Z",
+      "sha256": "a5a233eaff644e1275492a17e786843b772c33584c905c6bbe973aa98464edd3",
+      "path": "snapshots/NCT02492568.json",
+      "title": "Pembrolizumab After SBRT Versus Pembrolizumab Alone in Advanced NSCLC",
+      "recordUpdatedAt": "2020-08-17"
+    },
+    {
+      "identifier": "NCT02296125",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02296125",
+      "retrievedAt": "2026-11-30T00:59:17.619Z",
+      "sha256": "cda6ca05d2c4732aec5d2dd070a604f56a078cb93e3e69de48d4202d8e9b98bb",
+      "path": "snapshots/NCT02296125.json",
+      "title": "AZD9291 Versus Gefitinib or Erlotinib in Patients With Locally Advanced or Metastatic Non-small Cell Lung Cancer",
+      "recordUpdatedAt": "2026-04-21"
+    },
+    {
+      "identifier": "NCT02775435",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT02775435",
+      "retrievedAt": "2026-11-30T00:59:17.656Z",
+      "sha256": "24f3592e8399934555967a9fdeb157cb852337c6f91944972359b115aa6b3714",
+      "path": "snapshots/NCT02775435.json",
+      "title": "A Study of Carboplatin-Paclitaxel/Nab-Paclitaxel Chemotherapy With or Without Pembrolizumab (MK-3475) in Adults With First Line Metastatic Squamous Non-small Cell Lung Cancer (MK-3475-407/KEYNOTE-407)",
+      "recordUpdatedAt": "2024-10-08"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "datasetVersion": "0.1.0",
+  "caseId": null,
+  "status": "pending",
+  "primaryReviewer": null,
+  "reviewerRole": null,
+  "secondReviewer": null,
+  "adjudicatedAt": null,
+  "sourceSnapshotHashes": [],
+  "materialIssues": [],
+  "issueEntrySchema": {
+    "issue": null,
+    "severity": null,
+    "aspect": null,
+    "acceptableClaimScope": null,
+    "acceptableEvidence": [{"sourceId": null, "fieldPath": null, "exactPassage": null}],
+    "acceptableAbstention": null,
+    "prohibitedClaims": [],
+    "reasoningForAdjudication": null
+  },
+  "candidateDecisions": [],
+  "disagreements": [],
+  "resolution": null,
+  "releaseApproval": null
+}

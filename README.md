@@ -100,9 +100,11 @@ Reviews a structured study concept against public trial and literature evidence,
 **Available in the current runtime**
 
 - Focused and broadened ClinicalTrials.gov comparator searches
-- Deterministic phase filtering
+- Phase applicability screening with retained exclusions
 - Condition-endpoint PubMed research
-- Endpoint precedent, eligibility complexity, enrollment, and visit-burden assessment
+- Cited include/exclude/uncertain comparator decisions and structured endpoint-definition checks
+- Verified field-level findings, contradictions, explicit gaps, and included-only precedent aggregates
+- Ten frozen public-record-derived development cases with pending expert adjudication
 - Adaptive replanning after sparse results or tool failure
 - Model completion gates, bounded retries, contradiction retention, and source-level provenance
 - Executable engineering evaluations and scripted Agents SDK control tests

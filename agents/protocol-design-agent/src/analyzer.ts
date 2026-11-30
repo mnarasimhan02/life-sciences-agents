@@ -1,3 +1,6 @@
+import { evidenceLibrary } from "./evidence.ts";
+import { assessComparators } from "./comparators.ts";
+import { buildFindings } from "./findings.ts";
 import { unresolvedPaths } from "./control.ts";
 import type { AgentState, DesignCheck, DesignReview, EndpointAssessment, EvidenceSource } from "./types.ts";
 
@@ -22,60 +25,18 @@ function median(values: number[]): number | null {
   return sorted.length % 2 ? current : ((sorted[middle - 1] ?? current) + current) / 2;
 }
 
-function provenance(state: Readonly<AgentState>, identifier: string) {
-  const action = state.trace.find((event) => event.type === "tool-completed" &&
-    Array.isArray(event.data?.identifiers) && event.data.identifiers.includes(identifier));
-  return {
-    retrievedAt: action?.timestamp ?? null,
-    retrievalAction: action?.sequence ?? null,
-    query: typeof action?.data?.query === "string" ? action.data.query : null,
-  };
-}
-
-function evidenceLibrary(state: Readonly<AgentState>): EvidenceSource[] {
-  const registry: EvidenceSource[] = state.comparables.map((trial, index) => ({
-    id: `R${index + 1}`,
-    type: "Registry",
-    title: `${trial.nctId}: ${trial.title}`,
-    passage: [
-      `Phase: ${trial.phase.join(", ") || "not reported"}.`,
-      `Status: ${trial.status}.`,
-      `Enrollment: ${trial.enrollment ?? "not reported"}.`,
-      `Allocation: ${trial.allocation ?? "not reported"}.`,
-      `Primary outcomes: ${trial.primaryOutcomes.map((outcome) => `${outcome.measure}${outcome.timeFrame ? ` (${outcome.timeFrame})` : ""}`).join("; ") || "not reported"}.`,
-    ].join(" "),
-    url: trial.url,
-    identifier: trial.nctId,
-    sourceDate: trial.recordUpdatedAt ?? null,
-    supportType: "structured-fields",
-    ...provenance(state, trial.nctId),
-  }));
-  const literature: EvidenceSource[] = state.literature.map((record, index) => ({
-    id: `L${index + 1}`,
-    type: "Literature",
-    title: record.title,
-    passage: record.abstract ?? `Citation metadata: ${record.journal ?? "journal not reported"}, ${record.publicationDate ?? "date not reported"}. Abstract was unavailable from PubMed.`,
-    url: record.url,
-    identifier: `PMID ${record.pmid}`,
-    sourceDate: record.publicationDate,
-    supportType: record.abstract ? "abstract" : "citation-metadata",
-    ...provenance(state, record.pmid),
-  }));
-  return [...registry, ...literature];
-}
-
 function buildDesignChecks(state: Readonly<AgentState>, endpoint: EndpointAssessment, enrollmentMedian: number | null, sources: EvidenceSource[]): DesignCheck[] {
   const registryIds = sources.filter((source) => source.type === "Registry").map((source) => source.id);
   const endpointTrialIds = state.comparables
-    .map((trial, index) => ({ trial, id: `R${index + 1}` }))
+    .map((trial) => ({ trial, id: sources.find((source) => source.identifier === trial.nctId)?.id ?? "" }))
     .filter(({ trial }) => state.concept.primaryEndpoint && trial.primaryOutcomes.some((outcome) => endpointMatch(state.concept.primaryEndpoint ?? "", outcome.measure)))
     .map(({ id }) => id);
   const enrollmentIds = state.comparables
-    .map((trial, index) => ({ trial, id: `R${index + 1}` }))
+    .map((trial) => ({ trial, id: sources.find((source) => source.identifier === trial.nctId)?.id ?? "" }))
     .filter(({ trial }) => trial.enrollment != null && trial.enrollment > 0)
     .map(({ id }) => id);
   const durationIds = state.comparables
-    .map((trial, index) => ({ trial, id: `R${index + 1}` }))
+    .map((trial) => ({ trial, id: sources.find((source) => source.identifier === trial.nctId)?.id ?? "" }))
     .filter(({ trial }) => trial.primaryOutcomes.some((outcome) => outcome.timeFrame))
     .map(({ id }) => id);
   return [
@@ -150,15 +111,29 @@ function endpointAssessment(state: Readonly<AgentState>): EndpointAssessment {
     precedentStrength,
     observedEndpoints,
     interpretation: precedentCount >= 3
-      ? `A similar endpoint appears in ${precedentCount} comparable trials; this establishes public precedent, not suitability or regulatory acceptance.`
+      ? `An endpoint with matching reported name, assessment description and window appears in ${precedentCount} comparable trials; this establishes public precedent, not suitability or regulatory acceptance.`
       : precedentCount > 0
-        ? `A similar endpoint appears in only ${precedentCount} comparable trial(s); applicability requires further review.`
-        : "No closely matching primary endpoint was observed in the retrieved comparator set; this is an evidence gap, not proof the endpoint is inappropriate.",
+        ? `An endpoint with matching reported name, assessment description and window appears in only ${precedentCount} comparable trial(s); applicability requires further review.`
+        : "No fully matching endpoint definition was established in the included comparator set; this is an evidence gap, not proof the endpoint is inappropriate.",
   };
 }
 
 export function buildReview(state: Readonly<AgentState>): DesignReview {
-  const endpoint = endpointAssessment(state);
+  const sources = evidenceLibrary(state);
+  const assessments = assessComparators(state, sources);
+  let findings = buildFindings(assessments, sources);
+  let narrowedAssessment = false;
+  for (const assessment of assessments) {
+    if (findings.some((finding) => finding.scope.nctId === assessment.nctId && finding.verification.status === "suppressed")) {
+      assessment.decision = "uncertain";
+      narrowedAssessment = true;
+      assessment.reasons.push("Evidence verification failed; this candidate cannot contribute to precedent aggregates.");
+    }
+  }
+  if (narrowedAssessment) findings = buildFindings(assessments, sources);
+  const includedIds = new Set(assessments.filter((assessment) => assessment.decision === "include").map((assessment) => assessment.nctId));
+  const screened = { ...state, comparables: state.comparables.filter((trial) => includedIds.has(trial.nctId)) };
+  const endpoint = endpointAssessment(screened);
   const inclusion = state.concept.inclusionCriteria ?? [];
   const exclusion = state.concept.exclusionCriteria ?? [];
   const criterionCount = inclusion.length + exclusion.length;
@@ -172,7 +147,7 @@ export function buildReview(state: Readonly<AgentState>): DesignReview {
   }
   if (state.concept.population) populationObservations.push(`Target population supplied: ${state.concept.population}`);
 
-  const enrollments = state.comparables.map((trial) => trial.enrollment).filter((value): value is number => value != null && value > 0);
+  const enrollments = screened.comparables.map((trial) => trial.enrollment).filter((value): value is number => value != null && value > 0);
   const enrollmentMedian = median(enrollments);
   const operations: string[] = [];
   if (enrollmentMedian != null) operations.push(`Median enrollment across ${enrollments.length} retrieved comparators is ${enrollmentMedian}.`);
@@ -194,6 +169,9 @@ export function buildReview(state: Readonly<AgentState>): DesignReview {
 
   const pending = unresolvedPaths(state);
   const gaps = [...state.evidenceGaps, ...pending.map((path) => `Incomplete evidence path: ${path}.`)];
+  if (assessments.some((assessment) => assessment.decision === "uncertain")) gaps.push("Some retrieved candidates have unresolved applicability and are excluded from precedent aggregates pending review.");
+  if (!includedIds.size && state.comparables.length) gaps.push("No candidate passed the supplied applicability criteria; registry evidence is retained for review, not used as established precedent.");
+  if (findings.some((finding) => finding.verification.status === "suppressed")) gaps.push("Some findings failed evidence verification and were withheld.");
   gaps.push("Registry and abstract searches do not establish design suitability, statistical power, regulatory acceptance or recruitment feasibility.");
   if (criterionCount) gaps.push("Eligibility complexity cannot be inferred from criterion count alone.");
   if (state.literature.some((record) => !record.abstract)) gaps.push("Some PubMed records have citation metadata only; their findings were not assessed.");
@@ -203,10 +181,9 @@ export function buildReview(state: Readonly<AgentState>): DesignReview {
   if (!criterionCount) gaps.push("Eligibility criteria were not available for burden assessment.");
 
   const summary = state.comparables.length
-    ? `Reviewed ${state.comparables.length} unique public comparator trial(s); the proposed design has ${options.length} decision point(s) requiring confirmation.`
+    ? `Screened ${state.comparables.length} retrieved candidate trial(s): ${includedIds.size} included, ${assessments.filter((assessment) => assessment.decision === "exclude").length} excluded, ${assessments.filter((assessment) => assessment.decision === "uncertain").length} uncertain. Only included candidates contribute to precedent comparisons.`
     : "Public comparator evidence was insufficient for a substantive design review.";
-  const sources = evidenceLibrary(state);
-  const designChecks = buildDesignChecks(state, endpoint, enrollmentMedian, sources);
+  const designChecks = buildDesignChecks(screened, endpoint, enrollmentMedian, sources.filter((source) => includedIds.has(source.identifier) || source.type === "Literature"));
   const bottomLineSourceIds = [...new Set(designChecks.flatMap((check) => check.sourceIds))];
 
   return {
@@ -226,7 +203,11 @@ export function buildReview(state: Readonly<AgentState>): DesignReview {
     },
     designOptions: options,
     evidenceGaps: [...new Set(gaps)],
-    comparableTrials: state.comparables,
+    candidateTrials: state.comparables,
+    comparatorAssessments: assessments,
+    findings,
+    verificationSummary: { mode: "structural-and-deterministic", verified: findings.filter((finding) => finding.verification.status === "verified").length, narrowed: findings.filter((finding) => finding.verification.status === "narrowed").length, suppressed: findings.filter((finding) => finding.verification.status === "suppressed").length, unresolved: findings.filter((finding) => finding.verification.status === "unresolved").length, limitations: ["Verification checks retained fields, entity scope, passages, values and retrieval provenance. It does not establish semantic entailment of arbitrary model prose or clinical suitability."] },
+    comparableTrials: screened.comparables,
     literature: state.literature,
     bottomLine: {
       text: `${summary} ${endpoint.interpretation}`,
@@ -240,6 +221,9 @@ export function buildReview(state: Readonly<AgentState>): DesignReview {
       records: source === "clinical-trials-search" ? state.comparables.length : state.literature.length,
     })),
     budget: { ...state.budget, stepsUsed: state.step, toolCallsUsed: state.toolCalls },
-    trace: state.trace,
+    trace: [...state.trace,
+      { sequence: state.trace.length + 1, timestamp: new Date().toISOString(), type: "applicability-screened", message: "Retrieved candidates were screened against supplied design dimensions.", data: { candidates: assessments.length, included: includedIds.size, excluded: assessments.filter((assessment) => assessment.decision === "exclude").length, uncertain: assessments.filter((assessment) => assessment.decision === "uncertain").length } },
+      { sequence: state.trace.length + 2, timestamp: new Date().toISOString(), type: "verification-completed", message: "Structured field, entity and provenance checks completed; clinical suitability is not established.", data: { findings: findings.length, suppressed: findings.filter((finding) => finding.verification.status === "suppressed").length } },
+    ],
   };
 }

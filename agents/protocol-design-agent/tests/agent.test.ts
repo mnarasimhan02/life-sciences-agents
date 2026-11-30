@@ -8,6 +8,9 @@ import type { AgentState, AgentTool, ComparableTrial, PlanDecision, StudyConcept
 
 const concept: StudyConcept = {
   condition: "non-small cell lung cancer",
+  population: "Synthetic population criteria",
+  endpointTimeFrame: "24 weeks",
+  endpointAssessmentMethod: "Synthetic assessment method",
   phase: "Phase 2",
   intervention: "PD-1 inhibitor",
   primaryEndpoint: "objective response rate",
@@ -26,12 +29,12 @@ function trial(id: number, endpoint = "Objective Response Rate"): ComparableTria
     status: "COMPLETED",
     phase: ["PHASE2"],
     conditions: [concept.condition],
-    interventions: ["Example therapy"],
-    primaryOutcomes: [{ measure: endpoint, timeFrame: "24 weeks" }],
+    interventions: [concept.intervention!],
+    primaryOutcomes: [{ measure: endpoint, timeFrame: "24 weeks", description: concept.endpointAssessmentMethod! }],
     enrollment: 50 + id,
     allocation: "NA",
     masking: "NONE",
-    eligibilityCriteria: null,
+    eligibilityCriteria: concept.population!,
     url: `https://clinicaltrials.gov/study/NCT${String(id).padStart(8, "0")}`,
   };
 }

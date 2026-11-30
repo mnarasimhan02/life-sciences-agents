@@ -37,3 +37,12 @@ writes individual outcomes, runtime metadata and a source hash.
 These are engineering checks, not expert clinical labels. A passing case cannot
 establish issue recall, semantic citation entailment or superiority to any model.
 CI runs this suite and retains its JSON report. See [RESULTS.md](RESULTS.md).
+
+## Frozen public-record development cases
+
+The [benchmark directory](benchmark/README.md) contains ten registry-derived
+inputs, frozen source responses and field-level input provenance. It is separate
+from the fully synthetic engineering fixtures in `run.ts`. Run
+`npm run benchmark:check` to validate hashes and replay scenarios offline.
+All expert labels remain pending. The ten passing engineering contracts are not
+clinical accuracy or citation-entailment results.

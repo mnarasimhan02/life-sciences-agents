@@ -1,0 +1,128 @@
+{
+  "datasetVersion": "0.1.0",
+  "split": "development",
+  "mode": "offline-snapshot-replay",
+  "clinicalGold": false,
+  "recordedAt": "2026-11-30T01:12:36.786Z",
+  "casesExecuted": 10,
+  "engineeringChecksPassed": 10,
+  "expertAdjudicatedCases": 0,
+  "clinicalMetrics": null,
+  "results": [
+    {
+      "id": "same-record-calibration",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT02542293",
+          "decision": "include"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "phase-mismatch",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT02677896",
+          "decision": "exclude"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "endpoint-label-difference",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT02142738",
+          "decision": "uncertain"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "assessment-window-difference",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT02477826",
+          "decision": "uncertain"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "missing-assessment-method",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT01673867",
+          "decision": "uncertain"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "missing-population",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT01642004",
+          "decision": "uncertain"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "unverified-treatment-setting",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT02008227",
+          "decision": "uncertain"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "condition-label-difference",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT02492568",
+          "decision": "uncertain"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "conflicting-record-versions",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [
+        {
+          "nctId": "NCT02296125",
+          "decision": "uncertain"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": "registry-unavailable",
+      "engineeringChecksPassed": true,
+      "clinicalGrade": null,
+      "decisions": [],
+      "error": null
+    }
+  ]
+}
