@@ -348,6 +348,6 @@ $("calc-btn").onclick = () => {
 $("export-pdf").onclick = exportReviewPdf;
 
 fetch("/api/health").then((response) => response.json()).then((health) => {
-  document.querySelector("#topbar .badge").innerHTML = `<span class="dot"></span>${health.agentModeAvailable ? `Agent ready · ${esc(health.model)}` : "Agent unavailable · configure OPENAI_API_KEY"}`;
+  document.querySelector("#topbar .badge").title = health.agentModeAvailable ? "Agent ready" : "Agent unavailable · configure OPENAI_API_KEY";
   $("start-btn").disabled = !health.agentModeAvailable;
-}).catch(() => { document.querySelector("#topbar .badge").textContent = "Agent unavailable"; $("start-btn").disabled = true; });
+}).catch(() => { document.querySelector("#topbar .badge").title = "Agent unavailable"; $("start-btn").disabled = true; });
