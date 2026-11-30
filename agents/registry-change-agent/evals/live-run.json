@@ -1,0 +1,4348 @@
+{
+  "runAt": "2026-11-30T16:44:26.397453+00:00",
+  "suite": "live-model-registry-smoke-v1",
+  "clinicalValidation": false,
+  "engineeringCheckPassed": true,
+  "report": {
+    "runId": "3e26bda3-3990-4e87-8fff-3565f8487cc6",
+    "goal": "Review registry changes for NCT02569398",
+    "nctId": "NCT02569398",
+    "title": "An Efficacy and Safety Study of Atabecestat in Participants Who Are Asymptomatic at Risk for Developing Alzheimer's Dementia",
+    "status": "limited",
+    "runtime": "model-directed",
+    "currentFacts": [
+      {
+        "label": "Study status",
+        "observation": {
+          "present": true,
+          "value": "TERMINATED",
+          "sourceId": "NCT02569398-current-record",
+          "field": "protocolSection.statusModule.overallStatus"
+        }
+      },
+      {
+        "label": "Participants",
+        "observation": {
+          "present": true,
+          "value": 557,
+          "sourceId": "NCT02569398-current-record",
+          "field": "protocolSection.designModule.enrollmentInfo.count"
+        }
+      },
+      {
+        "label": "Primary outcomes",
+        "observation": {
+          "present": true,
+          "value": [
+            {
+              "measure": "Change From Baseline in Preclinical Alzheimer Cognitive Composite (PACC) Score at Endpoint (Month 24)",
+              "description": "PACC has 4 components: Free and Cued Selective Reminding Test (0 (worst)-48 (best recall); Delayed Paragraph Recall test (Range 0 (worst)-25 (best recall); Wechsler Adult Intelligence scale: (ranges 0 \\[none\\]-135 \\[best performance\\]) and Mini Mental State Examination (Range 0 \\[worst\\] - 30 \\[best performance\\]). Component scores are transformed using an established normalization method into z-scores. Each of 4 component change scores is divided by baseline sample standard deviation (SD) of that component. These z scores are summed to form the composite score. Thus, a change of 1 baseline standard deviation on each component would correspond to a 4-point change on the composite. A z-score of 0 is equal to the mean and implies how many SD higher or lower score as compared with baseline score, with increase signifying improvement.",
+              "timeFrame": "Baseline and Endpoint (Month 24)"
+            }
+          ],
+          "sourceId": "NCT02569398-current-record",
+          "field": "protocolSection.outcomesModule.primaryOutcomes"
+        }
+      }
+    ],
+    "headline": "A historical comparison is not available",
+    "summary": "No before-and-after conclusion has been drawn. Review the available evidence and the limitations below.",
+    "scopeNote": "Default scope: the first and latest listed historical versions.",
+    "comparison": null,
+    "sources": [
+      {
+        "id": "NCT02569398-current-record",
+        "kind": "current",
+        "nctId": "NCT02569398",
+        "version": null,
+        "date": "2025-04-29",
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT02569398",
+        "recordUrl": "https://clinicaltrials.gov/study/NCT02569398",
+        "retrievedAt": "2026-11-30T16:44:22.346Z",
+        "sha256": "59ff35dbbb3c101ed1c503d010398e2f1cb9f3d4f564f39ddd66e5bf4bf70f8e",
+        "payload": {
+          "protocolSection": {
+            "identificationModule": {
+              "nctId": "NCT02569398",
+              "orgStudyIdInfo": {
+                "id": "CR107373"
+              },
+              "secondaryIdInfos": [
+                {
+                  "id": "2015-000948-42",
+                  "type": "EUDRACT_NUMBER"
+                },
+                {
+                  "id": "54861911ALZ2003",
+                  "type": "OTHER",
+                  "domain": "Janssen Research & Development, LLC"
+                }
+              ],
+              "organization": {
+                "fullName": "Janssen Research & Development, LLC",
+                "class": "INDUSTRY"
+              },
+              "briefTitle": "An Efficacy and Safety Study of Atabecestat in Participants Who Are Asymptomatic at Risk for Developing Alzheimer's Dementia",
+              "officialTitle": "A Phase 2b/3 Randomized, Double-blind, Placebo-Controlled, Parallel Group, Multicenter Study Investigating the Efficacy and Safety of JNJ-54861911 in Subjects Who Are Asymptomatic At Risk for Developing Alzheimer's Dementia",
+              "acronym": "EARLY"
+            },
+            "statusModule": {
+              "statusVerifiedDate": "2025-04",
+              "overallStatus": "TERMINATED",
+              "whyStopped": "Change in benefit-risk profile for individuals with early sporadic Alzheimer Disease because of elevations in liver enzymes in subjects receiving atabecestat",
+              "expandedAccessInfo": {
+                "hasExpandedAccess": false
+              },
+              "startDateStruct": {
+                "date": "2015-10-29",
+                "type": "ACTUAL"
+              },
+              "primaryCompletionDateStruct": {
+                "date": "2018-12-20",
+                "type": "ACTUAL"
+              },
+              "completionDateStruct": {
+                "date": "2018-12-20",
+                "type": "ACTUAL"
+              },
+              "studyFirstSubmitDate": "2015-10-05",
+              "studyFirstSubmitQcDate": "2015-10-05",
+              "studyFirstPostDateStruct": {
+                "date": "2015-10-06",
+                "type": "ESTIMATED"
+              },
+              "resultsFirstSubmitDate": "2019-12-20",
+              "resultsFirstSubmitQcDate": "2020-02-03",
+              "resultsFirstPostDateStruct": {
+                "date": "2020-02-10",
+                "type": "ACTUAL"
+              },
+              "lastUpdateSubmitDate": "2025-04-25",
+              "lastUpdatePostDateStruct": {
+                "date": "2025-04-29",
+                "type": "ACTUAL"
+              }
+            },
+            "sponsorCollaboratorsModule": {
+              "responsibleParty": {
+                "type": "SPONSOR"
+              },
+              "leadSponsor": {
+                "name": "Janssen Research & Development, LLC",
+                "class": "INDUSTRY"
+              }
+            },
+            "oversightModule": {
+              "oversightHasDmc": true,
+              "isFdaRegulatedDevice": false
+            },
+            "descriptionModule": {
+              "briefSummary": "The purpose of this study is to evaluate whether treatment with atabecestat slows cognitive decline compared with placebo treatment, as measured by a composite cognitive measure, the Preclinical Alzheimer Cognitive Composite (PACC), in amyloid-positive participants who are asymptomatic at risk for developing Alzheimer's dementia.",
+              "detailedDescription": "This is a randomized (study drug assigned by chance), double-blind (neither the researchers nor the participants know what treatment the participant is receiving), multi-center (more than one hospital or medical school team work on a medical research study), placebo-controlled, parallel-group study in participants who are asymptomatic and at risk for developing Alzheimer's dementia. The study will consist of a Screening Phase (approximately 90 days), treatment Phase (54 months) and follow-up Phase (7 to 28 days). In treatment Phase eligible Participants will be randomized to receive study drug or placebo once daily for up to 4.5 years. The maximum study duration for a participant will be 58 months. Participants' safety will be monitored throughout the study."
+            },
+            "conditionsModule": {
+              "conditions": [
+                "Asymptomatic Amyloid-positive"
+              ],
+              "keywords": [
+                "Alzheimer disease",
+                "Atabecestat",
+                "Dementia"
+              ]
+            },
+            "designModule": {
+              "studyType": "INTERVENTIONAL",
+              "phases": [
+                "PHASE2",
+                "PHASE3"
+              ],
+              "designInfo": {
+                "allocation": "RANDOMIZED",
+                "interventionModel": "PARALLEL",
+                "primaryPurpose": "TREATMENT",
+                "maskingInfo": {
+                  "masking": "DOUBLE",
+                  "whoMasked": [
+                    "PARTICIPANT",
+                    "INVESTIGATOR"
+                  ]
+                }
+              },
+              "enrollmentInfo": {
+                "count": 557,
+                "type": "ACTUAL"
+              }
+            },
+            "armsInterventionsModule": {
+              "armGroups": [
+                {
+                  "label": "Group 1",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants will receive one atabecestat, 5 milligram (mg) tablet orally once daily up to 54 months.",
+                  "interventionNames": [
+                    "Drug: Atabecestat, 5 mg"
+                  ]
+                },
+                {
+                  "label": "Group 2",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants will receive one atabecestat, 25 mg tablet orally once daily up to 54 months.",
+                  "interventionNames": [
+                    "Drug: Atabecestat, 25 mg"
+                  ]
+                },
+                {
+                  "label": "Group 3",
+                  "type": "EXPERIMENTAL",
+                  "description": "Participants will receive one matching placebo tablet orally once daily up to 54 months.",
+                  "interventionNames": [
+                    "Drug: Placebo"
+                  ]
+                }
+              ],
+              "interventions": [
+                {
+                  "type": "DRUG",
+                  "name": "Atabecestat, 5 mg",
+                  "description": "One atabecestat, 5 mg tablet orally once daily up to 54 months.",
+                  "armGroupLabels": [
+                    "Group 1"
+                  ]
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Atabecestat, 25 mg",
+                  "description": "One atabecestat, 25 mg tablet orally once daily up to 54 months.",
+                  "armGroupLabels": [
+                    "Group 2"
+                  ]
+                },
+                {
+                  "type": "DRUG",
+                  "name": "Placebo",
+                  "description": "One matching placebo tablet orally once daily up to 54 months.",
+                  "armGroupLabels": [
+                    "Group 3"
+                  ]
+                }
+              ]
+            },
+            "outcomesModule": {
+              "primaryOutcomes": [
+                {
+                  "measure": "Change From Baseline in Preclinical Alzheimer Cognitive Composite (PACC) Score at Endpoint (Month 24)",
+                  "description": "PACC has 4 components: Free and Cued Selective Reminding Test (0 (worst)-48 (best recall); Delayed Paragraph Recall test (Range 0 (worst)-25 (best recall); Wechsler Adult Intelligence scale: (ranges 0 \\[none\\]-135 \\[best performance\\]) and Mini Mental State Examination (Range 0 \\[worst\\] - 30 \\[best performance\\]). Component scores are transformed using an established normalization method into z-scores. Each of 4 component change scores is divided by baseline sample standard deviation (SD) of that component. These z scores are summed to form the composite score. Thus, a change of 1 baseline standard deviation on each component would correspond to a 4-point change on the composite. A z-score of 0 is equal to the mean and implies how many SD higher or lower score as compared with baseline score, with increase signifying improvement.",
+                  "timeFrame": "Baseline and Endpoint (Month 24)"
+                }
+              ],
+              "secondaryOutcomes": [
+                {
+                  "measure": "Change From Baseline in Cognitive Function Index (CFI) Score at Endpoint (Month 24)",
+                  "description": "The CFI is a modified version of the Mail-in Cognitive Function Screening Instrument, a participant- and informant-reported outcome measure developed by the Alzheimer's Disease Cooperative Study (ADCS). This assessment includes 15 questions (14 of which contribute to the total score, and 1 additional unscored item) that assess the participant's perceived ability to perform high-level functional tasks in daily-life and sense of overall cognitive functional ability. Study participants and their informants independently rate the participant's abilities. A participant-reported and an informant-reported total score is calculated which ranges from 0 to 14 (yes=1; no=0; maybe=0.5 for each question) with higher scores indicating greater impairment.",
+                  "timeFrame": "Baseline and Endpoint (Month 24)"
+                },
+                {
+                  "measure": "Change From Baseline in Alzheimer's Disease Cooperative Study - Activities of Daily Living - Prevention Instrument (ADCS-ADLPI) Total Score at Endpoint (Month 24)",
+                  "description": "The Alzheimer's Disease Cooperative Study - Activities of Daily Living -Prevention Instrument (ADCS-ADLPI) is a functional measure composed of 18 items that includes 15 activities of daily living rated on a 4-point scale and 3 high level function items. Study participants and their informants independently rate the participant's level of ability (with no difficulty = 3, with some difficulty = 2, with a lot of difficulty = 1, did not do/don't know = 0). Informants are additionally asked to evaluate whether activities were completed less often, required more time to complete, and if any errors were made performing the task. High-level function items are rated as \"yes\" or \"no\". The scores range from 0 to 45 with higher scores indicating less impairment. The total score is the sum of the scores of the 15 activities of daily living questions (range: 0-45) with higher scores indicating less impairment.",
+                  "timeFrame": "Baseline and Endpoint (Month 24)"
+                },
+                {
+                  "measure": "Change From Baseline in Repeatable Battery for the Assessment of Neuropsychological Status (RBANS) Total Scale Score at Endpoint (Month 24)",
+                  "description": "RBANS is 20 to 25 minute battery developed for cognitive assessment, detection, and characterization of dementia. RBANS includes 12 subtests that measure following 5 indices: (1)Attention Index, composed of Digit Span and Coding; (2)Language Index, consisting of Picture Naming and Semantic Fluency subtests; (3)Visuospatial/Construction Index, made up of Figure Copy and Line Orientation subtests; (4)Immediate Memory Index, composed of List Learning and Story Memory subtests, and (5)Delayed Memory Index, consisting of List Recall, List Recognition, Story Recall, and Figure Recall subtests. Completion of RBANS yields 5 index scores based on participant performance on various subtests, as well as a composite Total Index score for battery. Total index scores range from 40 to 160, and are normalized to a mean of 100 and standard deviation (SD) of 15. Higher scores indicate less impairment.",
+                  "timeFrame": "Baseline and Endpoint (Month 24)"
+                },
+                {
+                  "measure": "Change From Baseline in Clinical Dementia Rating - Sum of Boxes (CDR-SB) Score at Endpoint (Month 24)",
+                  "description": "The CDR-SB is an interviewer administered scale and impairment is scored in each of categories: memory, orientation, judgment and problem solving, community affairs, home and hobbies and personal care. Impairment is scored on a scale in which none = 0, questionable = 0.5, mild = 1, moderate = 2 and severe = 3. The 6 individual category ratings, or \"box scores\", were added together to give the CDR-Sum of Boxes which ranges from 0-18. Higher score indicates severe impairment.",
+                  "timeFrame": "Baseline and Endpoint (Month 24)"
+                },
+                {
+                  "measure": "Change From Baseline in Neuropsychological Assessment Battery Daily Living Tests (NABDLTs) Score at Endpoint (Month 24)",
+                  "description": "The Neuropsychological Assessment Battery Daily Living Tests (NABDLTs) Score represent a series of performance based measures covering 5 domains (Attention, Memory, Language, Spatial, and Executive function). These are valid, clinically meaningful measures that objectively assess functional deficits. Participant performance scores on NAB subtests are summed, and then normalized to yield an index score. Index scores can range from less than or equal to (\\< =) 55 to greater than or equal to (\\> =) 145, and are normalized to a mean of 100 and standard deviation of 15. Higher scores indicate less impairment.",
+                  "timeFrame": "Baseline and Endpoint (Month 24)"
+                }
+              ]
+            },
+            "eligibilityModule": {
+              "eligibilityCriteria": "Inclusion Criteria:\n\n* Participant must have a global Clinical Dementia Rating Scale- (CDR) score of '0' at Screening\n* Participants 60 to 64 years of age must also have 1 of the following 3 conditions: a) a positive family history for dementia (minimum of 1 first degree relative), b) a previously known apolipoprotein E, \u03b54 allele (APOE \u025b4) genotype, c) a previously known biomarker status demonstrating elevated amyloid accumulation in cerebrospinal fluid (CSF) or positron emission tomography (PET)\n* Participant must be able to read and write and must have adequate hearing and visual acuity to complete the psychometric tests. The legally acceptable representative must also be able to read and write\n* Participants must have evidence of amyloid accumulation by means of either: a) low Cerebrospinal Fluid (CSF) ABeta 1-42 levels at Screening; b) a positive amyloid positron emission tomography (PET) scan at Screening (depending on the site's PET capability) by visual read\n* Participant must be otherwise healthy for their age group or medically stable with or without medication on the basis of physical examination, medical history, vital signs, and 12-lead electrocardiogram (ECG) performed at Screening or at Baseline\n\nExclusion Criteria:\n\n* Participant is receiving an acetylcholinesterase (AChE) inhibitor and/or memantine at any time during Screening or Day 1 predose\n* Participant has evidence of any brain diseases, other than potential very early signs of Alzheimer's Dementia (AD) (example. mild hippocampal atrophy) or typical age-related changes (e.g. mild white matter hyperintensity on magnetic resonance imaging \\[MRI\\]) or any other abnormality (e.g. folic acid/Vitamin B12 deficiency) that could explain a possible cognitive deficit (including, but not limited to vascular encephalopathy or large strokes (as imaged by cerebral MRI)\n* Participant has any contraindications for MRI (example, prostheses, implants, claustrophobia, pacemaker)\n* Participant has met criteria for dementia or has a brain disorder that can cause dementia\n* Participant has evidence of familial autosomal dominant AD (mutation identified in the family and/or participant prior to randomization)",
+              "healthyVolunteers": true,
+              "sex": "ALL",
+              "minimumAge": "60 Years",
+              "maximumAge": "85 Years",
+              "stdAges": [
+                "ADULT",
+                "OLDER_ADULT"
+              ]
+            },
+            "contactsLocationsModule": {
+              "overallOfficials": [
+                {
+                  "name": "Janssen Research & Development, LLC Clinical Trial",
+                  "affiliation": "Janssen Research & Development, LLC",
+                  "role": "STUDY_DIRECTOR"
+                }
+              ],
+              "locations": [
+                {
+                  "city": "Birmingham",
+                  "state": "Alabama",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 33.52066,
+                    "lon": -86.80249
+                  }
+                },
+                {
+                  "city": "Phoenix",
+                  "state": "Arizona",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 33.44838,
+                    "lon": -112.07404
+                  }
+                },
+                {
+                  "city": "Sun City",
+                  "state": "Arizona",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 33.59754,
+                    "lon": -112.27182
+                  }
+                },
+                {
+                  "city": "Downey",
+                  "state": "California",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 33.94001,
+                    "lon": -118.13257
+                  }
+                },
+                {
+                  "city": "La Jolla",
+                  "state": "California",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 32.84727,
+                    "lon": -117.2742
+                  }
+                },
+                {
+                  "city": "Newport Beach",
+                  "state": "California",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 33.61891,
+                    "lon": -117.92895
+                  }
+                },
+                {
+                  "city": "Orange",
+                  "state": "California",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 33.78779,
+                    "lon": -117.85311
+                  }
+                },
+                {
+                  "city": "San Diego",
+                  "state": "California",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 32.71571,
+                    "lon": -117.16472
+                  }
+                },
+                {
+                  "city": "New Haven",
+                  "state": "Connecticut",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 41.30815,
+                    "lon": -72.92816
+                  }
+                },
+                {
+                  "city": "Washington D.C.",
+                  "state": "District of Columbia",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 38.89511,
+                    "lon": -77.03637
+                  }
+                },
+                {
+                  "city": "Delray Beach",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 26.46146,
+                    "lon": -80.07282
+                  }
+                },
+                {
+                  "city": "Fort Myers",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 26.62168,
+                    "lon": -81.84059
+                  }
+                },
+                {
+                  "city": "Jacksonville",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 30.33218,
+                    "lon": -81.65565
+                  }
+                },
+                {
+                  "city": "Lake Worth",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 26.61708,
+                    "lon": -80.07231
+                  }
+                },
+                {
+                  "city": "Melbourne",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 28.08363,
+                    "lon": -80.60811
+                  }
+                },
+                {
+                  "city": "Miami Beach",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 25.79065,
+                    "lon": -80.13005
+                  }
+                },
+                {
+                  "city": "Ocoee",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 28.56917,
+                    "lon": -81.54396
+                  }
+                },
+                {
+                  "city": "Orlando",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 28.53834,
+                    "lon": -81.37924
+                  }
+                },
+                {
+                  "city": "Ormond Beach",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 29.28581,
+                    "lon": -81.05589
+                  }
+                },
+                {
+                  "city": "Tampa",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 27.94752,
+                    "lon": -82.45843
+                  }
+                },
+                {
+                  "city": "The Villages",
+                  "state": "Florida",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 28.93408,
+                    "lon": -81.95994
+                  }
+                },
+                {
+                  "city": "Atlanta",
+                  "state": "Georgia",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 33.749,
+                    "lon": -84.38798
+                  }
+                },
+                {
+                  "city": "Columbus",
+                  "state": "Georgia",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 32.46098,
+                    "lon": -84.98771
+                  }
+                },
+                {
+                  "city": "Decatur",
+                  "state": "Georgia",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 33.77483,
+                    "lon": -84.29631
+                  }
+                },
+                {
+                  "city": "Arlington Heights",
+                  "state": "Illinois",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 42.08836,
+                    "lon": -87.98063
+                  }
+                },
+                {
+                  "city": "Chicago",
+                  "state": "Illinois",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 41.85003,
+                    "lon": -87.65005
+                  }
+                },
+                {
+                  "city": "Elk Grove Village",
+                  "state": "Illinois",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 42.00392,
+                    "lon": -87.97035
+                  }
+                },
+                {
+                  "city": "Elkhart",
+                  "state": "Indiana",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 41.68199,
+                    "lon": -85.97667
+                  }
+                },
+                {
+                  "city": "Indianapolis",
+                  "state": "Indiana",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 39.76838,
+                    "lon": -86.15804
+                  }
+                },
+                {
+                  "city": "Iowa City",
+                  "state": "Iowa",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 41.66113,
+                    "lon": -91.53017
+                  }
+                },
+                {
+                  "city": "Westwood",
+                  "state": "Kansas",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 39.04056,
+                    "lon": -94.6169
+                  }
+                },
+                {
+                  "city": "Lexington",
+                  "state": "Kentucky",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 37.98869,
+                    "lon": -84.47772
+                  }
+                },
+                {
+                  "city": "Baton Rouge",
+                  "state": "Louisiana",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 30.44332,
+                    "lon": -91.18747
+                  }
+                },
+                {
+                  "city": "Bangor",
+                  "state": "Maine",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 44.79884,
+                    "lon": -68.77265
+                  }
+                },
+                {
+                  "city": "Boston",
+                  "state": "Massachusetts",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 42.35843,
+                    "lon": -71.05977
+                  }
+                },
+                {
+                  "city": "Plymouth",
+                  "state": "Massachusetts",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 41.95844,
+                    "lon": -70.66726
+                  }
+                },
+                {
+                  "city": "Ann Arbor",
+                  "state": "Michigan",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 42.27756,
+                    "lon": -83.74088
+                  }
+                },
+                {
+                  "city": "Kalamazoo",
+                  "state": "Michigan",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 42.29171,
+                    "lon": -85.58723
+                  }
+                },
+                {
+                  "city": "Hattiesburg",
+                  "state": "Mississippi",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 31.32712,
+                    "lon": -89.29034
+                  }
+                },
+                {
+                  "city": "St Louis",
+                  "state": "Missouri",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 38.62727,
+                    "lon": -90.19789
+                  }
+                },
+                {
+                  "city": "Las Vegas",
+                  "state": "Nevada",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 36.17497,
+                    "lon": -115.13722
+                  }
+                },
+                {
+                  "city": "Amherst",
+                  "state": "New York",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 42.97839,
+                    "lon": -78.79976
+                  }
+                },
+                {
+                  "city": "New York",
+                  "state": "New York",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 40.71427,
+                    "lon": -74.00597
+                  }
+                },
+                {
+                  "city": "Orangeburg",
+                  "state": "New York",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 41.04649,
+                    "lon": -73.94958
+                  }
+                },
+                {
+                  "city": "Rochester",
+                  "state": "New York",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 43.15478,
+                    "lon": -77.61556
+                  }
+                },
+                {
+                  "city": "Staten Island",
+                  "state": "New York",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 40.56233,
+                    "lon": -74.13986
+                  }
+                },
+                {
+                  "city": "Syracuse",
+                  "state": "New York",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 43.04812,
+                    "lon": -76.14742
+                  }
+                },
+                {
+                  "city": "Charlotte",
+                  "state": "North Carolina",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 35.22709,
+                    "lon": -80.84313
+                  }
+                },
+                {
+                  "city": "Raleigh",
+                  "state": "North Carolina",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 35.7721,
+                    "lon": -78.63861
+                  }
+                },
+                {
+                  "city": "Winston-Salem",
+                  "state": "North Carolina",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 36.09986,
+                    "lon": -80.24422
+                  }
+                },
+                {
+                  "city": "Cleveland",
+                  "state": "Ohio",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 41.4995,
+                    "lon": -81.69541
+                  }
+                },
+                {
+                  "city": "Portland",
+                  "state": "Oregon",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 45.52345,
+                    "lon": -122.67621
+                  }
+                },
+                {
+                  "city": "Willow Grove",
+                  "state": "Pennsylvania",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 40.144,
+                    "lon": -75.11573
+                  }
+                },
+                {
+                  "city": "Providence",
+                  "state": "Rhode Island",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 41.82399,
+                    "lon": -71.41283
+                  }
+                },
+                {
+                  "city": "Charleston",
+                  "state": "South Carolina",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 32.77632,
+                    "lon": -79.93275
+                  }
+                },
+                {
+                  "city": "Cordova",
+                  "state": "Tennessee",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 35.15565,
+                    "lon": -89.7762
+                  }
+                },
+                {
+                  "city": "Nashville",
+                  "state": "Tennessee",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 36.16589,
+                    "lon": -86.78444
+                  }
+                },
+                {
+                  "city": "Houston",
+                  "state": "Texas",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 29.76328,
+                    "lon": -95.36327
+                  }
+                },
+                {
+                  "city": "San Antonio",
+                  "state": "Texas",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 29.42412,
+                    "lon": -98.49363
+                  }
+                },
+                {
+                  "city": "Salt Lake City",
+                  "state": "Utah",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 40.76078,
+                    "lon": -111.89105
+                  }
+                },
+                {
+                  "city": "Charlottesville",
+                  "state": "Virginia",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 38.02931,
+                    "lon": -78.47668
+                  }
+                },
+                {
+                  "city": "Seattle",
+                  "state": "Washington",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 47.60621,
+                    "lon": -122.33207
+                  }
+                },
+                {
+                  "city": "Spokane",
+                  "state": "Washington",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 47.65966,
+                    "lon": -117.42908
+                  }
+                },
+                {
+                  "city": "Madison",
+                  "state": "Wisconsin",
+                  "country": "United States",
+                  "geoPoint": {
+                    "lat": 43.07305,
+                    "lon": -89.40123
+                  }
+                },
+                {
+                  "city": "Adelaide",
+                  "country": "Australia",
+                  "geoPoint": {
+                    "lat": -34.92866,
+                    "lon": 138.59863
+                  }
+                },
+                {
+                  "city": "Brisbane",
+                  "country": "Australia",
+                  "geoPoint": {
+                    "lat": -27.46794,
+                    "lon": 153.02809
+                  }
+                },
+                {
+                  "city": "Darlinghurst",
+                  "country": "Australia",
+                  "geoPoint": {
+                    "lat": -33.87939,
+                    "lon": 151.21925
+                  }
+                },
+                {
+                  "city": "East Gosford",
+                  "country": "Australia",
+                  "geoPoint": {
+                    "lat": -33.43874,
+                    "lon": 151.35338
+                  }
+                },
+                {
+                  "city": "Heidelberg",
+                  "country": "Australia",
+                  "geoPoint": {
+                    "lat": -37.75,
+                    "lon": 145.06667
+                  }
+                },
+                {
+                  "city": "Herston",
+                  "country": "Australia",
+                  "geoPoint": {
+                    "lat": -27.44453,
+                    "lon": 153.01852
+                  }
+                },
+                {
+                  "city": "Subiaco",
+                  "country": "Australia",
+                  "geoPoint": {
+                    "lat": -31.9485,
+                    "lon": 115.8268
+                  }
+                },
+                {
+                  "city": "Tarren Point",
+                  "country": "Australia"
+                },
+                {
+                  "city": "Waratah",
+                  "country": "Australia",
+                  "geoPoint": {
+                    "lat": -32.90667,
+                    "lon": 151.72647
+                  }
+                },
+                {
+                  "city": "Antwerp",
+                  "country": "Belgium",
+                  "geoPoint": {
+                    "lat": 51.22047,
+                    "lon": 4.40026
+                  }
+                },
+                {
+                  "city": "Baudour",
+                  "country": "Belgium",
+                  "geoPoint": {
+                    "lat": 50.48296,
+                    "lon": 3.8332
+                  }
+                },
+                {
+                  "city": "Brussels",
+                  "country": "Belgium",
+                  "geoPoint": {
+                    "lat": 50.85045,
+                    "lon": 4.34878
+                  }
+                },
+                {
+                  "city": "Edegem",
+                  "country": "Belgium",
+                  "geoPoint": {
+                    "lat": 51.15662,
+                    "lon": 4.44504
+                  }
+                },
+                {
+                  "city": "Li\u00e8ge",
+                  "country": "Belgium",
+                  "geoPoint": {
+                    "lat": 50.63373,
+                    "lon": 5.56749
+                  }
+                },
+                {
+                  "city": "Mons",
+                  "country": "Belgium",
+                  "geoPoint": {
+                    "lat": 50.45413,
+                    "lon": 3.95229
+                  }
+                },
+                {
+                  "city": "Toronto",
+                  "state": "Ontario",
+                  "country": "Canada",
+                  "geoPoint": {
+                    "lat": 43.65333,
+                    "lon": -79.38389
+                  }
+                },
+                {
+                  "city": "Gatineau",
+                  "state": "Quebec",
+                  "country": "Canada",
+                  "geoPoint": {
+                    "lat": 45.47723,
+                    "lon": -75.70164
+                  }
+                },
+                {
+                  "city": "Aalborg",
+                  "country": "Denmark",
+                  "geoPoint": {
+                    "lat": 57.048,
+                    "lon": 9.9187
+                  }
+                },
+                {
+                  "city": "Ballerup Municipality",
+                  "country": "Denmark",
+                  "geoPoint": {
+                    "lat": 55.73165,
+                    "lon": 12.36328
+                  }
+                },
+                {
+                  "city": "K\u00f8benhavn \u00d8",
+                  "country": "Denmark",
+                  "geoPoint": {
+                    "lat": 55.70968,
+                    "lon": 12.57862
+                  }
+                },
+                {
+                  "city": "R\u00f8dovre Municipality",
+                  "country": "Denmark",
+                  "geoPoint": {
+                    "lat": 55.68062,
+                    "lon": 12.45373
+                  }
+                },
+                {
+                  "city": "Kuopio",
+                  "country": "Finland",
+                  "geoPoint": {
+                    "lat": 62.89238,
+                    "lon": 27.67703
+                  }
+                },
+                {
+                  "city": "Turku",
+                  "country": "Finland",
+                  "geoPoint": {
+                    "lat": 60.45148,
+                    "lon": 22.26869
+                  }
+                },
+                {
+                  "city": "Berlin",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 52.52437,
+                    "lon": 13.41053
+                  }
+                },
+                {
+                  "city": "Essen",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 51.45657,
+                    "lon": 7.01228
+                  }
+                },
+                {
+                  "city": "Halle",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 51.48158,
+                    "lon": 11.97947
+                  }
+                },
+                {
+                  "city": "Homburg",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 49.32637,
+                    "lon": 7.33867
+                  }
+                },
+                {
+                  "city": "Kiel",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 54.32133,
+                    "lon": 10.13489
+                  }
+                },
+                {
+                  "city": "Mannheim",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 49.4891,
+                    "lon": 8.46694
+                  }
+                },
+                {
+                  "city": "Mittweida",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 50.98622,
+                    "lon": 12.97537
+                  }
+                },
+                {
+                  "city": "Stuttgart",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 48.78232,
+                    "lon": 9.17702
+                  }
+                },
+                {
+                  "city": "Ulm",
+                  "country": "Germany",
+                  "geoPoint": {
+                    "lat": 48.39841,
+                    "lon": 9.99155
+                  }
+                },
+                {
+                  "city": "Chiba",
+                  "country": "Japan",
+                  "geoPoint": {
+                    "lat": 35.6,
+                    "lon": 140.11667
+                  }
+                },
+                {
+                  "city": "Fukuoka",
+                  "country": "Japan",
+                  "geoPoint": {
+                    "lat": 33.6,
+                    "lon": 130.41667
+                  }
+                },
+                {
+                  "city": "Hachioji-shi",
+                  "country": "Japan"
+                },
+                {
+                  "city": "Iizuka-shi",
+                  "country": "Japan"
+                },
+                {
+                  "city": "Osaka",
+                  "country": "Japan",
+                  "geoPoint": {
+                    "lat": 34.69379,
+                    "lon": 135.50107
+                  }
+                },
+                {
+                  "city": "Shibuya-ku",
+                  "country": "Japan"
+                },
+                {
+                  "city": "Shinjuku-ku",
+                  "country": "Japan"
+                },
+                {
+                  "city": "Shirakawa",
+                  "country": "Japan",
+                  "geoPoint": {
+                    "lat": 37.11954,
+                    "lon": 140.26211
+                  }
+                },
+                {
+                  "city": "Tokyo",
+                  "country": "Japan",
+                  "geoPoint": {
+                    "lat": 35.6895,
+                    "lon": 139.69171
+                  }
+                },
+                {
+                  "city": "Chihuahua City",
+                  "country": "Mexico",
+                  "geoPoint": {
+                    "lat": 28.63528,
+                    "lon": -106.08889
+                  }
+                },
+                {
+                  "city": "Monterrey",
+                  "country": "Mexico",
+                  "geoPoint": {
+                    "lat": 25.68435,
+                    "lon": -100.31721
+                  }
+                },
+                {
+                  "city": "San Luis Potos\u00ed City",
+                  "country": "Mexico",
+                  "geoPoint": {
+                    "lat": 22.15234,
+                    "lon": -100.97135
+                  }
+                },
+                {
+                  "city": "Tlalnepantla",
+                  "country": "Mexico",
+                  "geoPoint": {
+                    "lat": 19.54005,
+                    "lon": -99.19538
+                  }
+                },
+                {
+                  "city": "'s-Hertogenbosch",
+                  "country": "Netherlands",
+                  "geoPoint": {
+                    "lat": 51.69917,
+                    "lon": 5.30417
+                  }
+                },
+                {
+                  "city": "Amsterdam",
+                  "country": "Netherlands",
+                  "geoPoint": {
+                    "lat": 52.37403,
+                    "lon": 4.88969
+                  }
+                },
+                {
+                  "city": "Breda",
+                  "country": "Netherlands",
+                  "geoPoint": {
+                    "lat": 51.58656,
+                    "lon": 4.77596
+                  }
+                },
+                {
+                  "city": "Utrecht",
+                  "country": "Netherlands",
+                  "geoPoint": {
+                    "lat": 52.09083,
+                    "lon": 5.12222
+                  }
+                },
+                {
+                  "city": "Barcelona",
+                  "country": "Spain",
+                  "geoPoint": {
+                    "lat": 41.38879,
+                    "lon": 2.15899
+                  }
+                },
+                {
+                  "city": "Donostia / San Sebastian",
+                  "country": "Spain",
+                  "geoPoint": {
+                    "lat": 43.31283,
+                    "lon": -1.97499
+                  }
+                },
+                {
+                  "city": "Getxo",
+                  "country": "Spain",
+                  "geoPoint": {
+                    "lat": 43.35689,
+                    "lon": -3.01146
+                  }
+                },
+                {
+                  "city": "Madrid",
+                  "country": "Spain",
+                  "geoPoint": {
+                    "lat": 40.4165,
+                    "lon": -3.70256
+                  }
+                },
+                {
+                  "city": "Manresa",
+                  "country": "Spain",
+                  "geoPoint": {
+                    "lat": 41.72815,
+                    "lon": 1.82399
+                  }
+                },
+                {
+                  "city": "Terrassa",
+                  "country": "Spain",
+                  "geoPoint": {
+                    "lat": 41.56667,
+                    "lon": 2.01667
+                  }
+                },
+                {
+                  "city": "Valencia",
+                  "country": "Spain",
+                  "geoPoint": {
+                    "lat": 39.47391,
+                    "lon": -0.37966
+                  }
+                },
+                {
+                  "city": "M\u00f6lndal",
+                  "country": "Sweden",
+                  "geoPoint": {
+                    "lat": 57.6554,
+                    "lon": 12.01378
+                  }
+                },
+                {
+                  "city": "Birmingham",
+                  "country": "United Kingdom",
+                  "geoPoint": {
+                    "lat": 52.48142,
+                    "lon": -1.89983
+                  }
+                },
+                {
+                  "city": "Glasgow",
+                  "country": "United Kingdom",
+                  "geoPoint": {
+                    "lat": 55.86515,
+                    "lon": -4.25763
+                  }
+                },
+                {
+                  "city": "Guildford",
+                  "country": "United Kingdom",
+                  "geoPoint": {
+                    "lat": 51.23536,
+                    "lon": -0.57427
+                  }
+                },
+                {
+                  "city": "London",
+                  "country": "United Kingdom",
+                  "geoPoint": {
+                    "lat": 51.50853,
+                    "lon": -0.12574
+                  }
+                },
+                {
+                  "city": "Newcastle upon Tyne",
+                  "country": "United Kingdom",
+                  "geoPoint": {
+                    "lat": 54.97328,
+                    "lon": -1.61396
+                  }
+                },
+                {
+                  "city": "Plymouth",
+                  "country": "United Kingdom",
+                  "geoPoint": {
+                    "lat": 50.37153,
+                    "lon": -4.14305
+                  }
+                },
+                {
+                  "city": "Swindon",
+                  "country": "United Kingdom",
+                  "geoPoint": {
+                    "lat": 51.55797,
+                    "lon": -1.78116
+                  }
+                }
+              ]
+            },
+            "referencesModule": {
+              "references": [
+                {
+                  "pmid": "39559869",
+                  "type": "DERIVED",
+                  "citation": "Ritchie M, Raman R, Ernstrom K, Wang S, Donohue MC, Aisen P, Henley D, Romano G, Novak GP, Brashear HR, Sperling RA, Grill JD. Views and Perceptions of Amyloid Imaging in a Preclinical Alzheimer's Disease Trial. J Prev Alzheimers Dis. 2024;11(6):1563-1571. doi: 10.14283/jpad.2024.157."
+                },
+                {
+                  "pmid": "33464300",
+                  "type": "DERIVED",
+                  "citation": "Sperling R, Henley D, Aisen PS, Raman R, Donohue MC, Ernstrom K, Rafii MS, Streffer J, Shi Y, Karcher K, Raghavan N, Tymofyeyev Y, Bogert J, Brashear HR, Novak G, Thipphawong J, Saad ZS, Kolb H, Rofael H, Sanga P, Romano G. Findings of Efficacy, Safety, and Biomarker Outcomes of Atabecestat in Preclinical Alzheimer Disease: A Truncated Randomized Phase 2b/3 Clinical Trial. JAMA Neurol. 2021 Mar 1;78(3):293-301. doi: 10.1001/jamaneurol.2020.4857."
+                }
+              ]
+            }
+          },
+          "resultsSection": {
+            "participantFlowModule": {
+              "preAssignmentDetails": "Total of 557 participants were enrolled in study. Study was early terminated based on experience of significant elevations in liver enzymes in participants receiving JNJ-54861911 in this study and 54861911ALZ2004 (NCT02406027).",
+              "groups": [
+                {
+                  "id": "FG000",
+                  "title": "Placebo",
+                  "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months."
+                },
+                {
+                  "id": "FG001",
+                  "title": "JNJ-54861911 (5 mg)",
+                  "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016)."
+                },
+                {
+                  "id": "FG002",
+                  "title": "JNJ-54861911 (25 mg)",
+                  "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months."
+                }
+              ],
+              "periods": [
+                {
+                  "title": "Overall Study",
+                  "milestones": [
+                    {
+                      "type": "STARTED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "185"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "189"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "183"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "0"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "0"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "0"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "NOT COMPLETED",
+                      "achievements": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "185"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "189"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "183"
+                        }
+                      ]
+                    }
+                  ],
+                  "dropWithdraws": [
+                    {
+                      "type": "Adverse Event",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "0"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "1"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "6"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Withdrawal by Subject",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "43"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "43"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "30"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Study terminated by sponsor",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "130"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "131"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "134"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Other",
+                      "reasons": [
+                        {
+                          "groupId": "FG000",
+                          "numSubjects": "12"
+                        },
+                        {
+                          "groupId": "FG001",
+                          "numSubjects": "14"
+                        },
+                        {
+                          "groupId": "FG002",
+                          "numSubjects": "13"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "baselineCharacteristicsModule": {
+              "populationDescription": "Intent-to-treat analysis set included all randomized participants.",
+              "groups": [
+                {
+                  "id": "BG000",
+                  "title": "Placebo",
+                  "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months."
+                },
+                {
+                  "id": "BG001",
+                  "title": "JNJ-54861911 (5 mg)",
+                  "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016)."
+                },
+                {
+                  "id": "BG002",
+                  "title": "JNJ-54861911 (25 mg)",
+                  "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months."
+                },
+                {
+                  "id": "BG003",
+                  "title": "Total",
+                  "description": "Total of all reporting groups"
+                }
+              ],
+              "denoms": [
+                {
+                  "units": "Participants",
+                  "counts": [
+                    {
+                      "groupId": "BG000",
+                      "value": "185"
+                    },
+                    {
+                      "groupId": "BG001",
+                      "value": "189"
+                    },
+                    {
+                      "groupId": "BG002",
+                      "value": "183"
+                    },
+                    {
+                      "groupId": "BG003",
+                      "value": "557"
+                    }
+                  ]
+                }
+              ],
+              "measures": [
+                {
+                  "title": "Age, Continuous",
+                  "paramType": "MEAN",
+                  "dispersionType": "STANDARD_DEVIATION",
+                  "unitOfMeasure": "years",
+                  "classes": [
+                    {
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "70.2",
+                              "spread": "5.81"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "70.6",
+                              "spread": "5.26"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "70.5",
+                              "spread": "5.62"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "70.4",
+                              "spread": "5.56"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Sex: Female, Male",
+                  "paramType": "COUNT_OF_PARTICIPANTS",
+                  "unitOfMeasure": "Participants",
+                  "classes": [
+                    {
+                      "categories": [
+                        {
+                          "title": "Female",
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "108"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "116"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "117"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "341"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Male",
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "77"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "73"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "66"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "216"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Ethnicity (NIH/OMB)",
+                  "paramType": "COUNT_OF_PARTICIPANTS",
+                  "unitOfMeasure": "Participants",
+                  "classes": [
+                    {
+                      "categories": [
+                        {
+                          "title": "Hispanic or Latino",
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "8"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "6"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "7"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "21"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Not Hispanic or Latino",
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "176"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "183"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "176"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "535"
+                            }
+                          ]
+                        },
+                        {
+                          "title": "Unknown or Not Reported",
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "1"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "0"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "0"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "1"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Race/Ethnicity, Customized",
+                  "paramType": "COUNT_OF_PARTICIPANTS",
+                  "unitOfMeasure": "Participants",
+                  "classes": [
+                    {
+                      "title": "Asian",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "12"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "11"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "11"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "34"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Black or African American",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "1"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "5"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Hispanic or Latino",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "4"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "3"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "5"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "12"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Other",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "5"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "4"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "11"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "White Non-Hispanic",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "162"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "170"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "163"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "495"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "Region of Enrollment",
+                  "paramType": "COUNT_OF_PARTICIPANTS",
+                  "unitOfMeasure": "Participants",
+                  "classes": [
+                    {
+                      "title": "AUSTRALIA",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "21"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "21"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "21"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "63"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "BELGIUM",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "9"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "10"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "9"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "28"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "CANADA",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "3"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "7"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "DENMARK",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "20"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "20"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "20"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "60"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "FINLAND",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "3"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "7"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "GERMANY",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "3"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "3"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "8"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "ITALY",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "1"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "5"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "JAPAN",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "11"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "11"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "11"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "33"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "MEXICO",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "4"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "3"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "2"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "9"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "NETHERLANDS",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "10"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "11"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "10"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "31"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "SPAIN",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "9"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "10"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "9"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "28"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "SWEDEN",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "3"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "5"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "4"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "12"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "UNITED KINGDOM",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "23"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "22"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "22"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "67"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "UNITED STATES",
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "BG000",
+                              "value": "67"
+                            },
+                            {
+                              "groupId": "BG001",
+                              "value": "67"
+                            },
+                            {
+                              "groupId": "BG002",
+                              "value": "65"
+                            },
+                            {
+                              "groupId": "BG003",
+                              "value": "199"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "outcomeMeasuresModule": {
+              "outcomeMeasures": [
+                {
+                  "type": "PRIMARY",
+                  "title": "Change From Baseline in Preclinical Alzheimer Cognitive Composite (PACC) Score at Endpoint (Month 24)",
+                  "description": "PACC has 4 components: Free and Cued Selective Reminding Test (0 (worst)-48 (best recall); Delayed Paragraph Recall test (Range 0 (worst)-25 (best recall); Wechsler Adult Intelligence scale: (ranges 0 \\[none\\]-135 \\[best performance\\]) and Mini Mental State Examination (Range 0 \\[worst\\] - 30 \\[best performance\\]). Component scores are transformed using an established normalization method into z-scores. Each of 4 component change scores is divided by baseline sample standard deviation (SD) of that component. These z scores are summed to form the composite score. Thus, a change of 1 baseline standard deviation on each component would correspond to a 4-point change on the composite. A z-score of 0 is equal to the mean and implies how many SD higher or lower score as compared with baseline score, with increase signifying improvement.",
+                  "populationDescription": "Intent to treat (ITT) analysis set (all randomized participants) with participants in whom PACC change score is non-missing at greater than or equal to (\\>=) 1 post-baseline time point.",
+                  "reportingStatus": "POSTED",
+                  "paramType": "MEAN",
+                  "dispersionType": "Standard Deviation",
+                  "unitOfMeasure": "z-score",
+                  "timeFrame": "Baseline and Endpoint (Month 24)",
+                  "groups": [
+                    {
+                      "id": "OG000",
+                      "title": "Placebo",
+                      "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months."
+                    },
+                    {
+                      "id": "OG001",
+                      "title": "JNJ-54861911 (5 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016)."
+                    },
+                    {
+                      "id": "OG002",
+                      "title": "JNJ-54861911 (25 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months."
+                    }
+                  ],
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "74"
+                        },
+                        {
+                          "groupId": "OG001",
+                          "value": "73"
+                        },
+                        {
+                          "groupId": "OG002",
+                          "value": "64"
+                        }
+                      ]
+                    }
+                  ],
+                  "classes": [
+                    {
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "OG000",
+                              "value": "0.096",
+                              "spread": "1.7261"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "-0.417",
+                              "spread": "1.8372"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "-1.096",
+                              "spread": "1.7796"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "SECONDARY",
+                  "title": "Change From Baseline in Cognitive Function Index (CFI) Score at Endpoint (Month 24)",
+                  "description": "The CFI is a modified version of the Mail-in Cognitive Function Screening Instrument, a participant- and informant-reported outcome measure developed by the Alzheimer's Disease Cooperative Study (ADCS). This assessment includes 15 questions (14 of which contribute to the total score, and 1 additional unscored item) that assess the participant's perceived ability to perform high-level functional tasks in daily-life and sense of overall cognitive functional ability. Study participants and their informants independently rate the participant's abilities. A participant-reported and an informant-reported total score is calculated which ranges from 0 to 14 (yes=1; no=0; maybe=0.5 for each question) with higher scores indicating greater impairment.",
+                  "populationDescription": "ITT analysis set included all randomized participants. Here 'N' (number of Participants Analyzed) indicates the number of participants analyzed at this outcome measure and 'n' (number analyzed) was defined as the number of participants evaluable at specified category.",
+                  "reportingStatus": "POSTED",
+                  "paramType": "MEAN",
+                  "dispersionType": "Standard Deviation",
+                  "unitOfMeasure": "Score on a scale",
+                  "timeFrame": "Baseline and Endpoint (Month 24)",
+                  "groups": [
+                    {
+                      "id": "OG000",
+                      "title": "Placebo",
+                      "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months."
+                    },
+                    {
+                      "id": "OG001",
+                      "title": "JNJ-54861911 (5 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016)."
+                    },
+                    {
+                      "id": "OG002",
+                      "title": "JNJ-54861911 (25 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months."
+                    }
+                  ],
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "28"
+                        },
+                        {
+                          "groupId": "OG001",
+                          "value": "27"
+                        },
+                        {
+                          "groupId": "OG002",
+                          "value": "26"
+                        }
+                      ]
+                    }
+                  ],
+                  "classes": [
+                    {
+                      "title": "Total CFI Participant score",
+                      "denoms": [
+                        {
+                          "units": "Participants",
+                          "counts": [
+                            {
+                              "groupId": "OG000",
+                              "value": "28"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "27"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "26"
+                            }
+                          ]
+                        }
+                      ],
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "OG000",
+                              "value": "-0.04",
+                              "spread": "1.866"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "0.09",
+                              "spread": "1.135"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "0.75",
+                              "spread": "2.628"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Total CFI Informant score",
+                      "denoms": [
+                        {
+                          "units": "Participants",
+                          "counts": [
+                            {
+                              "groupId": "OG000",
+                              "value": "27"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "27"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "26"
+                            }
+                          ]
+                        }
+                      ],
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "OG000",
+                              "value": "-0.22",
+                              "spread": "1.660"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "0.30",
+                              "spread": "1.469"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "0.88",
+                              "spread": "2.475"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "SECONDARY",
+                  "title": "Change From Baseline in Alzheimer's Disease Cooperative Study - Activities of Daily Living - Prevention Instrument (ADCS-ADLPI) Total Score at Endpoint (Month 24)",
+                  "description": "The Alzheimer's Disease Cooperative Study - Activities of Daily Living -Prevention Instrument (ADCS-ADLPI) is a functional measure composed of 18 items that includes 15 activities of daily living rated on a 4-point scale and 3 high level function items. Study participants and their informants independently rate the participant's level of ability (with no difficulty = 3, with some difficulty = 2, with a lot of difficulty = 1, did not do/don't know = 0). Informants are additionally asked to evaluate whether activities were completed less often, required more time to complete, and if any errors were made performing the task. High-level function items are rated as \"yes\" or \"no\". The scores range from 0 to 45 with higher scores indicating less impairment. The total score is the sum of the scores of the 15 activities of daily living questions (range: 0-45) with higher scores indicating less impairment.",
+                  "populationDescription": "ITT analysis set included all randomized participants. Here 'n' (number analyzed) was defined as the number of participants evaluable at specified category.",
+                  "reportingStatus": "POSTED",
+                  "paramType": "MEAN",
+                  "dispersionType": "Standard Deviation",
+                  "unitOfMeasure": "Score on a Scale",
+                  "timeFrame": "Baseline and Endpoint (Month 24)",
+                  "groups": [
+                    {
+                      "id": "OG000",
+                      "title": "Placebo",
+                      "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months."
+                    },
+                    {
+                      "id": "OG001",
+                      "title": "JNJ-54861911 (5 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016)."
+                    },
+                    {
+                      "id": "OG002",
+                      "title": "JNJ-54861911 (25 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months."
+                    }
+                  ],
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "185"
+                        },
+                        {
+                          "groupId": "OG001",
+                          "value": "189"
+                        },
+                        {
+                          "groupId": "OG002",
+                          "value": "183"
+                        }
+                      ]
+                    }
+                  ],
+                  "classes": [
+                    {
+                      "title": "Total ADL Participant score",
+                      "denoms": [
+                        {
+                          "units": "Participants",
+                          "counts": [
+                            {
+                              "groupId": "OG000",
+                              "value": "124"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "117"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "110"
+                            }
+                          ]
+                        }
+                      ],
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "OG000",
+                              "value": "-0.04",
+                              "spread": "2.975"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "0.35",
+                              "spread": "2.832"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "0.15",
+                              "spread": "2.834"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "title": "Total ADL Informant score",
+                      "denoms": [
+                        {
+                          "units": "Participants",
+                          "counts": [
+                            {
+                              "groupId": "OG000",
+                              "value": "122"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "115"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "109"
+                            }
+                          ]
+                        }
+                      ],
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "OG000",
+                              "value": "0.26",
+                              "spread": "4.223"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "-0.12",
+                              "spread": "3.941"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "0.24",
+                              "spread": "4.085"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "SECONDARY",
+                  "title": "Change From Baseline in Repeatable Battery for the Assessment of Neuropsychological Status (RBANS) Total Scale Score at Endpoint (Month 24)",
+                  "description": "RBANS is 20 to 25 minute battery developed for cognitive assessment, detection, and characterization of dementia. RBANS includes 12 subtests that measure following 5 indices: (1)Attention Index, composed of Digit Span and Coding; (2)Language Index, consisting of Picture Naming and Semantic Fluency subtests; (3)Visuospatial/Construction Index, made up of Figure Copy and Line Orientation subtests; (4)Immediate Memory Index, composed of List Learning and Story Memory subtests, and (5)Delayed Memory Index, consisting of List Recall, List Recognition, Story Recall, and Figure Recall subtests. Completion of RBANS yields 5 index scores based on participant performance on various subtests, as well as a composite Total Index score for battery. Total index scores range from 40 to 160, and are normalized to a mean of 100 and standard deviation (SD) of 15. Higher scores indicate less impairment.",
+                  "populationDescription": "ITT analysis set included all randomized participants. Here 'N' (Number of participants analyzed) was defined as the number of participants evaluable at this outcome measure.",
+                  "reportingStatus": "POSTED",
+                  "paramType": "MEAN",
+                  "dispersionType": "Standard Deviation",
+                  "unitOfMeasure": "Score on a scale",
+                  "timeFrame": "Baseline and Endpoint (Month 24)",
+                  "groups": [
+                    {
+                      "id": "OG000",
+                      "title": "Placebo",
+                      "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months."
+                    },
+                    {
+                      "id": "OG001",
+                      "title": "JNJ-54861911 (5 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016)."
+                    },
+                    {
+                      "id": "OG002",
+                      "title": "JNJ-54861911 (25 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months."
+                    }
+                  ],
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "124"
+                        },
+                        {
+                          "groupId": "OG001",
+                          "value": "121"
+                        },
+                        {
+                          "groupId": "OG002",
+                          "value": "114"
+                        }
+                      ]
+                    }
+                  ],
+                  "classes": [
+                    {
+                      "categories": [
+                        {
+                          "measurements": [
+                            {
+                              "groupId": "OG000",
+                              "value": "2.0",
+                              "spread": "8.90"
+                            },
+                            {
+                              "groupId": "OG001",
+                              "value": "-0.9",
+                              "spread": "7.79"
+                            },
+                            {
+                              "groupId": "OG002",
+                              "value": "-1.7",
+                              "spread": "9.75"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "SECONDARY",
+                  "title": "Change From Baseline in Clinical Dementia Rating - Sum of Boxes (CDR-SB) Score at Endpoint (Month 24)",
+                  "description": "The CDR-SB is an interviewer administered scale and impairment is scored in each of categories: memory, orientation, judgment and problem solving, community affairs, home and hobbies and personal care. Impairment is scored on a scale in which none = 0, questionable = 0.5, mild = 1, moderate = 2 and severe = 3. The 6 individual category ratings, or \"box scores\", were added together to give the CDR-Sum of Boxes which ranges from 0-18. Higher score indicates severe impairment.",
+                  "populationDescription": "As the study was terminated early with lesser participants and lesser sample size, data for this endpoint was not collected and analyzed per change in planned analysis.",
+                  "reportingStatus": "POSTED",
+                  "timeFrame": "Baseline and Endpoint (Month 24)",
+                  "groups": [
+                    {
+                      "id": "OG000",
+                      "title": "Placebo",
+                      "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months."
+                    },
+                    {
+                      "id": "OG001",
+                      "title": "JNJ-54861911 (5 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016)."
+                    },
+                    {
+                      "id": "OG002",
+                      "title": "JNJ-54861911 (25 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months."
+                    }
+                  ],
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "0"
+                        },
+                        {
+                          "groupId": "OG001",
+                          "value": "0"
+                        },
+                        {
+                          "groupId": "OG002",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "SECONDARY",
+                  "title": "Change From Baseline in Neuropsychological Assessment Battery Daily Living Tests (NABDLTs) Score at Endpoint (Month 24)",
+                  "description": "The Neuropsychological Assessment Battery Daily Living Tests (NABDLTs) Score represent a series of performance based measures covering 5 domains (Attention, Memory, Language, Spatial, and Executive function). These are valid, clinically meaningful measures that objectively assess functional deficits. Participant performance scores on NAB subtests are summed, and then normalized to yield an index score. Index scores can range from less than or equal to (\\< =) 55 to greater than or equal to (\\> =) 145, and are normalized to a mean of 100 and standard deviation of 15. Higher scores indicate less impairment.",
+                  "populationDescription": "As the study was terminated early with lesser participants and lesser sample size, data for this endpoint was not collected and analyzed per change in planned analysis.",
+                  "reportingStatus": "POSTED",
+                  "timeFrame": "Baseline and Endpoint (Month 24)",
+                  "groups": [
+                    {
+                      "id": "OG000",
+                      "title": "Placebo",
+                      "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months."
+                    },
+                    {
+                      "id": "OG001",
+                      "title": "JNJ-54861911 (5 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016)."
+                    },
+                    {
+                      "id": "OG002",
+                      "title": "JNJ-54861911 (25 mg)",
+                      "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months."
+                    }
+                  ],
+                  "denoms": [
+                    {
+                      "units": "Participants",
+                      "counts": [
+                        {
+                          "groupId": "OG000",
+                          "value": "0"
+                        },
+                        {
+                          "groupId": "OG001",
+                          "value": "0"
+                        },
+                        {
+                          "groupId": "OG002",
+                          "value": "0"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "adverseEventsModule": {
+              "frequencyThreshold": "5",
+              "timeFrame": "Up to 24 months",
+              "description": "Safety analysis set included all randomized participants who have received at least one study medication.",
+              "eventGroups": [
+                {
+                  "id": "EG000",
+                  "title": "Placebo",
+                  "description": "Participants received a single dose of JNJ-54861911 matching placebo tablet orally once daily for up to 24 months.",
+                  "deathsNumAffected": 0,
+                  "deathsNumAtRisk": 185,
+                  "seriousNumAffected": 9,
+                  "seriousNumAtRisk": 185,
+                  "otherNumAffected": 80,
+                  "otherNumAtRisk": 185
+                },
+                {
+                  "id": "EG001",
+                  "title": "JNJ-54861911 (5 mg)",
+                  "description": "Participants received a single dose of JNJ-54861911 5 milligram (mg) tablet orally once daily for up to 24 months (participants randomized to this group received JNJ-54861911 10 mg prior to protocol amendment 3 and continued to receive JNJ-54861911 5-mg tablets after implementation of protocol Amendment 3; dated: 02-Mar-2016).",
+                  "deathsNumAffected": 0,
+                  "deathsNumAtRisk": 189,
+                  "seriousNumAffected": 18,
+                  "seriousNumAtRisk": 189,
+                  "otherNumAffected": 75,
+                  "otherNumAtRisk": 189
+                },
+                {
+                  "id": "EG002",
+                  "title": "JNJ-54861911 (25 mg)",
+                  "description": "Participants received a single dose of JNJ-54861911 25 mg tablet orally once daily for up to 24 months.",
+                  "deathsNumAffected": 0,
+                  "deathsNumAtRisk": 183,
+                  "seriousNumAffected": 26,
+                  "seriousNumAtRisk": 183,
+                  "otherNumAffected": 88,
+                  "otherNumAtRisk": 183
+                }
+              ],
+              "seriousEvents": [
+                {
+                  "term": "Angina Unstable",
+                  "organSystem": "Cardiac disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Myocardial Infarction",
+                  "organSystem": "Cardiac disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Tachyarrhythmia",
+                  "organSystem": "Cardiac disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Cataract",
+                  "organSystem": "Eye disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Retinal Detachment",
+                  "organSystem": "Eye disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Mechanical Ileus",
+                  "organSystem": "Gastrointestinal disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Cholangitis",
+                  "organSystem": "Hepatobiliary disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Cholelithiasis",
+                  "organSystem": "Hepatobiliary disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Drug-Induced Liver Injury",
+                  "organSystem": "Hepatobiliary disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 3,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Drug Hypersensitivity",
+                  "organSystem": "Immune system disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Appendicitis",
+                  "organSystem": "Infections and infestations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Pneumonia",
+                  "organSystem": "Infections and infestations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Poliomyelitis",
+                  "organSystem": "Infections and infestations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Ankle Fracture",
+                  "organSystem": "Injury, poisoning and procedural complications",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Facial Bones Fracture",
+                  "organSystem": "Injury, poisoning and procedural complications",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Femoral Neck Fracture",
+                  "organSystem": "Injury, poisoning and procedural complications",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Fractured Ischium",
+                  "organSystem": "Injury, poisoning and procedural complications",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Post Lumbar Puncture Syndrome",
+                  "organSystem": "Injury, poisoning and procedural complications",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Rib Fracture",
+                  "organSystem": "Injury, poisoning and procedural complications",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Alanine Aminotransferase Increased",
+                  "organSystem": "Investigations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 2,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Aspartate Aminotransferase Increased",
+                  "organSystem": "Investigations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Hepatic Enzyme Increased",
+                  "organSystem": "Investigations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 2,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 3,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Transaminases Increased",
+                  "organSystem": "Investigations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 2,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Dehydration",
+                  "organSystem": "Metabolism and nutrition disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Back Pain",
+                  "organSystem": "Musculoskeletal and connective tissue disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Osteoarthritis",
+                  "organSystem": "Musculoskeletal and connective tissue disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Adenocarcinoma of Colon",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Benign Ovarian Tumour",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Bladder Cancer",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Breast Cancer Metastatic",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Chronic Lymphocytic Leukaemia",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Gastrointestinal Stromal Tumour",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Invasive Ductal Breast Carcinoma",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Malignant Melanoma",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Prostate Cancer",
+                  "organSystem": "Neoplasms benign, malignant and unspecified (incl cysts and polyps)",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Cerebrovascular Accident",
+                  "organSystem": "Nervous system disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Cervical Radiculopathy",
+                  "organSystem": "Nervous system disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Lumbosacral Radiculopathy",
+                  "organSystem": "Nervous system disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Paraesthesia",
+                  "organSystem": "Nervous system disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Paralysis Recurrent Laryngeal Nerve",
+                  "organSystem": "Nervous system disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Transient Ischaemic Attack",
+                  "organSystem": "Nervous system disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Loss of Libido",
+                  "organSystem": "Psychiatric disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Mental Status Changes",
+                  "organSystem": "Psychiatric disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Acute Kidney Injury",
+                  "organSystem": "Renal and urinary disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Benign Prostatic Hyperplasia",
+                  "organSystem": "Reproductive system and breast disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Ejaculation Failure",
+                  "organSystem": "Reproductive system and breast disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Erectile Dysfunction",
+                  "organSystem": "Reproductive system and breast disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Asthmatic Crisis",
+                  "organSystem": "Respiratory, thoracic and mediastinal disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Bronchiectasis",
+                  "organSystem": "Respiratory, thoracic and mediastinal disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 0,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 1,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Emphysema",
+                  "organSystem": "Respiratory, thoracic and mediastinal disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Pulmonary Mass",
+                  "organSystem": "Respiratory, thoracic and mediastinal disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 0,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 1,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 0,
+                      "numAtRisk": 183
+                    }
+                  ]
+                }
+              ],
+              "otherEvents": [
+                {
+                  "term": "Diarrhoea",
+                  "organSystem": "Gastrointestinal disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 7,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 15,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 28,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Fatigue",
+                  "organSystem": "General disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 3,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 5,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 11,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Nasopharyngitis",
+                  "organSystem": "Infections and infestations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 27,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 19,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 16,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Upper Respiratory Tract Infection",
+                  "organSystem": "Infections and infestations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 19,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 14,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 12,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Urinary Tract Infection",
+                  "organSystem": "Infections and infestations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 7,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 8,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 15,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Alanine Aminotransferase Increased",
+                  "organSystem": "Investigations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 9,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 9,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 14,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Aspartate Aminotransferase Increased",
+                  "organSystem": "Investigations",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 8,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 9,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 12,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Back Pain",
+                  "organSystem": "Musculoskeletal and connective tissue disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 9,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 11,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 10,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Headache",
+                  "organSystem": "Nervous system disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 14,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 12,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 16,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Abnormal Dreams",
+                  "organSystem": "Psychiatric disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 1,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 4,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 11,
+                      "numAtRisk": 183
+                    }
+                  ]
+                },
+                {
+                  "term": "Cough",
+                  "organSystem": "Respiratory, thoracic and mediastinal disorders",
+                  "sourceVocabulary": "MedDRA Version 21.0",
+                  "assessmentType": "NON_SYSTEMATIC_ASSESSMENT",
+                  "stats": [
+                    {
+                      "groupId": "EG000",
+                      "numAffected": 2,
+                      "numAtRisk": 185
+                    },
+                    {
+                      "groupId": "EG001",
+                      "numAffected": 12,
+                      "numAtRisk": 189
+                    },
+                    {
+                      "groupId": "EG002",
+                      "numAffected": 6,
+                      "numAtRisk": 183
+                    }
+                  ]
+                }
+              ]
+            },
+            "moreInfoModule": {
+              "limitationsAndCaveats": {
+                "description": "Early termination of study/program due to a change in benefit-risk profile for individuals with early sporadic AD because of elevations in liver enzymes in participants receiving JNJ-54861911."
+              },
+              "certainAgreement": {
+                "piSponsorEmployee": false,
+                "restrictionType": "OTHER",
+                "restrictiveAgreement": true,
+                "otherDetails": "A copy of the manuscript must be provided to the sponsor for review at least 60 days before submission for publication or presentation. If requested in writing, such publication will be withheld for up to an additional 60 days."
+              },
+              "pointOfContact": {
+                "title": "Senior Director",
+                "organization": "Janssen Research & Development, LLC",
+                "email": "ClinicalTrialDisclosure@its.jnj.com",
+                "phone": "844-434-4210"
+              }
+            }
+          },
+          "documentSection": {
+            "largeDocumentModule": {
+              "largeDocs": [
+                {
+                  "typeAbbrev": "Prot",
+                  "hasProtocol": true,
+                  "hasSap": false,
+                  "hasIcf": false,
+                  "label": "Study Protocol",
+                  "date": "2018-05-25",
+                  "uploadDate": "2019-12-20T02:34",
+                  "filename": "Prot_000.pdf",
+                  "size": 7950921
+                },
+                {
+                  "typeAbbrev": "SAP",
+                  "hasProtocol": false,
+                  "hasSap": true,
+                  "hasIcf": false,
+                  "label": "Statistical Analysis Plan",
+                  "date": "2018-10-31",
+                  "uploadDate": "2019-12-20T02:34",
+                  "filename": "SAP_001.pdf",
+                  "size": 2951362
+                }
+              ]
+            }
+          },
+          "derivedSection": {
+            "miscInfoModule": {
+              "versionHolder": "2026-11-30",
+              "removedCountries": [
+                "France",
+                "Italy",
+                "Switzerland"
+              ]
+            },
+            "conditionBrowseModule": {
+              "meshes": [
+                {
+                  "id": "D000544",
+                  "term": "Alzheimer Disease"
+                },
+                {
+                  "id": "D003704",
+                  "term": "Dementia"
+                }
+              ],
+              "ancestors": [
+                {
+                  "id": "D001927",
+                  "term": "Brain Diseases"
+                },
+                {
+                  "id": "D002493",
+                  "term": "Central Nervous System Diseases"
+                },
+                {
+                  "id": "D009422",
+                  "term": "Nervous System Diseases"
+                },
+                {
+                  "id": "D024801",
+                  "term": "Tauopathies"
+                },
+                {
+                  "id": "D019636",
+                  "term": "Neurodegenerative Diseases"
+                },
+                {
+                  "id": "D019965",
+                  "term": "Neurocognitive Disorders"
+                },
+                {
+                  "id": "D001523",
+                  "term": "Mental Disorders"
+                }
+              ]
+            },
+            "interventionBrowseModule": {
+              "meshes": [
+                {
+                  "id": "C000634126",
+                  "term": "atabecestat"
+                }
+              ]
+            }
+          },
+          "hasResults": true
+        }
+      }
+    ],
+    "gaps": [
+      "Historical records could not be accessed. The current record does not establish what changed."
+    ],
+    "trace": [
+      {
+        "sequence": 1,
+        "at": "2026-11-30T16:44:20.340Z",
+        "kind": "decision",
+        "message": "Reviewing your goal and selecting the evidence needed for a verifiable comparison."
+      },
+      {
+        "sequence": 2,
+        "at": "2026-11-30T16:44:22.262Z",
+        "kind": "decision",
+        "message": "Checking the study identity and current registry record."
+      },
+      {
+        "sequence": 3,
+        "at": "2026-11-30T16:44:23.799Z",
+        "kind": "decision",
+        "message": "Looking for the study's available record versions."
+      },
+      {
+        "sequence": 4,
+        "at": "2026-11-30T16:44:23.927Z",
+        "kind": "limitation",
+        "message": "Historical records could not be accessed. The current record does not establish what changed."
+      },
+      {
+        "sequence": 5,
+        "at": "2026-11-30T16:44:26.394Z",
+        "kind": "complete",
+        "message": "Investigation finished with the available evidence and explicit limitations."
+      }
+    ],
+    "candidates": [],
+    "toolCalls": 2
+  }
+}

@@ -4,7 +4,7 @@
 
 [![Status](https://img.shields.io/badge/status-building-5b5bd6)](#roadmap)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Agents](https://img.shields.io/badge/agents-2%20in%20development-0f766e)](#agents)
+[![Agents](https://img.shields.io/badge/agents-3%20in%20development-0f766e)](#agents)
 [![Evidence](https://img.shields.io/badge/evidence-source--traceable-7c3aed)](#the-agent-standard)
 
 Life Sciences Agents is a growing collection of practical agents that investigate, reason, verify, and act across the life-sciences development lifecycle.
@@ -122,35 +122,53 @@ Reviews a structured study concept against public trial and literature evidence,
 - Executable engineering evaluations and scripted Agents SDK control tests
 - Step and tool-call budgets, evidence gaps, and a complete execution trace
 
-### 03 · Regulatory Precedent Agent — planned
+### 03 · Trial Registry Change Review Agent — in development
+
+Takes an NCT ID or a study goal and autonomously investigates available registry
+versions. Produces exact earlier/later field comparisons with citations and
+reviewer follow-up; unavailable history remains an explicit limitation.
+
+**Implementation, architecture and evaluations:** [agents/registry-change-agent](agents/registry-change-agent)
+
+**Local app:** [localhost:3001](http://localhost:3001) · model-directed SDK runtime
+with a labelled deterministic baseline, action limits and deadline controls.
+
+**Current verification:** engineering scenarios cover source integrity, missing
+values, version/date selection, ambiguity and bounded execution. The recorded live
+run verified the current record but could not access history; a live historical
+comparison is not yet demonstrated. These are engineering results, not clinical
+validation. See the agent README for the measured report and harness seams.
+
+### 04 · Regulatory Precedent Agent — planned
 
 Builds a cited precedent matrix for an asset, indication, endpoint, population, or regulatory question. It searches relevant approvals and guidance, tests whether each precedent is genuinely comparable, and records why candidates were included or rejected.
 
-### 04 · Safety Signal Scout — planned
+### 05 · Safety Signal Scout — planned
 
 Investigates a drug-event question across public safety data, labels, and literature. It distinguishes original evidence from repeated reports and escalates only findings that pass predefined verification gates.
 
-### 05 · Clinical Endpoint Intelligence Agent — planned
+### 06 · Clinical Endpoint Intelligence Agent — planned
 
 Finds endpoints used in comparable trials, normalizes terminology, tests measurement and regulatory precedent, and explains important differences between studies.
 
-### 06 · Biomarker-to-Trial Agent — planned
+### 07 · Biomarker-to-Trial Agent — planned
 
 Connects a biomarker or protein to mechanisms, indications, assets, publications, and active trials, then identifies missing or contradictory translational evidence.
 
-### 07 · Trial Landscape Watcher — planned
+### 08 · Trial Landscape Watcher — planned
 
 An event- and schedule-driven agent that detects meaningful registry, sponsor, enrollment, endpoint, and status changes while suppressing administrative noise.
+
+
 
 ## Repository structure
 
 ```text
 life-sciences-agents/
 ├── agents/                 # Runnable, end-to-end agents
-├── life_sciences_core/     # Shared planning, tools, state and verification
 ├── evals/                  # Datasets, graders and regression suites
-├── docs/                   # Architecture and evidence policies
-├── examples/               # Small reproducible investigations
+├── docs/                   # Portfolio architecture and evidence policies
+├── .github/workflows/      # Independent agent verification
 └── README.md
 ```
 
@@ -174,7 +192,9 @@ agents/<agent-name>/
 
 ## Shared infrastructure
 
-The reusable `life_sciences_core` package will provide:
+A shared `life_sciences_core` runtime has not been extracted yet. The new registry
+agent exposes task-local model, tool, state and evidence seams to support that work.
+The planned shared package will provide:
 
 - A provider-neutral model interface
 - Typed tool contracts and normalized source results

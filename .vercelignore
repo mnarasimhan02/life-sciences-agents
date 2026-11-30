@@ -8,3 +8,4 @@
 **/examples
 **/*.pdf
 agents/why-did-this-trial-fail/
+agents/registry-change-agent/

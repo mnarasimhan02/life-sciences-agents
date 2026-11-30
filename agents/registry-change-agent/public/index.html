@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Registry Change Review · Life Sciences Agents</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        >Registry Change Review<span>Life Sciences Agents</span></a
+      ><span class="codex">〈〉 Built with Codex</span>
+    </header>
+    <main>
+      <section class="intro">
+        <span class="eyebrow">TRIAL RECORD REVIEW</span>
+        <h1>See what changed.<br />Know what to review.</h1>
+        <p>
+          Give the agent a trial ID or a study goal. It finds available registry
+          versions, checks the reported differences and prepares a brief with
+          linked evidence.
+        </p>
+      </section>
+      <form id="goal-form">
+        <label for="goal">What would you like to investigate?</label
+        ><textarea
+          id="goal"
+          maxlength="3000"
+          required
+          placeholder="Enter an NCT ID, or describe a study and what you want to compare…"
+        ></textarea>
+        <details class="scope-options">
+          <summary>Choose comparison dates (optional)</summary>
+          <div class="date-row">
+            <label>From<input type="date" id="from-date" /></label
+            ><label>To<input type="date" id="to-date" /></label>
+          </div>
+          <p>
+            Uses the latest listed version at or before each date. Without
+            dates, compares the first and latest versions; ask for the “latest
+            update” to compare the two most recent.
+          </p>
+        </details>
+        <div class="form-footer">
+          <span id="mode">Checking availability…</span
+          ><button id="start" type="submit">Review changes</button
+          ><button id="cancel" class="secondary" type="button" hidden>
+            Stop review
+          </button>
+        </div>
+      </form>
+      <p class="error" id="error" role="alert" hidden></p>
+      <section id="activity" hidden>
+        <details id="progress">
+          <summary>
+            <span id="progress-icon" aria-hidden="true"></span
+            ><span id="progress-title">Investigation in progress</span
+            ><span id="elapsed"></span>
+          </summary>
+          <p class="progress-note">
+            A concise account of research actions and results.
+          </p>
+          <ol id="steps"></ol>
+        </details>
+      </section>
+      <section id="result" hidden aria-live="polite">
+        <div class="result-heading">
+          <span class="eyebrow" id="result-status"></span>
+          <div>
+            <button id="download" class="secondary" type="button">
+              Download review</button
+            ><button id="audit" class="secondary" type="button">
+              Download evidence record
+            </button>
+          </div>
+        </div>
+        <h2 id="headline"></h2>
+        <p id="study-title"></p>
+        <p id="summary"></p>
+        <p id="scope-note" class="scope-note"></p>
+        <div id="candidates"></div>
+        <section id="current-section" hidden>
+          <h3>Current study details</h3>
+          <p>These details describe the retrieved current record.</p>
+          <div id="current-facts"></div>
+        </section>
+        <section id="changes-section" hidden>
+          <h3>What needs your review</h3>
+          <div id="changes"></div>
+        </section>
+        <section class="limits">
+          <h3>What remains uncertain</h3>
+          <ul id="gaps"></ul>
+        </section>
+        <section>
+          <h3>Supporting records</h3>
+          <div id="sources"></div>
+        </section>
+      </section>
+      <footer>
+        Public-source research support. Registry changes do not establish why a
+        study changed, clinical suitability or regulatory acceptance.
+      </footer>
+    </main>
+  </body>
+</html>
