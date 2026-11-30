@@ -426,7 +426,7 @@ async function start(text) {
     if (currentRun !== runId) return;
     const complete = result.review.status === "complete";
     setStage(3); addTimeline(complete ? "done" : "rep", complete ? "The review summary and supporting evidence are ready." : "The investigation stopped; available evidence and gaps remain reviewable.");
-    renderReview(result); setStage(complete ? 4 : 3); stopClock();
+    renderReview(result); setStage(complete ? STAGES.length : 3); stopClock();
     finishThinking(complete, complete ? null : reviewError(result.review.stopReason));
   } catch (error) {
     stopClock(); addTimeline("rep", `<span style="color:var(--red)">${esc(reviewError(error.message))}</span>`);
