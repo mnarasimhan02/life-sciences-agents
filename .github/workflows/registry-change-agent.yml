@@ -1,0 +1,38 @@
+name: Registry Change Review Agent
+
+on:
+  pull_request:
+    paths:
+      - "agents/registry-change-agent/**"
+      - ".github/workflows/registry-change-agent.yml"
+  push:
+    branches: [main]
+    paths:
+      - "agents/registry-change-agent/**"
+      - ".github/workflows/registry-change-agent.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: agents/registry-change-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.1"
+          cache: npm
+          cache-dependency-path: agents/registry-change-agent/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run eval -- evals/latest-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registry-change-evaluations
+          path: agents/registry-change-agent/evals/latest-results.json

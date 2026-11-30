@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "suite": "registry-change-engineering-v1",
+  "clinicalValidation": false,
+  "fixtureType": "synthetic",
+  "runAt": "2026-11-30T16:49:36.569Z",
+  "node": "v26.13.1",
+  "commit": null,
+  "sourceSha256": "5d189016c90d0c9d42ed503adf5f6e179da16d4d13f03e1693b843b3b8f47699",
+  "casesAttempted": 22,
+  "casesPassed": 22,
+  "results": [
+    {
+      "id": "verified-field-difference-with-two-source-references",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "blocked-history-is-not-no-change",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "unavailable-selected-version-prevents-comparison",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "wrong-study-record-cannot-be-compared",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "tampered-source-payload-fails-provenance",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "missing-value-does-not-mean-removal",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "zero-and-false-are-reported-values",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "outcome-order-alone-is-not-a-definition-change",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "endpoint-window-change-retains-exact-definition",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "negation-and-clinical-inequalities-remain-distinct",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "date-boundaries-never-use-future-record",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ambiguous-study-search-requires-selection",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "single-study-search-continues-autonomously",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "tool-budget-leaves-an-explicit-limit",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "uncooperative-source-is-bounded-by-deadline",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "premature-model-completion-cannot-fabricate-success",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "one-version-is-insufficient-for-a-comparison",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "same-snapshot-does-not-prove-no-changes-ever",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "invalid-goals-and-history-fail-before-comparison",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "cancelled-run-does-not-start-source-retrieval",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "empty-fields-do-not-become-a-clean-change-review",
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "ending-date-goals-are-not-silently-interpreted-as-start-dates",
+      "passed": true,
+      "error": null
+    }
+  ]
+}
