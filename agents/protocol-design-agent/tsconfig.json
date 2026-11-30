@@ -10,11 +10,13 @@
     "skipLibCheck": true,
     "types": [
       "node"
-    ]
+    ],
+    "rewriteRelativeImportExtensions": true
   },
   "include": [
     "src/**/*.ts",
     "tests/**/*.ts",
-    "evals/**/*.ts"
+    "evals/**/*.ts",
+    "api/**/*.ts"
   ]
 }

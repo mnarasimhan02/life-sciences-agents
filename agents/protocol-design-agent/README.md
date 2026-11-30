@@ -384,3 +384,32 @@ per-run comparison; a failure blocks the verification job. Reports are snapshots
 not a longitudinal performance dashboard. See [evaluation details](evals/README.md)
 and [recorded validation](evals/RESULTS.md). No clinical accuracy or expert
 citation-entailment score is available; expert adjudication remains pending.
+
+## Vercel deployment
+
+Hosted application: [Protocol Design Review Agent](https://protocol-design-review-agent.vercel.app).
+Model reviews require the server-side key to be configured in the Vercel project.
+
+Deploy this agent as its own Vercel project with root directory
+`agents/protocol-design-agent`. The existing trial-evidence site can remain a
+separate project. `vercel.json` serves the reviewer UI from `public/` and runs the
+four `api/` entry points as Node functions. These use the same request handler as
+the local server, including streamed review progress. Each function has a 60-second
+execution limit; the agent retains its own shorter investigation budget.
+
+Configure `OPENAI_API_KEY` as a server-side Vercel environment variable and
+optionally `OPENAI_MODEL`. Never put these values in browser code or commit them.
+Local `.env` files are excluded from deployment uploads. From the repository root
+(the directory containing `agents/`), link the dedicated Vercel project:
+
+```bash
+npx vercel login
+npx vercel link --project protocol-design-review-agent
+npx vercel deploy
+# After checking the preview and configuring server-side environment variables:
+npx vercel deploy --prod
+```
+
+Check `/api/health`, confirm study details, then run a cited review after deployment.
+Run state remains in memory for each request; deployments do not add a persistent
+review store. Vercel project access controls determine who can use the hosted app.

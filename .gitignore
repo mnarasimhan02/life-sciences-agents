@@ -19,3 +19,8 @@ htmlcov/
 
 # Generated benchmark replay reviews
 agents/protocol-design-agent/evals/benchmark-results/
+
+# Local Vercel project links and downloaded settings
+.vercel/
+.vercel
+.env*

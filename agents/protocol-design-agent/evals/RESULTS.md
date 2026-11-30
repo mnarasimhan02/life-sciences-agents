@@ -1,5 +1,16 @@
 # Recorded validation
 
+## Vercel deployment adapter — November 30, 2026
+
+- Typecheck passed; 47 regression tests passed, with 2 opt-in live checks skipped.
+- The new HTTP test exercises all four Vercel adapters without a model call.
+- Reviewer checks: 9 / 9; agent engineering: 13 / 13; frozen-source replay: 10 / 10.
+- A built preview returned a healthy response and a valid streamed validation error.
+- TypeScript import rewriting was enabled after the first hosted smoke test exposed
+  a missing-module error. The rebuilt preview passed both endpoint checks.
+- Hosted model extraction and evidence review have not been run: server-side key
+  configuration remains required. No clinical performance claim follows from these checks.
+
 ## README architecture and reviewer evaluations — November 30, 2026
 
 - High-level architecture is documented inline in the agent README.
