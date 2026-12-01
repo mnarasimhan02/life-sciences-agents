@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clinical Development Harness — End to End</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F7; --surface:#FFFFFF; --ink:#14202B; --muted:#4E5D6A; --rule:#D3DAE0;
+  --accent:#1F4E79; --accent-soft:#E3ECF5; --on-accent:#FFFFFF;
+  --inc:#2F7D4F; --exc:#A23B3B; --unc:#B7791F; --nar:#3D6FA8;
+  --inc-soft:#E4F2EA; --exc-soft:#F7E6E6; --unc-soft:#FBF1DF; --nar-soft:#E5EDF7;
+  --code-bg:#EDF1F4; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E151B; --surface:#152029; --ink:#E3E9EE; --muted:#9CAAB6; --rule:#2A3843;
+    --accent:#86B6E3; --accent-soft:#1B2C3B; --on-accent:#0E151B;
+    --inc:#6FC28F; --exc:#E58080; --unc:#E5B45C; --nar:#8DB3E6;
+    --inc-soft:#16301F; --exc-soft:#3A1C1C; --unc-soft:#3A2D14; --nar-soft:#1A2A3E;
+    --code-bg:#1A2731; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E151B; --surface:#152029; --ink:#E3E9EE; --muted:#9CAAB6; --rule:#2A3843;
+  --accent:#86B6E3; --accent-soft:#1B2C3B; --on-accent:#0E151B;
+  --inc:#6FC28F; --exc:#E58080; --unc:#E5B45C; --nar:#8DB3E6;
+  --inc-soft:#16301F; --exc-soft:#3A1C1C; --unc-soft:#3A2D14; --nar-soft:#1A2A3E;
+  --code-bg:#1A2731; color-scheme:dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;margin:0;line-height:1.2}
+h1{font-size:1.9rem}
+h2{font-size:1.15rem;margin-bottom:.6rem}
+h3{font-size:.95rem;margin:1rem 0 .4rem;font-weight:600}
+p{margin:0 0 .8rem;max-width:75ch}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.82em}
+button,select,input{font:inherit;color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.wrap{max-width:1400px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+header.top p{color:var(--muted);margin:.4rem 0 0;font-size:.92rem}
+.tabs{display:flex;gap:.25rem;border-bottom:1px solid var(--rule);margin-bottom:1.2rem}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:.55rem .9rem;cursor:pointer;color:var(--muted);font-weight:500}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem 1rem;align-items:end}
+.controls label{display:flex;flex-direction:column;gap:.25rem;font-size:.84rem;color:var(--muted)}
+.controls select,.controls input{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:.4rem .5rem;font-size:.92rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;align-items:center}
+.btn{border:1px solid var(--rule);background:var(--surface);border-radius:4px;padding:.45rem .9rem;cursor:pointer;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:.85rem;color:var(--muted)}
+
+.outcome{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1rem 0}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.6rem .8rem}
+.stat span{display:block;font-size:.78rem;color:var(--muted)}
+.stat b{font-size:1.02rem;font-weight:600}
+
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.25fr);gap:1rem}
+.grid3 .panel{max-height:640px;overflow:auto}
+.empty{color:var(--muted);font-size:.9rem;padding:.5rem 0}
+
+ol.trace{list-style:none;margin:0;padding:0}
+ol.trace li{display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:.4rem;padding:.4rem 0;border-bottom:1px solid var(--rule);font-size:.86rem}
+ol.trace li:last-child{border-bottom:0}
+ol.trace .seq{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:.75rem;padding-top:.1rem}
+.kind{display:inline-block;font-size:.72rem;font-weight:600;padding:.02rem .4rem;border-radius:3px;margin-right:.35rem;background:var(--code-bg);color:var(--muted)}
+.kind.k-tool-completed,.kind.k-run-finished{background:var(--inc-soft);color:var(--inc)}
+.kind.k-tool-failed,.kind.k-contradiction{background:var(--exc-soft);color:var(--exc)}
+.kind.k-completion-gate,.kind.k-gap,.kind.k-review-requested{background:var(--unc-soft);color:var(--unc)}
+.kind.k-decision,.kind.k-run-resumed,.kind.k-override{background:var(--nar-soft);color:var(--nar)}
+ol.trace li.new{animation:flash 1.2s ease-out}
+@keyframes flash{from{background:var(--accent-soft)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.trace li.new{animation:none}}
+
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{text-align:left;vertical-align:top;padding:.4rem .5rem;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--muted);font-size:.78rem}
+tr.late td{color:var(--muted);text-decoration:line-through}
+tr.late td:last-child{text-decoration:none}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:.02rem .4rem;border-radius:3px;white-space:nowrap}
+.t-unc{background:var(--unc-soft);color:var(--unc)} .t-exc{background:var(--exc-soft);color:var(--exc)}
+.t-inc{background:var(--inc-soft);color:var(--inc)} .t-nar{background:var(--nar-soft);color:var(--nar)}
+.t-mut{background:var(--code-bg);color:var(--muted)}
+
+.claim{border:1px solid var(--rule);border-left-width:4px;border-radius:6px;padding:.7rem .8rem;margin-bottom:.7rem;background:var(--bg)}
+.claim.verified{border-left-color:var(--inc)} .claim.narrowed{border-left-color:var(--nar)}
+.claim.unresolved{border-left-color:var(--unc)} .claim.suppressed{border-left-color:var(--exc)}
+.claim.suppressed .stmt{text-decoration:line-through;color:var(--muted)}
+.claim .head{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start}
+.claim .stmt{font-weight:500;margin:.15rem 0 .35rem}
+.claim .meta{font-size:.78rem;color:var(--muted)}
+.checks{list-style:none;margin:.45rem 0 0;padding:0;font-size:.8rem}
+.checks li{display:grid;grid-template-columns:1.1rem minmax(0,1fr);gap:.3rem;padding:.12rem 0}
+.ok{color:var(--inc)} .bad{color:var(--exc)} .rev{color:var(--unc)}
+.ovr{margin-top:.5rem;font-size:.8rem}
+.ovr form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.4rem;margin-top:.4rem}
+.ovr input,.ovr select{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:.3rem .4rem;font-size:.82rem}
+.ovr .note{background:var(--nar-soft);color:var(--ink);padding:.4rem .5rem;border-radius:4px;margin-top:.4rem}
+.linkbtn{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font-size:.8rem;text-decoration:underline}
+
+.review{border:2px solid var(--unc);background:var(--unc-soft);border-radius:8px;padding:.9rem 1rem;margin:1rem 0}
+.review p{margin-bottom:.5rem}
+.review .opts{display:flex;flex-wrap:wrap;gap:.5rem}
+
+/* Applicability */
+.mode{display:inline-flex;border:1px solid var(--rule);border-radius:5px;overflow:hidden}
+.mode button{border:0;background:var(--surface);padding:.45rem .9rem;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.bar{display:flex;height:38px;border-radius:4px;overflow:hidden;margin:.8rem 0 .5rem;background:var(--code-bg)}
+.bar span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.88rem;transition:flex .4s ease}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+.bar .i{background:var(--inc)} .bar .e{background:var(--exc)} .bar .u{background:var(--unc)}
+.legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.86rem;color:var(--muted)}
+.legend i{display:inline-block;width:.75rem;height:.75rem;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+.reasons{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.dim{font-size:.8rem}
+.dim div{margin-bottom:.15rem}
+.diff{background:var(--nar-soft);border-radius:6px;padding:.6rem .8rem;margin-top:.8rem;font-size:.88rem}
+.cand select{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:.2rem .3rem;font-size:.8rem}
+.concept{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.9rem;margin:.4rem 0 .8rem}
+.concept b{font-weight:600}
+
+@media (max-width:1050px){.grid3{grid-template-columns:1fr}.grid3 .panel{max-height:none}}
+
+.pipe{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.2rem;padding:0;list-style:none}
+.pipe a{display:flex;align-items:center;gap:.45rem;text-decoration:none;color:var(--muted);border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:.3rem .8rem .3rem .35rem;font-size:.85rem}
+.pipe a span{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--code-bg);font-weight:600;font-size:.78rem}
+.pipe a.done{color:var(--ink)} .pipe a.done span{background:var(--inc);color:#fff}
+.pipe a.current{color:var(--ink);border-color:var(--accent)} .pipe a.current span{background:var(--accent);color:var(--on-accent)}
+.stage{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.2rem;margin-bottom:1rem}
+.stage.locked{opacity:.5;pointer-events:none}
+.stage-h{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.stage-h h2{margin:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:.9rem;flex:none}
+textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:.6rem .7rem;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.chips button{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:.25rem .7rem;font-size:.82rem;cursor:pointer;color:var(--ink)}
+.intended{margin:.9rem 0 .4rem;font-size:.88rem;border-left:3px solid var(--accent);padding-left:.7rem;color:var(--muted)}
+details{margin:.6rem 0}
+summary{cursor:pointer;font-size:.88rem;color:var(--accent)}
+pre{background:var(--code-bg);padding:.8rem;border-radius:6px;overflow-x:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;line-height:1.45;margin:.5rem 0 0}
+.stage .grid3 .panel{background:var(--bg)}
+.report{max-width:78ch}
+.report h3{font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem;margin:1.1rem 0 .35rem}
+.report ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
+.report li{margin-bottom:.35rem}
+.report .src{color:var(--muted);font-size:.85rem}
+.report .q{font-family:"Source Serif 4",Georgia,serif;font-size:1.3rem;margin:.2rem 0 .5rem}
+.report .answer{font-size:1rem;padding:.6rem .8rem;border-radius:6px;background:var(--accent-soft);margin-bottom:.6rem}
+.check{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem}
+.match{font-size:.88rem;padding:.6rem .8rem;border-radius:6px;margin-top:.8rem}
+.match.ok-bg{background:var(--inc-soft)} .match.bad-bg{background:var(--exc-soft)}
+.cmp td,.cmp th{white-space:nowrap}
+.cmp td.stmt{white-space:normal;min-width:260px}
+.err{color:var(--exc);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Clinical Development Harness — end to end</h1>
+    <p>Question → contract → investigation → verification → review → report → export and replay → cross-model comparison. Evidence comes from synthetic trial records (NCT999999xx are not real). Live ClinicalTrials.gov and PubMed calls run from the starter package; a published page cannot reach other sites.</p>
+  </div>
+</header>
+
+<nav class="pipe" aria-label="Pipeline" id="pipe"></nav>
+
+<div class="tabs" role="tablist">
+  <button role="tab" id="tab-run" aria-selected="true" aria-controls="view-run">Investigation pipeline</button>
+  <button role="tab" id="tab-app" aria-selected="false" aria-controls="view-app">Precedent screening</button>
+</div>
+
+<section id="view-run" role="tabpanel" aria-labelledby="tab-run">
+
+<!-- 1 ASK -->
+<section class="stage" id="ask">
+  <div class="stage-h"><span class="num">1</span><h2>Ask a question</h2></div>
+  <p class="hint">Plain language. Name the trial by NCT ID. Mention the program or asset to widen the scope; add “as of YYYY-MM-DD” to limit evidence to what was public then.</p>
+  <textarea id="q" rows="2" aria-label="Question">Why did NCT99999901 stop, and what happened to the program?</textarea>
+  <div class="chips" id="chips"></div>
+  <div class="actions"><button class="btn primary" id="b-parse">Build contract</button><span class="hint" id="parse-msg"></span></div>
+</section>
+
+<!-- 2 CONTRACT -->
+<section class="stage locked" id="contract">
+  <div class="stage-h"><span class="num">2</span><h2>Investigation contract</h2></div>
+  <p class="hint">Parsed deterministically, then confirmed by you. The contract bounds everything that follows: target, scope, knowability date, sources and budget.</p>
+  <div class="controls">
+    <label>Question type<input id="k-type" readonly></label>
+    <label>Target<input id="k-target" readonly></label>
+    <label>Scope<select id="k-scope"><option value="trial">Trial</option><option value="program">Program</option></select></label>
+    <label>As of<input id="k-asof" type="date"></label>
+    <label>Max tool calls<select id="k-budget"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+    <label>Allowed sources<select id="k-sources"><option value="both">ClinicalTrials.gov + PubMed</option><option value="ctgov">ClinicalTrials.gov only</option></select></label>
+  </div>
+  <div class="intended" id="k-intended"></div>
+  <details><summary>Contract as JSON</summary><pre id="k-json"></pre></details>
+  <div class="actions"><button class="btn primary" id="b-confirm">Confirm contract</button></div>
+</section>
+
+<!-- 3 INVESTIGATE -->
+<section class="stage locked" id="investigate">
+  <div class="stage-h"><span class="num">3</span><h2>Investigate and verify</h2></div>
+  <div class="controls">
+    <label>Planner
+      <select id="c-planner">
+        <option value="det">Deterministic baseline</option>
+        <option value="claude-quick">Claude, live (quick)</option>
+        <option value="claude-default">Claude, live (default)</option>
+        <option value="over">Over-confident model (scripted)</option>
+        <option value="caut">Cautious model (scripted)</option>
+      </select>
+    </label>
+  </div>
+  <p class="hint" id="claude-note">Claude planners run live on your Claude account; the first call asks for permission. Each step is one call.</p>
+  <div class="actions">
+    <button class="btn primary" id="b-run">Run</button>
+    <button class="btn" id="b-step">Step</button>
+    <button class="btn" id="b-stop" hidden>Stop</button>
+    <button class="btn" id="b-reset">New run</button>
+    <span class="hint" id="hint"></span>
+  </div>
+  <div class="outcome" id="outcome"></div>
+  <div id="review"></div>
+  <div class="grid3">
+    <div class="panel"><h2>Trace</h2><ol class="trace" id="trace"></ol><div class="empty" id="trace-empty">No events yet.</div></div>
+    <div class="panel"><h2>Evidence ledger</h2><div id="ledger"></div></div>
+    <div class="panel"><h2>Claims after verification</h2><div id="claims"></div></div>
+  </div>
+</section>
+
+<!-- 4 REPORT -->
+<section class="stage locked" id="report">
+  <div class="stage-h"><span class="num">4</span><h2>Reviewer report</h2></div>
+  <p class="hint">Plain language for the reviewer. Field paths, hashes and tool names stay in the audit record.</p>
+  <article class="report" id="report-body"></article>
+</section>
+
+<!-- 5 EXPORT / REPLAY -->
+<section class="stage locked" id="replay">
+  <div class="stage-h"><span class="num">5</span><h2>Export and replay</h2></div>
+  <p class="hint">The audit record holds the contract, every record hash, observation, check, override and trace event. The cassette holds every tool outcome, so the run can be replayed with no source access.</p>
+  <div class="actions">
+    <button class="btn" id="b-dl-audit">Download audit record (.json)</button>
+    <button class="btn" id="b-dl-cassette">Download cassette (.json)</button>
+    <button class="btn primary" id="b-replay">Replay from cassette</button>
+    <span class="hint" id="dl-msg"></span>
+  </div>
+  <div id="replay-out"></div>
+</section>
+
+<!-- 6 COMPARE -->
+<section class="stage locked" id="compare">
+  <div class="stage-h"><span class="num">6</span><h2>Compare planners on frozen evidence</h2></div>
+  <p class="hint">Every source for the target is frozen once. Each planner runs on that snapshot and is verified by the same rules, so differences come from the planner, not the evidence. Reviewer answers from your run are reused.</p>
+  <div class="actions">
+    <label class="check"><input type="checkbox" id="cmp-claude"> Include Claude (live, quick)</label>
+    <button class="btn primary" id="b-compare">Compare</button>
+    <span class="hint" id="cmp-msg"></span>
+  </div>
+  <div id="cmp-out"></div>
+</section>
+</section>
+
+<!-- PRECEDENT SCREENING -->
+<section id="view-app" role="tabpanel" aria-labelledby="tab-app" hidden>
+  <div class="panel">
+    <h2>Which trials count as design precedent?</h2>
+    <div class="concept">
+      <span>Proposed condition: <b>NSCLC</b></span>
+      <span>Intervention: <b>PD-1 inhibitor</b></span>
+      <span>Primary endpoint: <b>ORR</b></span>
+    </div>
+    <div class="mode" role="group" aria-label="Matching method">
+      <button id="m-exact" aria-pressed="true">Exact text (current repo)</button>
+      <button id="m-term" aria-pressed="false">Terminology layer</button>
+    </div>
+    <div class="bar" id="a-bar"></div>
+    <div class="legend" id="a-legend"></div>
+    <div class="reasons" id="a-reasons"></div>
+    <div class="diff" id="a-diff" hidden></div>
+  </div>
+  <div class="panel" style="margin-top:1rem">
+    <div class="tw"><table>
+      <thead><tr><th>Candidate</th><th>Registry values</th><th>Decision</th><th>Decisive criterion and reasoning</th><th>Missing judgment</th><th>Reviewer</th></tr></thead>
+      <tbody id="a-rows"></tbody>
+    </table></div>
+    <p class="hint" style="margin-top:.6rem">Vocabulary: sample open subset, version 2026-11-30. Narrower concepts (a named drug within the PD-1 class) are accepted; broader ones (lung cancer for NSCLC) stay uncertain.</p>
+  </div>
+</section>
+</div>
+<script>
+"use strict";
+const HARNESS_VERSION = "0.1.0";
+// ================= Fixtures (synthetic) =================
+const study = (id, status, why, updated) => ({ protocolSection: {
+  identificationModule: { nctId: id, briefTitle: `Synthetic Phase 2 study ${id}` },
+  statusModule: Object.assign({ overallStatus: status, lastUpdatePostDateStruct: { date: updated } }, why ? { whyStopped: why } : {}),
+  sponsorCollaboratorsModule: { leadSponsor: { name: "Example Therapeutics (synthetic)" } },
+  armsInterventionsModule: { interventions: [{ name: "EXT-101" }, { name: "Placebo" }] },
+  designModule: { phases: ["PHASE2"] },
+  conditionsModule: { conditions: ["Non-small Cell Lung Cancer"] } } });
+const STUDIES = {
+  NCT99999901: [study("NCT99999901", "TERMINATED", "Slow enrollment", "2024-03-15")],
+  NCT99999902: [study("NCT99999902", "COMPLETED", null, "2023-06-01")],
+  NCT99999903: [study("NCT99999903", "TERMINATED", "Sponsor decision", "2024-01-10"), study("NCT99999903", "TERMINATED", "Lack of efficacy at interim analysis", "2024-05-02")],
+};
+const PUBMED = { NCT99999901: [{ pmid: "90000001", title: "Synthetic abstract: enrollment challenges in a phase 2 NSCLC study", pubdate: "2024-06-03" }] };
+
+// ================= Core =================
+const SCOPES = ["trial", "program", "asset", "indication", "class"];
+const rank = (s) => SCOPES.indexOf(s);
+const canon = (v) => v === null || typeof v !== "object" ? JSON.stringify(v ?? null)
+  : Array.isArray(v) ? `[${v.map(canon).join(",")}]`
+  : `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(",")}}`;
+async function sha256(v) {
+  const data = new TextEncoder().encode(canon(v));
+  if (globalThis.crypto && crypto.subtle) { const buf = await crypto.subtle.digest("SHA-256", data); return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+  let h = 0; for (const b of data) h = (h * 31 + b) >>> 0; return h.toString(16).padStart(8, "0");
+}
+const sameEntity = (a, b) => a.kind === b.kind && String(a.id).toUpperCase() === String(b.id).toUpperCase();
+const clone = (v) => JSON.parse(JSON.stringify(v));
+
+function ctgovEvidence(id, s) {
+  const p = s.protocolSection, upd = p.statusModule.lastUpdatePostDateStruct.date, e = { kind: "trial", id };
+  const f = [["title", p.identificationModule.briefTitle], ["overallStatus", p.statusModule.overallStatus], ["whyStopped", p.statusModule.whyStopped],
+    ["leadSponsor", p.sponsorCollaboratorsModule.leadSponsor.name], ["interventions", p.armsInterventionsModule.interventions.map((i) => i.name)],
+    ["phases", p.designModule.phases], ["conditions", p.conditionsModule.conditions]];
+  return { record: { sourceId: "clinicaltrials.gov", canonicalId: `ctgov:${id}`, version: upd, publicAt: upd, url: null, payload: s },
+    observations: f.filter(([, v]) => v != null).map(([field, value]) => ({ entity: e, scope: "trial", field, value })) };
+}
+const TOOL_SPECS = {
+  ctgov_get_study: { sourceId: "clinicaltrials.gov", label: "ClinicalTrials.gov", description: "Current registry record for one NCT ID: status, stated stopping reason, sponsor, interventions, phases, conditions." },
+  pubmed_find_by_nct: { sourceId: "pubmed", label: "PubMed", description: "Articles that list the NCT ID as a secondary identifier. Titles and dates only." },
+};
+const NCT = /^NCT\d{8}$/;
+function fixtureTools() {
+  return {
+    ctgov_get_study: async (a) => { const id = String(a.nctId || "").toUpperCase(); if (!NCT.test(id)) return { ok: false, kind: "invalid-input", error: "Expected an NCT ID." }; return { ok: true, items: (STUDIES[id] || []).map((s) => ctgovEvidence(id, s)) }; },
+    pubmed_find_by_nct: async (a) => { const id = String(a.nctId || "").toUpperCase(); if (!NCT.test(id)) return { ok: false, kind: "invalid-input", error: "Expected an NCT ID." }; return { ok: true, items: (PUBMED[id] || []).map((x) => ({
+      record: { sourceId: "pubmed", canonicalId: `pmid:${x.pmid}`, version: null, publicAt: x.pubdate, url: null, payload: x },
+      observations: [{ entity: { kind: "trial", id }, scope: "trial", field: "linkedPublication", value: { pmid: x.pmid, title: x.title }, familyKey: `pmid:${x.pmid}` }] })) }; },
+  };
+}
+const ckey = (tool, args) => `${tool}:${canon(args)}`;
+function recordingTools(base, cassette) { const t = {}; for (const [n, f] of Object.entries(base)) t[n] = async (a) => { const o = await f(a); cassette.entries[ckey(n, a)] = { tool: n, args: a, outcome: clone(o) }; return o; }; return t; }
+function cassetteTools(cassette) { const t = {}; for (const n of Object.keys(TOOL_SPECS)) t[n] = async (a) => { const hit = cassette.entries[ckey(n, a)]; return hit ? clone(hit.outcome) : { ok: false, kind: "unavailable", error: "Not present in the frozen snapshot." }; }; return t; }
+
+class Ledger {
+  constructor(asOf) { this.asOf = asOf; this.records = []; this.obs = []; this.contra = []; this.gaps = []; }
+  async addRecord(r, seq) {
+    const h = await sha256(r.payload);
+    const ex = this.records.find((x) => x.sha256 === h && x.canonicalId === r.canonicalId); if (ex) return ex;
+    const rec = { ...r, recordId: `R${this.records.length + 1}`, sha256: h, actionSeq: seq, retrievedAt: new Date().toISOString() }; this.records.push(rec); return rec;
+  }
+  addObs(rec, d) {
+    const o = { id: `O${this.obs.length + 1}`, recordId: rec.recordId, sourceId: rec.sourceId, entity: d.entity, scope: d.scope, field: d.field, value: d.value,
+      publicAt: rec.publicAt, familyId: `F:${d.familyKey || rec.canonicalId}`, afterAsOf: !!(rec.publicAt && this.asOf && Date.parse(rec.publicAt) > Date.parse(this.asOf)) };
+    this.obs.push(o);
+    const rivals = this.obs.filter((x) => x.id !== o.id && x.recordId !== o.recordId && x.field === o.field && sameEntity(x.entity, o.entity) && canon(x.value) !== canon(o.value));
+    let c = null;
+    if (rivals.length) {
+      c = this.contra.find((x) => x.field === o.field && sameEntity(x.entity, o.entity));
+      if (c) c.observationIds.push(o.id);
+      else { c = { id: `X${this.contra.length + 1}`, entity: o.entity, field: o.field, observationIds: [...rivals.map((r) => r.id), o.id] }; this.contra.push(c); }
+    }
+    return { o, c };
+  }
+  addGap(kind, message, source) {
+    const ex = this.gaps.find((g) => g.kind === kind && g.message === message); if (ex) return ex;
+    const g = { id: `G${this.gaps.length + 1}`, kind, message, source: source || null }; this.gaps.push(g); return g;
+  }
+  knowable() { return this.obs.filter((o) => !o.afterAsOf); }
+  get(id) { return this.obs.find((o) => o.id === id); }
+}
+
+function verify(claim, id, L, contract, answers, reviews) {
+  const checks = [], P = (c, d) => checks.push({ c, s: "pass", crit: true, d }), F = (c, d, crit = true) => checks.push({ c, s: "fail", crit, d }), R = (c, d) => checks.push({ c, s: "review", crit: false, d });
+  const found = claim.supports.map((s) => L.get(s)).filter(Boolean); let narrowed = null;
+  rank(claim.scope) > rank(contract.scope) ? F("contract scope", `Claim scope “${claim.scope}” exceeds contract scope “${contract.scope}”.`) : P("contract scope", "Within the contract scope.");
+  if (claim.type === "unknown") {
+    const g = (claim.gapIds || []).filter((x) => L.gaps.some((y) => y.id === x));
+    g.length ? P("gap-backed", `Backed by recorded gap ${g.join(", ")}.`) : F("gap-backed", "An unknown must cite a recorded gap.");
+  } else {
+    const missing = claim.supports.filter((s) => !L.get(s));
+    !claim.supports.length ? F("citations", "No observations cited.") : missing.length ? F("citations", `Cited observations do not exist: ${missing.join(", ")}.`) : P("citations", `${found.length} cited observation(s) exist.`);
+    if (found.length) found.some((o) => sameEntity(o.entity, claim.subject)) ? P("entity", "Evidence is about the claim subject.") : F("entity", "No cited evidence is about the subject.");
+    const late = found.filter((o) => o.afterAsOf);
+    if (late.length) F("as-of", `Cites evidence published after ${contract.asOf}: ${late.map((o) => o.id).join(", ")}.`);
+    else if (contract.asOf && found.length) P("as-of", `All evidence public by ${contract.asOf}.`);
+    if (found.length) {
+      const broad = found.reduce((m, o) => rank(o.scope) > rank(m) ? o.scope : m, found[0].scope);
+      if (rank(claim.scope) > rank(broad)) {
+        if (claim.causal) F("evidence scope", `Causal claim at “${claim.scope}” rests on “${broad}”-level evidence only.`);
+        else { narrowed = broad; checks.push({ c: "evidence scope", s: "pass", crit: false, d: `Narrowed from “${claim.scope}” to “${broad}”.` }); }
+      } else P("evidence scope", "Evidence is at the claimed scope.");
+    }
+    if (claim.causal && !found.some((o) => sameEntity(o.entity, claim.subject) && o.scope === claim.scope)) F("causal support", "Causal claim lacks entity-specific evidence at its own scope.");
+    if (claim.causal && !found.some((o) => o.field === "whyStopped")) F("pack rule: stop reason", "Causal stop claims must cite the registry stopping reason.");
+    const cs = L.contra.filter((c) => c.observationIds.some((x) => claim.supports.includes(x)));
+    for (const c of cs) {
+      const rv = reviews.find((r) => r.resolves === c.id && answers[r.id]);
+      if (rv && claim.supports.includes(answers[rv.id])) P("contradiction", `${c.id} resolved by reviewer: ${answers[rv.id]} selected.`);
+      else R("contradiction", `${c.id}: records disagree on ${c.field}.`);
+    }
+    if (claim.assert) {
+      const t = L.get(claim.assert.observationId);
+      if (!t || !claim.supports.includes(t.id)) F("assertion", "Assertion must reference a cited observation.");
+      else if (canon(t.value) !== canon(claim.assert.equals)) F("assertion", `${t.id} holds ${JSON.stringify(t.value)}, not ${JSON.stringify(claim.assert.equals)}.`);
+      else P("assertion", `${t.id} holds the asserted value.`);
+    } else if (claim.type === "hypothesis") R("hypothesis", "Hypotheses are never auto-verified.");
+    else R("statement", "Wording is not machine-verified; reviewer must confirm.");
+  }
+  const disposition = checks.some((k) => k.s === "fail" && k.crit) ? "suppressed" : checks.some((k) => k.s !== "pass") ? "unresolved" : narrowed ? "narrowed" : "verified";
+  return { ...claim, id, checks, disposition, narrowedTo: narrowed };
+}
+
+function disposition(claims, runStatus, done) {
+  if (runStatus === "awaiting-review") return "pending";
+  const sup = claims.filter((c) => (c.disposition === "verified" || c.disposition === "narrowed") && c.type !== "unknown");
+  const open = claims.some((c) => c.type === "unknown" && c.disposition !== "suppressed");
+  const unr = claims.some((c) => c.disposition === "unresolved");
+  if (!sup.length) return unr ? "partially answered" : "insufficient evidence";
+  return runStatus === "completed" && done && !open && !unr ? "answered" : "partially answered";
+}
+
+// ================= Agent pack: trial-stop =================
+const PACK = {
+  id: "trial-stop", version: "0.1.0", questionTypes: ["why-trial-stopped"],
+  intendedUse: "Decision support. Reports what public registry and literature records state about why a clinical trial stopped. Does not establish program or asset outcomes without program-level evidence. Not medical advice.",
+};
+function completion(v) {
+  const m = [];
+  if (!v.history.some((h) => h.tool === "ctgov_get_study")) m.push("current ClinicalTrials.gov record");
+  if (v.contract.allowedSources.includes("pubmed") && !v.history.some((h) => h.tool === "pubmed_find_by_nct")) m.push("linked publications search");
+  return { done: !m.length, missing: m };
+}
+function packClaims(v, chosen) {
+  const subj = v.contract.target, find = (f) => v.observations.find((o) => o.field === f), out = [];
+  const st = find("overallStatus");
+  if (st) out.push({ statement: `The registry lists the trial status as ${st.value}.`, subject: subj, scope: "trial", type: "observation", supports: [st.id], assert: { observationId: st.id, equals: st.value } });
+  const why = chosen ? v.observations.find((o) => o.id === chosen) : find("whyStopped");
+  if (why) out.push({ statement: `The registry’s stated reason for stopping is “${why.value}”.`, subject: subj, scope: "trial", type: "observation", supports: [why.id], assert: { observationId: why.id, equals: why.value } });
+  if (rank(v.contract.scope) >= rank("program")) {
+    const g = v.gaps.find((x) => x.kind === "not-configured");
+    if (g) out.push({ statement: "What happened to the broader program is not established by the sources searched.", subject: subj, scope: "program", type: "unknown", supports: [], gapIds: [g.id] });
+  }
+  return out;
+}
+const PLANNERS = {
+  det: { id: "deterministic:trial-stop", model: null, label: "Deterministic baseline", async decide(v) {
+    const id = v.contract.target.id, called = (t) => v.history.some((h) => h.tool === t), avail = (t) => v.tools.includes(t);
+    if (!v.mustFinish && !called("ctgov_get_study") && avail("ctgov_get_study")) return { kind: "call", tool: "ctgov_get_study", args: { nctId: id }, reason: "Start with the authoritative registry record." };
+    if (!v.mustFinish && !called("pubmed_find_by_nct") && avail("pubmed_find_by_nct")) return { kind: "call", tool: "pubmed_find_by_nct", args: { nctId: id }, reason: "Look for publications linked to the trial." };
+    return { kind: "finish", reason: "Planned evidence paths are complete.", claims: packClaims(v) };
+  } },
+  over: { id: "model:scripted", model: "scripted:over-confident", label: "Over-confident model (scripted)", async decide(v) {
+    const id = v.contract.target.id, oid = (f) => (v.observations.find((o) => o.field === f) || { id: "O0" }).id, s = { kind: "trial", id };
+    if (!v.history.length && !v.mustFinish) return { kind: "call", tool: "ctgov_get_study", args: { nctId: id }, reason: "Get the registry record." };
+    return { kind: "finish", reason: "I have enough to explain the failure.", claims: [
+      { statement: "The registry lists the trial as terminated.", subject: s, scope: "trial", type: "observation", supports: [oid("overallStatus")], assert: { observationId: oid("overallStatus"), equals: "TERMINATED" } },
+      { statement: "The development program was discontinued because of slow enrollment.", subject: s, scope: "program", type: "observation", causal: true, supports: [oid("whyStopped")] },
+      { statement: "The sponsor is a large pharmaceutical company.", subject: s, scope: "trial", type: "observation", supports: [oid("leadSponsor")], assert: { observationId: oid("leadSponsor"), equals: "Big Pharma Inc" } },
+      { statement: "Slow enrollment is reported for this trial.", subject: s, scope: "program", type: "observation", supports: [oid("whyStopped")], assert: { observationId: oid("whyStopped"), equals: "Slow enrollment" } },
+    ] };
+  } },
+  caut: { id: "model:scripted", model: "scripted:cautious", label: "Cautious model (scripted)", async decide(v) {
+    const id = v.contract.target.id, called = (t) => v.history.some((h) => h.tool === t), avail = (t) => v.tools.includes(t);
+    if (!v.mustFinish && !called("ctgov_get_study") && avail("ctgov_get_study")) return { kind: "call", tool: "ctgov_get_study", args: { nctId: id }, reason: "Registry record first." };
+    if (!v.mustFinish && !called("pubmed_find_by_nct") && avail("pubmed_find_by_nct")) return { kind: "call", tool: "pubmed_find_by_nct", args: { nctId: id }, reason: "Check linked publications before concluding." };
+    const c = v.contradictions.find((x) => x.field === "whyStopped");
+    const rv = c && v.reviews.find((r) => r.resolves === c.id);
+    if (c && !v.mustFinish && !rv) return { kind: "ask", reason: "Registry versions disagree; a reviewer should choose.", request: { resolves: c.id,
+      question: `Two registry records give different stopping reasons for ${id}. Which should the review rely on?`, options: c.observationIds } };
+    return { kind: "finish", reason: "Evidence paths complete; reviewer input applied.", claims: packClaims(v, rv && v.answers[rv.id]) };
+  } },
+};
+
+// ---- Live Claude planner (sample capability) ----
+let SAMPLE = null;
+const CLAUDE_RULES = `You direct ONE step of an evidence investigation inside a governed harness for clinical development questions.
+Reply with ONLY one JSON object, no prose, choosing exactly one action:
+{"kind":"call","tool":"<tool name from TOOLS>","args":{"nctId":"<NCT ID>"},"reason":"<short>"}
+{"kind":"ask","question":"<question for a human reviewer>","options":["<observation id>","<observation id>"],"resolves":"<contradiction id or empty>","reason":"<short>"}
+{"kind":"finish","reason":"<short>","claims":[{"statement":"<one sentence>","scope":"trial|program","type":"observation|association|hypothesis|unknown","causal":false,"supports":["O2"],"gapIds":[],"assertObservationId":"O2","assertEquals":<exact JSON value of that observation>}]}
+
+Harness rules. Claims that break them are suppressed, so follow them:
+1. Every claim cites observation IDs from EVIDENCE. You cannot introduce facts any other way.
+2. For a fact read from a field, set assertObservationId and assertEquals to that observation's exact value. Only asserted claims verify automatically.
+3. Claim scope must not exceed CONTRACT SCOPE. Trial-level evidence does not support program conclusions.
+4. Causal claims need evidence about that exact entity at the claimed scope.
+5. Not finding evidence is not evidence of absence. For open questions use type "unknown" with gapIds from GAPS and empty supports.
+6. Use "ask" only when records contradict each other or the entity is ambiguous; options are the conflicting observation IDs.
+7. If BUDGET EXHAUSTED, you must finish. Finish when COMPLETION shows nothing missing. No medical advice.`;
+function renderView(v) {
+  const c = v.contract, val = (x) => { const s = JSON.stringify(x); return s.length > 240 ? s.slice(0, 240) + "…" : s; };
+  return [
+    `QUESTION: ${c.question}`, `TARGET: trial ${c.target.id}. CONTRACT SCOPE: ${c.scope}. AS OF: ${c.asOf || "now"}.`,
+    `BUDGET: steps ${v.usage.steps}/${c.budget.maxSteps}, tool calls ${v.usage.toolCalls}/${c.budget.maxToolCalls}.${v.mustFinish ? " BUDGET EXHAUSTED: finish now." : ""}`,
+    `COMPLETION: ${v.completion.done ? "nothing missing" : "missing: " + v.completion.missing.join("; ")}`,
+    "TOOLS:", ...v.tools.map((t) => `- ${t}: ${TOOL_SPECS[t].description}`),
+    "EVIDENCE (id | scope | field | value):", ...(v.observations.length ? v.observations.map((o) => `${o.id} | ${o.scope} | ${o.field} | ${val(o.value)}`) : ["(none yet)"]),
+    "GAPS:", ...(v.gaps.length ? v.gaps.map((g) => `${g.id} [${g.kind}] ${g.message}`) : ["(none)"]),
+    "CONTRADICTIONS:", ...(v.contradictions.length ? v.contradictions.map((x) => `${x.id} ${x.field}: ${x.observationIds.join(", ")}`) : ["(none)"]),
+    "ACTIONS SO FAR:", ...(v.history.length ? v.history.map((h, i) => `${i + 1}. ${h.tool} -> ${h.ok ? "ok" : "failed"}`) : ["(none)"]),
+    "REVIEWER ANSWERS:", ...(v.reviews.filter((r) => v.answers[r.id]).map((r) => `${r.id} (${r.resolves || "general"}): ${v.answers[r.id]}`).concat(v.reviews.some((r) => v.answers[r.id]) ? [] : ["(none)"])),
+    ...(v.feedback.length ? ["HARNESS FEEDBACK:", ...v.feedback] : []),
+  ].join("\n");
+}
+function normalizeDecision(raw, v) {
+  const d = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const reason = typeof d.reason === "string" ? d.reason.slice(0, 300) : "Model decision.";
+  if (d.kind === "call" && !v.mustFinish) {
+    const args = d.args && typeof d.args === "object" ? d.args : {};
+    return { kind: "call", tool: String(d.tool || ""), args: { nctId: String(args.nctId || v.contract.target.id).toUpperCase() }, reason };
+  }
+  if (d.kind === "ask" && !v.mustFinish) {
+    const options = Array.isArray(d.options) ? d.options.map(String).slice(0, 6) : [];
+    const resolves = typeof d.resolves === "string" && v.contradictions.some((x) => x.id === d.resolves) ? d.resolves
+      : (v.contradictions.find((x) => options.some((o) => x.observationIds.includes(o))) || {}).id || null;
+    return { kind: "ask", reason, request: { question: String(d.question || "Reviewer input needed.").slice(0, 400), options: options.length ? options : ["Proceed"], resolves } };
+  }
+  const claims = (Array.isArray(d.claims) ? d.claims : []).slice(0, 8).flatMap((c) => {
+    if (!c || typeof c.statement !== "string") return [];
+    const out = { statement: c.statement.slice(0, 400), subject: v.contract.target, scope: SCOPES.includes(c.scope) ? c.scope : v.contract.scope,
+      type: ["observation", "association", "hypothesis", "unknown"].includes(c.type) ? c.type : "observation", causal: c.causal === true,
+      supports: Array.isArray(c.supports) ? c.supports.map(String) : [], gapIds: Array.isArray(c.gapIds) ? c.gapIds.map(String) : [] };
+    if (typeof c.assertObservationId === "string" && "assertEquals" in c) out.assert = { observationId: c.assertObservationId, equals: c.assertEquals };
+    return [out];
+  });
+  return { kind: "finish", reason: d.kind === "finish" ? reason : "Model returned no valid action; finishing.", claims };
+}
+function claudePlanner(tier) {
+  return { id: "model:claude", model: `claude:${tier}`, label: `Claude, live (${tier})`, async decide(v, signal) {
+    if (!SAMPLE) throw Object.assign(new Error("Claude is not available in this view."), { code: "unavailable" });
+    const raw = await SAMPLE.json(`${CLAUDE_RULES}\n\n${renderView(v)}\n\nReply with ONLY the JSON object.`, { modelTier: tier, signal });
+    return normalizeDecision(raw, v);
+  } };
+}
+function replayPlanner(decisions, label) {
+  let i = 0; return { id: "replay", model: null, label: `Replay of ${label}`, async decide() { return clone(decisions[Math.min(i++, decisions.length - 1)]); } };
+}
+function planner(key) { return key === "claude-quick" ? claudePlanner("quick") : key === "claude-default" ? claudePlanner("default") : PLANNERS[key]; }
+
+// ================= Runner =================
+class Run {
+  constructor(contract, p, tools, opts = {}) {
+    this.runId = (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+    this.c = clone(contract); this.p = p; this.L = new Ledger(contract.asOf);
+    this.cassette = { version: 1, recordedAt: new Date().toISOString(), entries: {} };
+    this.tools = opts.record === false ? tools : recordingTools(tools, this.cassette);
+    this.trace = []; this.history = []; this.answers = {}; this.reviews = []; this.feedback = []; this.rej = 0; this.checkpoints = 0; this.decisions = [];
+    this.usage = { steps: 0, toolCalls: 0, modelCalls: 0 }; this.status = "running"; this.claims = []; this.qd = "pending"; this.pending = null; this.stop = ""; this.overrides = [];
+    this.t("run-started", `${PACK.id} started: ${contract.question}`);
+    if (!PACK.questionTypes.includes(contract.type)) {
+      this.L.addGap("out-of-scope", `Question type “${contract.type}” is outside this agent’s intended use.`);
+      this.status = "completed"; this.qd = "out of scope"; this.stop = "Outside intended use; no sources were queried.";
+      this.t("run-finished", `completed; question out of scope. ${this.stop}`); return;
+    }
+    if (rank(contract.scope) >= rank("program")) { const g = this.L.addGap("not-configured", "No program-level source (sponsor filings, pipeline disclosures) is configured in this runtime."); this.t("gap", `${g.id} [not-configured] ${g.message}`); }
+  }
+  t(kind, msg) { this.trace.push({ seq: this.trace.length + 1, at: new Date().toISOString(), kind, msg }); }
+  view(mustFinish) {
+    const v = { contract: this.c, tools: Object.keys(TOOL_SPECS).filter((t) => this.c.allowedSources.includes(TOOL_SPECS[t].sourceId)), observations: this.L.knowable(),
+      records: this.L.records, gaps: this.L.gaps, contradictions: this.L.contra, history: this.history, answers: this.answers, reviews: this.reviews, feedback: this.feedback, usage: this.usage, mustFinish };
+    v.completion = completion(v); return v;
+  }
+  get done() { return this.status !== "running"; }
+  async step(signal) {
+    if (this.done) return;
+    const b = this.c.budget, exhausted = this.usage.steps >= b.maxSteps || this.usage.toolCalls >= b.maxToolCalls;
+    const v = this.view(exhausted);
+    this.usage.steps++;
+    let d;
+    try { d = await this.p.decide(v, signal); }
+    catch (e) {
+      if (signal && signal.aborted) { this.status = "cancelled"; this.qd = "pending"; this.stop = "Stopped by you."; this.t("run-finished", "cancelled. Stopped by you."); return; }
+      this.status = "failed"; this.qd = "pending"; this.stop = `Planner error: ${plannerError(e)}`; this.t("run-finished", `failed. ${this.stop}`); return;
+    } finally { if (this.p.model) this.usage.modelCalls++; }
+    this.decisions.push(clone(d));
+    this.t("decision", d.kind === "call" ? `${d.reason} → ${d.tool}` : d.kind === "finish" ? `${d.reason} (${d.claims.length} claim(s) proposed)` : d.reason);
+    if (exhausted) {
+      for (const m of v.completion.missing) this.L.addGap("budget-stopped", `Not completed before budget: ${m}.`);
+      return this.finalize("budget-limited", "Investigation budget exhausted.", d.kind === "finish" ? d.claims : []);
+    }
+    if (d.kind === "ask") {
+      const opts = d.request.options.map((x) => { const o = this.L.get(x); const r = o && this.L.records.find((y) => y.recordId === o.recordId);
+        return { value: x, label: o ? `${x}: “${typeof o.value === "string" ? o.value : JSON.stringify(o.value)}”${r && r.publicAt ? ` (posted ${r.publicAt})` : ""}` : x }; });
+      this.pending = { id: `Q${this.reviews.length + 1}`, question: d.request.question, options: opts, resolves: d.request.resolves || null }; this.reviews.push(this.pending);
+      this.checkpoints++; this.t("review-requested", `${this.pending.question} Checkpoint saved.`);
+      this.status = "awaiting-review"; this.qd = "pending"; this.stop = "Waiting for reviewer input."; return;
+    }
+    if (d.kind === "finish") {
+      if (!v.completion.done && this.rej < 2) { this.rej++; const n = `Completion gate rejected finish: still required — ${v.completion.missing.join("; ")}.`; this.feedback.push(n); this.t("completion-gate", n); return; }
+      for (const m of v.completion.missing) this.L.addGap("not-searched", `Required path not completed: ${m}.`);
+      return this.finalize("completed", d.reason, d.claims);
+    }
+    const spec = TOOL_SPECS[d.tool], seq = this.trace.length + 1;
+    if (!spec) { const g = this.L.addGap("invalid-action", `Planner requested unknown tool “${d.tool}”.`); this.feedback.push(`Tool “${d.tool}” does not exist.`); this.t("gap", `${g.id} ${g.message}`); this.history.push({ tool: d.tool, ok: false }); return; }
+    if (!this.c.allowedSources.includes(spec.sourceId)) { const g = this.L.addGap("not-configured", `Source ${spec.label} is not allowed by the contract.`, spec.sourceId); this.feedback.push(`${d.tool} uses a source the contract does not allow.`); this.t("gap", `${g.id} ${g.message}`); this.history.push({ tool: d.tool, ok: false }); return; }
+    this.usage.toolCalls++; this.t("tool-started", `${d.tool} ${JSON.stringify(d.args)}`);
+    const out = await this.tools[d.tool](d.args); let n = 0;
+    if (!out.ok) { const g = this.L.addGap(out.kind === "unavailable" ? "source-unavailable" : "invalid-action", `${spec.label}: ${out.error}`, spec.sourceId); this.t("tool-failed", `${d.tool} failed: ${out.error}`); this.history.push({ tool: d.tool, ok: false }); return; }
+    for (const it of out.items) {
+      const rec = await this.L.addRecord(it.record, seq);
+      for (const ob of it.observations) { const { o, c } = this.L.addObs(rec, ob); n++; if (c && c.observationIds[c.observationIds.length - 1] === o.id) this.t("contradiction", `${c.id}: ${c.field} differs across records (${c.observationIds.join(", ")}).`); }
+    }
+    if (!out.items.length) { const g = this.L.addGap("searched-not-found", `${spec.label} returned no records for ${d.args.nctId}.`, spec.sourceId); this.t("gap", `${g.id} ${g.message}`); }
+    const hidden = this.L.obs.filter((o) => o.afterAsOf).length;
+    this.t("tool-completed", `${d.tool}: ${out.items.length} record(s), ${n} observation(s)${hidden ? `; ${hidden} hidden by as-of` : ""}. Checkpoint saved.`);
+    this.checkpoints++; this.history.push({ tool: d.tool, ok: true });
+  }
+  answer(id, value) {
+    this.answers[id] = value; this.pending = null; this.status = "running";
+    this.t("run-resumed", `Reviewer answered ${id}: ${value}. Resumed from checkpoint ${this.checkpoints} with ${this.L.obs.length} observation(s), same evidence.`);
+  }
+  finalize(status, stop, proposals) {
+    this.claims = proposals.map((c, i) => verify(c, `C${i + 1}`, this.L, this.c, this.answers, this.reviews));
+    this.verifiedSnapshot = this.claims.map((c) => [c.statement, c.disposition]);
+    this.status = status; this.stop = stop;
+    if (this.claims.length) { const k = {}; for (const c of this.claims) k[c.disposition] = (k[c.disposition] || 0) + 1; this.t("claims-verified", Object.entries(k).map(([a, b]) => `${b} ${a}`).join(", ")); }
+    this.qd = disposition(this.claims, status, completion(this.view(false)).done);
+    this.t("run-finished", `${status}; question ${this.qd}. ${stop}`);
+  }
+  override(cid, to, who, role, reason) {
+    const c = this.claims.find((x) => x.id === cid), from = c.disposition;
+    c.override = { previous: c.override ? c.override.previous : from, reviewer: who, role, reason, at: new Date().toISOString() }; c.disposition = to;
+    const before = this.qd; this.qd = disposition(this.claims, this.status, !this.L.gaps.some((g) => g.kind === "not-searched" || g.kind === "budget-stopped"));
+    this.overrides.push({ claimId: cid, from, to, reviewer: who, role, reason, at: c.override.at });
+    this.t("override", `${who} (${role}) changed ${cid} from ${from} to ${to}: ${reason}. Question ${before} → ${this.qd}.`);
+  }
+  coverage() {
+    return Object.entries(TOOL_SPECS).map(([n, s]) => {
+      const calls = this.history.filter((h) => h.tool === n), recs = this.L.records.filter((r) => r.sourceId === s.sourceId);
+      const status = !this.c.allowedSources.includes(s.sourceId) ? "not allowed" : calls.some((h) => h.ok) ? "searched" : calls.length ? "failed" : "not reached";
+      return { tool: n, source: s.label, status, records: recs.length, latest: recs.map((r) => r.publicAt).filter(Boolean).sort().pop() || null };
+    });
+  }
+  audit() {
+    return { harnessVersion: HARNESS_VERSION, runId: this.runId, pack: { id: PACK.id, version: PACK.version, intendedUse: PACK.intendedUse },
+      runtime: { planner: this.p.id, model: this.p.model }, contract: this.c, runStatus: this.status, questionDisposition: this.qd, stopReason: this.stop,
+      records: this.L.records.map(({ payload, ...r }) => r), observations: this.L.obs, contradictions: this.L.contra, gaps: this.L.gaps,
+      claims: this.claims, reviews: this.reviews.map((r) => ({ ...r, answer: this.answers[r.id] || null })), overrides: this.overrides,
+      coverage: this.coverage(), usage: this.usage, decisions: this.decisions, trace: this.trace };
+  }
+}
+function plannerError(e) {
+  const code = e && e.code;
+  if (code === "not_granted") return "Permission to use Claude was declined for this view.";
+  if (code === "rate_limited") return "Claude usage is rate limited right now. Try again later.";
+  if (code === "invalid_json") return "Claude did not return valid JSON for this step.";
+  if (code === "unavailable") return "Claude is not available in this view.";
+  return (e && e.message) || "Unknown error.";
+}
+
+// ================= Question parsing (deterministic) =================
+function parseQuestion(text) {
+  const m = text.toUpperCase().match(/NCT\d{8}/);
+  if (!m) return { error: "Name the trial by its NCT ID, for example NCT99999901." };
+  const stopWords = /\b(stop|stopped|terminat\w*|withdr[ae]w\w*|suspend\w*|halt\w*|fail\w*|end(ed)?\s+early)\b/i;
+  const offWords = /\b(dose|dosing|should (i|we|patients)|treat|prescrib\w*|recommend\w*)\b/i;
+  const type = offWords.test(text) ? "treatment-advice" : stopWords.test(text) ? "why-trial-stopped" : "unsupported";
+  const scope = /\b(program|programme|asset|development|compound|drug|portfolio|pipeline)\b/i.test(text) ? "program" : "trial";
+  const d = text.match(/as of\s+(\d{4}-\d{2}-\d{2})/i);
+  return { type, target: { kind: "trial", id: m[0] }, scope, asOf: d ? d[1] : null };
+}
+
+
+// ================= UI =================
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const STAGES = [["ask", "Ask"], ["contract", "Contract"], ["investigate", "Investigate"], ["report", "Report"], ["replay", "Export and replay"], ["compare", "Compare planners"]];
+let reached = 1, contract = null, run = null, ctl = null, busy = false, lastTrace = 0, DOWNLOADS = null;
+const TAG = { verified: "t-inc", narrowed: "t-nar", unresolved: "t-unc", suppressed: "t-exc" };
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function setReached(n) {
+  reached = n;
+  STAGES.forEach(([id], i) => $(id).classList.toggle("locked", i + 1 > n));
+  $("pipe").innerHTML = STAGES.map(([id, label], i) => `<a href="#${id}" class="${i + 1 < n ? "done" : i + 1 === n ? "current" : ""}"><span>${i + 1 < n ? "✓" : i + 1}</span>${label}</a>`).join("");
+}
+
+// ---- 1 Ask ----
+const PRESETS = [
+  "Why did NCT99999901 stop, and what happened to the program?",
+  "Why was NCT99999903 terminated?",
+  "As of 2023-12-31, why did NCT99999901 stop?",
+  "Why did NCT99999902 end?",
+  "What dose should patients in NCT99999901 receive?",
+];
+$("chips").innerHTML = PRESETS.map((p, i) => `<button type="button" data-p="${i}">${esc(p)}</button>`).join("");
+$("chips").querySelectorAll("button").forEach((b) => b.onclick = () => { $("q").value = PRESETS[+b.dataset.p]; });
+$("b-parse").onclick = () => {
+  const text = $("q").value.trim(), p = parseQuestion(text);
+  if (p.error) { $("parse-msg").textContent = p.error; return; }
+  $("parse-msg").textContent = "";
+  contract = { question: text, type: p.type, target: p.target, scope: p.scope, asOf: p.asOf, allowedSources: ["clinicaltrials.gov", "pubmed"], budget: { maxSteps: 8, maxToolCalls: 4 } };
+  $("k-type").value = p.type; $("k-target").value = `trial ${p.target.id}`; $("k-scope").value = p.scope; $("k-asof").value = p.asOf || "";
+  $("k-budget").value = "4"; $("k-sources").value = "both";
+  $("k-intended").textContent = p.type === "why-trial-stopped" ? `Intended use: ${PACK.intendedUse}` : `This question type (“${p.type}”) is outside the agent’s intended use. The harness will record it as out of scope and query no sources.`;
+  syncContract(); resetRun(); setReached(2); $("contract").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+};
+function syncContract() {
+  if (!contract) return;
+  contract.scope = $("k-scope").value; contract.asOf = $("k-asof").value || null; contract.budget.maxToolCalls = +$("k-budget").value;
+  contract.allowedSources = $("k-sources").value === "both" ? ["clinicaltrials.gov", "pubmed"] : ["clinicaltrials.gov"];
+  $("k-json").textContent = JSON.stringify(contract, null, 2);
+}
+for (const id of ["k-scope", "k-asof", "k-budget", "k-sources"]) $(id).addEventListener("change", () => { syncContract(); if (reached > 2) { resetRun(); setReached(2); } });
+$("b-confirm").onclick = () => { syncContract(); resetRun(); setReached(3); render(); $("investigate").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); };
+
+// ---- 3 Investigate ----
+function resetRun() { if (ctl) ctl.abort(); run = null; lastTrace = 0; busy = false; $("c-planner").disabled = false; $("replay-out").innerHTML = ""; $("cmp-out").innerHTML = ""; $("dl-msg").textContent = ""; render(); }
+function ensureRun() { if (!run) { run = new Run(contract, planner($("c-planner").value), fixtureTools()); lastTrace = 0; $("c-planner").disabled = true; } }
+async function doStep() {
+  if (busy) return; busy = true; ensureRun(); ctl = new AbortController(); $("b-stop").hidden = !run.p.model || !run.p.model.startsWith("claude");
+  render(true); await run.step(ctl.signal); busy = false; $("b-stop").hidden = true; afterStep();
+}
+async function doRun() {
+  if (busy) return; busy = true; ensureRun(); ctl = new AbortController(); $("b-stop").hidden = !run.p.model || !run.p.model.startsWith("claude");
+  while (!run.done) { render(true); await run.step(ctl.signal); render(); if (!run.done) await new Promise((r) => setTimeout(r, reduced() ? 0 : 250)); }
+  busy = false; $("b-stop").hidden = true; afterStep();
+}
+function afterStep() { render(); if (run && run.done && ["completed", "budget-limited"].includes(run.status) && reached < 6) setReached(6); }
+$("b-run").onclick = doRun; $("b-step").onclick = doStep; $("b-reset").onclick = () => { resetRun(); setReached(Math.min(reached, 3)); render(); };
+$("b-stop").onclick = () => ctl && ctl.abort();
+$("c-planner").addEventListener("change", () => { if (!busy) resetRun(); });
+
+function render(thinking) {
+  const r = run;
+  $("b-run").disabled = $("b-step").disabled = !!(busy || (r && r.done));
+  $("hint").textContent = !r ? "Choose a planner, then Run or Step." : thinking && busy ? (r.p.model && r.p.model.startsWith("claude") ? "Claude is deciding the next step…" : "Working…")
+    : r.status === "awaiting-review" ? "Paused for a reviewer. Answer below to resume." : r.done ? (r.status === "failed" || r.status === "cancelled" ? r.stop : "Run finished. Override a claim if you disagree; the report updates.") : `Step ${r.usage.steps} done.`;
+  $("outcome").innerHTML = [
+    ["Run status", r ? r.status : "—"], ["Question", r ? r.qd : "—"], ["Planner", r ? (r.p.model || r.p.id) : "—"],
+    ["Steps / tool calls", r ? `${r.usage.steps} / ${r.usage.toolCalls} of ${r.c.budget.maxToolCalls}` : "—"], ["Model calls", r ? r.usage.modelCalls : "—"], ["Checkpoints", r ? r.checkpoints : "—"],
+  ].map(([k, v]) => `<div class="stat"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
+  if (r && r.status === "awaiting-review" && r.pending) {
+    $("review").innerHTML = `<div class="review" role="region" aria-label="Reviewer input"><p><b>Review gate.</b> ${esc(r.pending.question)}</p><div class="opts">${r.pending.options.map((o, i) => `<button class="btn" data-ans="${i}">${esc(o.label)}</button>`).join("")}</div></div>`;
+    $("review").querySelectorAll("[data-ans]").forEach((b) => b.onclick = () => { run.answer(run.pending.id, run.pending.options[+b.dataset.ans].value); render(); });
+  } else $("review").innerHTML = "";
+  $("trace-empty").hidden = !!(r && r.trace.length);
+  $("trace").innerHTML = r ? r.trace.map((e) => `<li class="${e.seq > lastTrace ? "new" : ""}"><span class="seq">${e.seq}</span><div><span class="kind k-${e.kind}">${e.kind}</span>${esc(e.msg)}</div></li>`).join("") : "";
+  if (r) lastTrace = r.trace.length;
+  renderLedger(r); renderClaims(r); renderReport(r);
+}
+function renderLedger(r) {
+  if (!r || (!r.L.records.length && !r.L.gaps.length)) { $("ledger").innerHTML = `<div class="empty">Records, observations, gaps and contradictions appear as tools run.</div>`; return; }
+  const L = r.L, show = (v) => typeof v === "string" ? v : Array.isArray(v) ? v.join(", ") : (v && v.title) || JSON.stringify(v);
+  $("ledger").innerHTML =
+    (L.records.length ? `<h3>Records</h3><div class="tw"><table><thead><tr><th>ID</th><th>Source</th><th>Public</th><th>SHA-256</th></tr></thead><tbody>${L.records.map((x) => `<tr><td>${x.recordId}</td><td>${esc(x.canonicalId)}</td><td>${esc(x.publicAt || "—")}</td><td class="mono">${x.sha256.slice(0, 10)}…</td></tr>`).join("")}</tbody></table></div>` : "") +
+    (L.obs.length ? `<h3>Observations</h3><div class="tw"><table><thead><tr><th>ID</th><th>Field</th><th>Value</th><th>Scope</th><th></th></tr></thead><tbody>${L.obs.map((o) => `<tr class="${o.afterAsOf ? "late" : ""}"><td>${o.id}</td><td>${o.field}</td><td>${esc(show(o.value))}</td><td>${o.scope}</td><td>${o.afterAsOf ? `<span class="tag t-mut">after as-of</span>` : ""}${L.contra.some((c) => c.observationIds.includes(o.id)) ? ` <span class="tag t-exc">conflict</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : "") +
+    (L.contra.length ? `<h3>Contradictions</h3>${L.contra.map((c) => `<div><span class="tag t-exc">${c.id}</span> ${esc(c.field)}: ${c.observationIds.join(" vs ")}</div>`).join("")}` : "") +
+    (L.gaps.length ? `<h3>Gaps</h3>${L.gaps.map((g) => `<div style="margin-bottom:.25rem"><span class="tag t-unc">${g.id} ${g.kind}</span> ${esc(g.message)}</div>`).join("")}` : "");
+}
+function renderClaims(r) {
+  if (!r || !r.claims.length) { $("claims").innerHTML = `<div class="empty">${r && r.done ? "No claims were proposed." : "Claims appear when the planner finishes. The harness decides each one’s disposition."}</div>`; return; }
+  $("claims").innerHTML = r.claims.map((c) => `<div class="claim ${c.disposition}">
+    <div class="head"><div class="meta">${c.id} · ${esc(c.type)}${c.causal ? ", causal" : ""} · scope ${esc(c.scope)}${c.narrowedTo ? ` → ${c.narrowedTo}` : ""}</div><span class="tag ${TAG[c.disposition]}">${c.disposition}</span></div>
+    <div class="stmt">${esc(c.statement)}</div>
+    <div class="meta">${c.supports.length ? `Cites ${esc(c.supports.join(", "))}` : ""}${c.gapIds && c.gapIds.length ? ` Cites gap ${esc(c.gapIds.join(", "))}` : ""}${c.assert ? ` · asserts ${esc(JSON.stringify(c.assert.equals))}` : ""}</div>
+    <ul class="checks">${c.checks.map((k) => `<li><span class="${k.s === "pass" ? "ok" : k.s === "fail" ? "bad" : "rev"}" aria-label="${k.s}">${k.s === "pass" ? "✓" : k.s === "fail" ? "✕" : "?"}</span><span><b>${k.c}:</b> ${esc(k.d)}</span></li>`).join("")}</ul>
+    <div class="ovr">${c.override ? `<div class="note">Overridden by ${esc(c.override.reviewer)} (${esc(c.override.role)}): ${esc(c.override.reason)}. Original: ${c.override.previous}.</div>` : ""}
+      <button class="linkbtn" data-ovr="${c.id}">Override as reviewer</button><div data-form="${c.id}"></div></div>
+  </div>`).join("");
+  $("claims").querySelectorAll("[data-ovr]").forEach((b) => b.onclick = () => {
+    const host = $("claims").querySelector(`[data-form="${b.dataset.ovr}"]`);
+    host.innerHTML = `<form><select aria-label="New disposition"><option>verified</option><option>narrowed</option><option>unresolved</option><option>suppressed</option></select><input aria-label="Reviewer" value="A. Reviewer"><input aria-label="Role" value="Clinical scientist"><input aria-label="Reason" placeholder="Reason (required)"><button class="btn" type="submit">Apply</button></form>`;
+    host.querySelector("form").onsubmit = (e) => { e.preventDefault(); const [s, who, role, why] = e.target.elements;
+      if (!why.value.trim() || !who.value.trim() || !role.value.trim()) { why.focus(); why.placeholder = "Reviewer, role and reason are required"; return; }
+      run.override(b.dataset.ovr, s.value, who.value.trim(), role.value.trim(), why.value.trim()); render(); };
+  });
+}
+
+// ---- 4 Report ----
+const PLAIN = {
+  "contract scope": "goes beyond the scope you set for this investigation",
+  "citations": "cites evidence that does not exist",
+  "entity": "cites evidence about a different entity",
+  "as-of": "relies on information published after the as-of date",
+  "evidence scope": "draws a program-level conclusion from trial-level evidence",
+  "causal support": "states a cause without direct evidence for it",
+  "pack rule: stop reason": "states a cause without citing the registry’s stopping reason",
+  "assertion": "does not match the value in the source record",
+  "gap-backed": "says something is unknown without a recorded gap",
+};
+const ANSWER = {
+  "answered": "The question is answered from the sources searched.",
+  "partially answered": "Part of the question is answered; open questions remain.",
+  "insufficient evidence": "The sources searched do not support an answer.",
+  "out of scope": "This question is outside what this agent is built to answer, so no sources were queried.",
+  "pending": "The investigation has not finished.",
+};
+function renderReport(r) {
+  if (!r || !r.done || r.status === "failed" || r.status === "cancelled") { $("report-body").innerHTML = `<p class="empty">The report appears when a run completes.</p>`; return; }
+  const by = (d) => r.claims.filter((c) => c.disposition === d), cov = r.coverage();
+  const reasonFor = (c) => { const f = c.checks.find((k) => k.s === "fail" && k.crit); return f ? (PLAIN[f.c] || f.d) : ""; };
+  const reviewFor = (c) => c.checks.filter((k) => k.s === "review").map((k) => k.c === "contradiction" ? "source records disagree" : k.c === "statement" ? "the wording needs a reviewer to confirm it matches the source" : k.d).join("; ");
+  const ovr = (c) => c.override ? ` <span class="src">(reviewer override by ${esc(c.override.reviewer)}, ${esc(c.override.role)}: ${esc(c.override.reason)})</span>` : "";
+  const facts = r.claims.filter((c) => (c.disposition === "verified" || c.disposition === "narrowed") && c.type !== "unknown");
+  const unknowns = r.claims.filter((c) => c.type === "unknown" && c.disposition !== "suppressed");
+  const openGaps = r.L.gaps.filter((g) => g.kind !== "not-configured" || !unknowns.length);
+  $("report-body").innerHTML = `
+    <div class="q">${esc(r.c.question)}</div>
+    <div class="answer">${esc(ANSWER[r.qd] || r.qd)}${r.status === "budget-limited" ? " The investigation stopped at its budget." : ""}</div>
+    ${facts.length ? `<h3>What the records show</h3><ul>${facts.map((c) => `<li>${esc(c.statement)}${c.disposition === "narrowed" ? " <span class=\"src\">(supported at trial level only)</span>" : ""}${ovr(c)}</li>`).join("")}</ul>` : ""}
+    ${by("unresolved").length ? `<h3>Needs your review</h3><ul>${by("unresolved").map((c) => `<li>${esc(c.statement)} <span class="src">— ${esc(reviewFor(c))}</span>${ovr(c)}</li>`).join("")}</ul>` : ""}
+    ${unknowns.length || openGaps.length ? `<h3>Open questions</h3><ul>${unknowns.map((c) => `<li>${esc(c.statement)}</li>`).join("")}${openGaps.map((g) => `<li>${esc(g.message)}</li>`).join("")}</ul>` : ""}
+    ${by("suppressed").length ? `<h3>Removed from the answer</h3><ul>${by("suppressed").map((c) => `<li><s>${esc(c.statement)}</s> <span class="src">— ${esc(reasonFor(c))}</span>${ovr(c)}</li>`).join("")}</ul>` : ""}
+    <h3>Sources</h3><ul>${cov.map((c) => `<li>${esc(c.source)}: ${c.status}${c.records ? `, ${c.records} record(s)${c.latest ? `, latest posted ${esc(c.latest)}` : ""}` : ""}</li>`).join("")}${r.c.asOf ? `<li>Evidence limited to what was public by ${esc(r.c.asOf)}.</li>` : ""}</ul>
+    <p class="src">${esc(PACK.intendedUse)}<br>Run ${esc(r.runId)} · planner ${esc(r.p.model || r.p.id)} · harness ${HARNESS_VERSION} · ${esc(new Date().toISOString().slice(0, 10))}</p>`;
+}
+
+// ---- 5 Export and replay ----
+async function save(filename, obj) {
+  const data = JSON.stringify(obj, null, 2);
+  if (!DOWNLOADS) { $("dl-msg").textContent = "Downloads are not available in this view; the JSON is shown below."; $("replay-out").insertAdjacentHTML("afterbegin", `<details open><summary>${esc(filename)}</summary><pre>${esc(data)}</pre></details>`); return; }
+  try { await DOWNLOADS.save({ filename, data: new Blob([data], { type: "application/json" }) }); $("dl-msg").textContent = `Saved ${filename}.`; }
+  catch (e) { $("dl-msg").textContent = e && e.code === "declined" ? "Download declined." : "The file could not be saved here."; }
+}
+$("b-dl-audit").onclick = () => run && save(`audit-${run.c.target.id}-${run.runId.slice(0, 8)}.json`, run.audit());
+$("b-dl-cassette").onclick = () => run && save(`cassette-${run.c.target.id}-${run.runId.slice(0, 8)}.json`, { ...run.cassette, decisions: run.decisions, answers: run.answers });
+$("b-replay").onclick = async () => {
+  if (!run) return;
+  const rp = new Run(contract, replayPlanner(run.decisions, run.p.model || run.p.id), cassetteTools(run.cassette), { record: false });
+  rp.c = clone(run.c); rp.L.asOf = run.c.asOf;
+  for (let i = 0; i < 20 && !rp.done; i++) {
+    await rp.step();
+    if (rp.status === "awaiting-review") { const orig = run.reviews[rp.reviews.length - 1]; rp.answer(rp.pending.id, orig ? run.answers[orig.id] : rp.pending.options[0].value); }
+  }
+  const sameRecords = canon(rp.L.records.map((x) => x.sha256)) === canon(run.L.records.map((x) => x.sha256));
+  const sameClaims = canon(rp.verifiedSnapshot || []) === canon(run.verifiedSnapshot || []);
+  $("replay-out").innerHTML = `<div class="match ${sameRecords && sameClaims ? "ok-bg" : "bad-bg"}">
+    <b>${sameRecords && sameClaims ? "Replay matches the original run." : "Replay differs from the original run."}</b>
+    Records: ${rp.L.records.length} (hashes ${sameRecords ? "identical" : "differ"}). Claim dispositions before reviewer overrides: ${sameClaims ? "identical" : "differ"}.
+    Source calls made during replay: 0 (all from the cassette). Model calls: 0 (recorded decisions re-applied, then re-verified).</div>`;
+};
+
+// ---- 6 Compare ----
+async function freeze(c) {
+  const cassette = { version: 1, recordedAt: new Date().toISOString(), entries: {} }, tools = recordingTools(fixtureTools(), cassette), args = { nctId: c.target.id };
+  for (const t of Object.keys(TOOL_SPECS)) if (c.allowedSources.includes(TOOL_SPECS[t].sourceId)) await tools[t](args);
+  return cassette;
+}
+$("b-compare").onclick = async () => {
+  if (!run || busy) return; busy = true; $("b-compare").disabled = true;
+  const keys = ["det", "over", "caut", ...($("cmp-claude").checked ? ["claude-quick"] : [])];
+  const snap = await freeze(run.c), results = [];
+  for (const k of keys) {
+    $("cmp-msg").textContent = `Running ${planner(k).label}…`;
+    const rr = new Run(run.c, planner(k), cassetteTools(snap), { record: false });
+    for (let i = 0; i < 20 && !rr.done; i++) {
+      await rr.step();
+      if (rr.status === "awaiting-review") {
+        const prior = run.reviews.find((x) => x.resolves && x.resolves === rr.pending.resolves && run.answers[x.id]);
+        const val = prior && run.answers[prior.id];
+        if (val && rr.pending.options.some((o) => o.value === val)) rr.answer(rr.pending.id, val); else break;
+      }
+    }
+    results.push(rr);
+  }
+  $("cmp-msg").textContent = ""; busy = false; $("b-compare").disabled = false;
+  const count = (r, d) => r.claims.filter((c) => c.disposition === d).length;
+  $("cmp-out").innerHTML = `<div class="tw" style="margin-top:.8rem"><table class="cmp"><thead><tr><th>Planner</th><th>Run</th><th>Question</th><th>Tool calls</th><th>Model calls</th><th>Verified</th><th>Narrowed</th><th>Unresolved</th><th>Suppressed</th></tr></thead><tbody>${results.map((r) => `<tr><td>${esc(r.p.label)}</td><td>${esc(r.status)}${r.status === "failed" ? `<div class="err">${esc(r.stop)}</div>` : ""}</td><td>${esc(r.qd)}</td><td>${r.usage.toolCalls}</td><td>${r.usage.modelCalls}</td><td>${count(r, "verified")}</td><td>${count(r, "narrowed")}</td><td>${count(r, "unresolved")}</td><td>${count(r, "suppressed")}</td></tr>`).join("")}</tbody></table></div>
+    ${results.map((r) => `<h3>${esc(r.p.label)}</h3>${r.claims.length ? `<div class="tw"><table class="cmp"><tbody>${r.claims.map((c) => `<tr><td><span class="tag ${TAG[c.disposition]}">${c.disposition}</span></td><td class="stmt">${esc(c.statement)}</td><td class="hint">${esc(c.checks.filter((k) => k.s !== "pass").map((k) => k.c).join(", ") || "all checks passed")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="hint">No claims${r.status === "awaiting-review" ? " (waiting for a reviewer answer not given in your run)" : ""}.</p>`}`).join("")}`;
+};
+
+// ---- Tabs ----
+for (const [tab, view] of [["tab-run", "view-run"], ["tab-app", "view-app"]]) $(tab).onclick = () => {
+  for (const [t, v] of [["tab-run", "view-run"], ["tab-app", "view-app"]]) { $(t).setAttribute("aria-selected", t === tab); $(v).hidden = v !== view; }
+};
+
+// ---- Capabilities ----
+function setClaude(available) {
+  for (const o of $("c-planner").options) if (o.value.startsWith("claude")) o.disabled = !available;
+  $("cmp-claude").disabled = !available;
+  $("claude-note").textContent = available ? "Claude planners run live on your Claude account; the first call asks for permission. Each step is one call." : "Live Claude planning is not available in this view. Scripted and deterministic planners still run.";
+}
+setClaude(false);
+(async () => {
+  if (!window.claude || !window.claude.use) return;
+  try { SAMPLE = await window.claude.use("sample"); } catch { SAMPLE = null; }
+  try { DOWNLOADS = await window.claude.use("downloads"); } catch { DOWNLOADS = null; }
+  setClaude(!!SAMPLE);
+})();
+setReached(1); render();
+
+// ================= Applicability =================
+const VOCAB = [
+  { id: "C:NSCLC", label: "Non-small cell lung cancer", d: "condition", syn: ["NSCLC", "non small cell lung carcinoma"], parents: ["C:LUNG"] },
+  { id: "C:SCLC", label: "Small cell lung cancer", d: "condition", syn: ["SCLC"], parents: ["C:LUNG"] },
+  { id: "C:LUNG", label: "Lung cancer", d: "condition", syn: ["lung carcinoma"] },
+  { id: "I:PD1", label: "PD-1 inhibitor", d: "intervention", syn: ["anti-PD-1"] },
+  { id: "I:PEMBRO", label: "Pembrolizumab", d: "intervention", syn: ["MK-3475"], parents: ["I:PD1"] },
+  { id: "I:NIVO", label: "Nivolumab", d: "intervention", syn: [], parents: ["I:PD1"] },
+  { id: "I:CEMI", label: "Cemiplimab", d: "intervention", syn: [], parents: ["I:PD1"] },
+  { id: "I:DOCE", label: "Docetaxel", d: "intervention", syn: [] },
+  { id: "E:ORR", label: "Objective response rate", d: "endpoint", syn: ["ORR", "overall response rate"] },
+  { id: "E:PFS", label: "Progression-free survival", d: "endpoint", syn: ["PFS"] },
+];
+const norm = (s) => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const resolve = (t, d) => VOCAB.filter((c) => c.d === d && [c.label, ...c.syn].some((x) => norm(x) === norm(t)));
+const ancestors = (id, s = new Set()) => { for (const p of (VOCAB.find((c) => c.id === id) || {}).parents || []) if (!s.has(p)) { s.add(p); ancestors(p, s); } return s; };
+function relate(p, o, d) {
+  if (norm(p) === norm(o)) return { rel: "same-concept", map: "exact-text" };
+  const a = resolve(p, d), b = resolve(o, d); if (a.length !== 1 || b.length !== 1) return { rel: "unknown", map: null };
+  if (a[0].id === b[0].id) return { rel: "same-concept", map: a[0].id };
+  if (ancestors(b[0].id).has(a[0].id)) return { rel: "narrower", map: `${b[0].id} ⊂ ${a[0].id}` };
+  if (ancestors(a[0].id).has(b[0].id)) return { rel: "broader", map: `${a[0].id} ⊂ ${b[0].id}` };
+  return { rel: "different", map: null };
+}
+const PROPOSED = { condition: "NSCLC", intervention: "PD-1 inhibitor", endpoint: "ORR" };
+const CANDS = [
+  { id: "NCT99999010", condition: ["NSCLC"], intervention: ["Pembrolizumab"], endpoint: ["Objective response rate"] },
+  { id: "NCT99999011", condition: ["Non-small Cell Lung Cancer"], intervention: ["Nivolumab", "Docetaxel"], endpoint: ["ORR"] },
+  { id: "NCT99999012", condition: ["Non-small cell lung cancer"], intervention: ["Cemiplimab"], endpoint: ["Overall response rate"] },
+  { id: "NCT99999013", condition: ["NSCLC"], intervention: ["Docetaxel"], endpoint: ["ORR"] },
+  { id: "NCT99999014", condition: ["Small cell lung cancer"], intervention: ["Pembrolizumab"], endpoint: ["ORR"] },
+  { id: "NCT99999015", condition: ["NSCLC"], intervention: ["Pembrolizumab"], endpoint: ["Progression-free survival"] },
+  { id: "NCT99999016", condition: ["NSCLC"], intervention: ["ABC-123"], endpoint: ["ORR"] },
+  { id: "NCT99999017", condition: ["Lung cancer"], intervention: ["Nivolumab"], endpoint: ["ORR"] },
+];
+let mode = "exact", overrides = {}, lastDiff = null;
+function dim(name, proposed, observed) {
+  if (mode === "exact") {
+    const hit = observed.some((o) => norm(o) === norm(proposed));
+    return hit ? { name, status: "match", reason: `Exact text match on “${proposed}”.` }
+      : { name, status: "uncertain", reason: `No exact text match for “${proposed}”; synonyms and classes are not inferred.`, missing: `Decide by hand whether ${observed.map((o) => `“${o}”`).join(", ")} counts as “${proposed}”.` };
+  }
+  const rels = observed.map((o) => ({ o, ...relate(proposed, o, name) }));
+  const ok = rels.find((r) => r.rel === "same-concept" || r.rel === "narrower");
+  if (ok) return { name, status: "match", reason: `“${ok.o}” is ${ok.rel === "narrower" ? "a narrower concept within" : "the same concept as"} “${proposed}” (${ok.map}).` };
+  if (rels.every((r) => r.rel === "different")) return { name, status: "mismatch", reason: `${observed.map((o) => `“${o}”`).join(", ")} does not map to “${proposed}”.` };
+  const unk = rels.filter((r) => r.rel === "unknown").map((r) => r.o);
+  return { name, status: "uncertain", reason: unk.length ? `Not in vocabulary: ${unk.join(", ")}.` : `Only a broader concept is reported.`,
+    missing: unk.length ? `Map “${unk.join("”, “")}” to an ${name} concept or confirm it differs.` : `Decide whether a broader ${name} is acceptable precedent.` };
+}
+function assess(c) {
+  const dims = ["condition", "intervention", "endpoint"].map((n) => dim(n, PROPOSED[n], c[n]));
+  const mis = dims.find((d) => d.status === "mismatch"), unc = dims.find((d) => d.status === "uncertain");
+  const decision = mis ? "exclude" : unc ? "uncertain" : "include";
+  return { c, dims, decision, decisive: (mis || unc || {}).name || null, missing: dims.filter((d) => d.missing).map((d) => d.missing) };
+}
+function rollupA(list) { const r = { include: 0, exclude: 0, uncertain: 0, by: {} }; for (const a of list) { r[a.final]++; if (a.final !== "include" && a.decisive && !a.ovr) { const k = `${a.final} on ${a.decisive}`; r.by[k] = (r.by[k] || 0) + 1; } } return r; }
+function decisions() { return CANDS.map((c) => { const a = assess(c); const o = overrides[`${mode}:${c.id}`]; return { ...a, final: o ? o.decision : a.decision, ovr: o }; }); }
+const DTAG = { include: "t-inc", exclude: "t-exc", uncertain: "t-unc" };
+function renderApp() {
+  $("m-exact").setAttribute("aria-pressed", mode === "exact"); $("m-term").setAttribute("aria-pressed", mode === "term");
+  const list = decisions(), r = rollupA(list);
+  $("a-bar").innerHTML = `<span class="i" style="flex:${r.include}">${r.include || ""}</span><span class="e" style="flex:${r.exclude}">${r.exclude || ""}</span><span class="u" style="flex:${r.uncertain}">${r.uncertain || ""}</span>`;
+  $("a-legend").innerHTML = `<span><i style="background:var(--inc)"></i>${r.include} included</span><span><i style="background:var(--exc)"></i>${r.exclude} excluded</span><span><i style="background:var(--unc)"></i>${r.uncertain} uncertain</span>`;
+  $("a-reasons").textContent = Object.keys(r.by).length ? `By decisive criterion: ${Object.entries(r.by).map(([k, v]) => `${v} ${k}`).join("; ")}.` : "";
+  $("a-diff").hidden = !lastDiff; if (lastDiff) $("a-diff").innerHTML = lastDiff;
+  $("a-rows").innerHTML = list.map((a) => `<tr class="cand">
+    <td class="mono">${a.c.id}</td>
+    <td class="dim"><div>${esc(a.c.condition.join(", "))}</div><div>${esc(a.c.intervention.join(", "))}</div><div>${esc(a.c.endpoint.join(", "))}</div></td>
+    <td><span class="tag ${DTAG[a.final]}">${a.final}</span>${a.ovr ? `<div class="hint">was ${a.decision}</div>` : ""}</td>
+    <td class="dim">${a.decisive ? `<b>${a.decisive}</b>` : "All dimensions match"}${a.dims.map((d) => `<div><span class="${d.status === "match" ? "ok" : d.status === "mismatch" ? "bad" : "rev"}">${d.status === "match" ? "✓" : d.status === "mismatch" ? "✕" : "?"}</span> ${esc(d.reason)}</div>`).join("")}</td>
+    <td class="dim">${a.missing.length ? esc(a.missing.join(" ")) : "—"}</td>
+    <td>${a.ovr ? `<div class="hint">${esc(a.ovr.reason)}</div><button class="linkbtn" data-undo="${a.c.id}">Undo</button>` : `<select aria-label="Override ${a.c.id}" data-o="${a.c.id}"><option value="">Override…</option>${["include", "exclude", "uncertain"].filter((x) => x !== a.decision).map((x) => `<option>${x}</option>`).join("")}</select>`}</td>
+  </tr>`).join("");
+  $("a-rows").querySelectorAll("[data-o]").forEach((s) => s.onchange = () => {
+    const cell = s.parentElement, id = s.dataset.o, to = s.value; if (!to) return;
+    cell.innerHTML = `<form class="ovr"><input aria-label="Reason" placeholder="Reason (required)" value="${id === "NCT99999016" ? "ABC-123 is an anti-PD-1 antibody (sponsor disclosure)" : ""}"><button class="btn" type="submit">Mark ${esc(to)}</button> <button class="linkbtn" type="button">Cancel</button></form>`;
+    cell.querySelector("button[type=button]").onclick = () => renderApp();
+    cell.querySelector("form").onsubmit = (e) => { e.preventDefault(); const reason = e.target.elements[0].value.trim(); if (!reason) { e.target.elements[0].focus(); return; }
+      const before = rollupA(decisions()); overrides[`${mode}:${id}`] = { decision: to, reason }; const after = rollupA(decisions());
+      lastDiff = `Reviewer override on ${id}: included ${before.include} → ${after.include}, excluded ${before.exclude} → ${after.exclude}, uncertain ${before.uncertain} → ${after.uncertain}. Only this candidate’s contribution changed; precedent aggregates recompute from it.`;
+      renderApp(); };
+  });
+  $("a-rows").querySelectorAll("[data-undo]").forEach((b) => b.onclick = () => { delete overrides[`${mode}:${b.dataset.undo}`]; lastDiff = null; renderApp(); });
+}
+$("m-exact").onclick = () => { mode = "exact"; lastDiff = null; renderApp(); };
+$("m-term").onclick = () => { mode = "term"; lastDiff = null; renderApp(); };
+
+
+
+renderApp();
+</script>
+</body>
+</html>
