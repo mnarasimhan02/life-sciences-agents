@@ -1,9 +1,9 @@
 {
   "suite": "endpoint-reporting-archive-comparison-v1",
-  "runAt": "2026-12-02T01:03:08.598Z",
+  "runAt": "2026-12-02T01:30:04.312Z",
   "clinicalValidation": false,
   "gradingRevision": 2,
-  "evaluatedSourceSha256": "36034c218716ee367b29a4628a3b7de5cfaeb95663e80809614c14a05cf2e1f5",
+  "evaluatedSourceSha256": "ade707f089d9995474e26f186202f633d82933c0c862ba14c0d84d2a7ea702e1",
   "gradingNote": "Citation support for an observation is scored separately from finding the earliest available version; under-scoped abstention is distinct from overclaiming.",
   "model": "gpt-5.4",
   "fairness": "All systems have the same two selected snapshots and frozen archive. Plain diff inspects only those two snapshots. Single call receives the full small archive in context. Tool agent starts with the same selected snapshots and may retrieve the same records. Its tools compute literal wording observations; this evaluates the whole workflow, not isolated model intelligence. No monotonicity assumption. Counts are observations; no superiority or clinical validity is established.",

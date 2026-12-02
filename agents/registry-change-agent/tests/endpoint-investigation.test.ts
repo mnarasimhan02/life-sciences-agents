@@ -9,6 +9,7 @@ import {
 import { ID, payload, current } from "../evals/fixtures.ts";
 import {
   investigateEndpoint,
+  wordingPosition,
   EndpointSession,
   boundedEndpointSearch,
 } from "../src/endpoint-investigation.ts";
@@ -150,4 +151,11 @@ test("genuine KEYNOTE archive cannot prove first appearance across missing recor
       .find((o) => o.version === 47)
       ?.excerpt?.includes("Month 6"),
   );
+});
+
+test("Month 6 is not confused with Month 60 or Month 6.5", () => {
+  assert.equal(wordingPosition("PFS at Month 60", "Month 6"), -1);
+  assert.equal(wordingPosition("PFS at Month 6.5", "Month 6"), -1);
+  assert.ok(wordingPosition("PFS at Month 6.", "Month 6") >= 0);
+  assert.ok(wordingPosition("Hb <9; no prior treatment", "<9") >= 0);
 });

@@ -35,6 +35,20 @@ export type SupportingLink = {
   retrievedAt: string;
   reviewed: false;
 };
+export function wordingPosition(text: string, term: string): number {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const left = /[\p{L}\p{N}_]/u.test(term[0] ?? "")
+    ? "(?<![\\p{L}\\p{N}_])"
+    : "";
+  const right = /[\p{L}\p{N}_]/u.test(term.at(-1) ?? "")
+    ? "(?![\\p{L}\\p{N}_])"
+    : "";
+  const decimal = /\d$/.test(term) ? "(?!\\.\\d)" : "";
+  return (
+    text.match(new RegExp(`${left}${escaped}${decimal}${right}`, "iu"))
+      ?.index ?? -1
+  );
+}
 export function endpointEvidenceView(source: Source) {
   const root = record(source.payload);
   const raw = record(root.study ?? root);
@@ -144,7 +158,7 @@ export class EndpointSession {
           : JSON.stringify(primary.value);
       const needle = this.request.term.toLowerCase();
       const position = primary.present
-        ? text.toLowerCase().indexOf(needle)
+        ? wordingPosition(text, this.request.term)
         : -1;
       const root = record(source.payload);
       const raw = record(root.study ?? root);
@@ -165,7 +179,9 @@ export class EndpointSession {
           text.trim().length > 0,
         registeredMatch: position >= 0,
         resultsMatch:
-          results === null ? null : results.toLowerCase().includes(needle),
+          results === null
+            ? null
+            : wordingPosition(results, this.request.term) >= 0,
         excerpt:
           position < 0
             ? null
@@ -284,7 +300,7 @@ export class EndpointSession {
       );
     if (observations.some((o) => o.resultsMatch === null))
       gaps.push(
-        "Posted results content was not available in every inspected representation. Registered outcome text does not establish the originally planned protocol measure.",
+        "Posted results were not separately parsed and verified in every inspected representation. Registered outcome text does not establish the originally planned protocol measure.",
       );
     gaps.push(
       "No protocol amendment, reason for change, semantic equivalence, or suitability as a protocol precedent has been established.",
