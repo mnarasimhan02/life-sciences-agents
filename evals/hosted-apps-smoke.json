@@ -1,6 +1,6 @@
 {
   "suite": "portfolio-hosted-engineering-smoke-v1",
-  "checkedAt": "2026-12-02T00:22:32.571451+00:00",
+  "checkedAt": "2026-12-02T00:25:08.749424+00:00",
   "clinicalValidation": false,
   "limitations": "Single live workflow per app, not clinical validation or an availability guarantee. Protocol review found no included comparators. Registry uses real previously captured history and the labelled deterministic runtime; it does not establish autonomous history acquisition. Source availability may change.",
   "apps": {
@@ -140,12 +140,231 @@
         "modelAvailable": false
       },
       "goal": "Review registry changes for NCT02142738",
-      "status": "limited",
-      "runId": "772e8d3d-2bb3-4a1b-b33e-f84d83cf29cf",
+      "status": "complete",
+      "runId": "4045b42c-8257-4d8e-a655-f9d1f4fecefa",
       "runtime": "deterministic",
-      "comparison": null,
+      "comparison": {
+        "beforeId": "NCT02142738-historical-0",
+        "afterId": "NCT02142738-historical-48",
+        "fieldsChecked": 14,
+        "unchanged": 3,
+        "unreported": [
+          "Stated stopping reason",
+          "Maximum age"
+        ],
+        "differences": [
+          {
+            "id": "change-1",
+            "label": "Study status",
+            "topic": "Study status",
+            "status": "changed",
+            "before": {
+              "passage": "Not yet recruiting",
+              "present": true,
+              "value": "NOT_YET_RECRUITING",
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Study Status > Overall Status"
+            },
+            "after": {
+              "passage": "Completed",
+              "present": true,
+              "value": "COMPLETED",
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Study Status > Overall Status"
+            },
+            "nextStep": "Review the recorded status change and any stated explanation."
+          },
+          {
+            "id": "change-2",
+            "label": "Number of participants",
+            "topic": "Enrollment",
+            "status": "changed",
+            "before": {
+              "passage": "300 [Estimated]",
+              "present": true,
+              "value": 300,
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Study Design > Enrollment"
+            },
+            "after": {
+              "passage": "305 [Actual]",
+              "present": true,
+              "value": 305,
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Study Design > Enrollment"
+            },
+            "nextStep": "Check the enrollment rationale and whether a statistical review is needed."
+          },
+          {
+            "id": "change-3",
+            "label": "Planned or actual enrollment",
+            "topic": "Enrollment",
+            "status": "changed",
+            "before": {
+              "passage": "300 [Estimated]",
+              "present": true,
+              "value": "ESTIMATED",
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Study Design > Enrollment"
+            },
+            "after": {
+              "passage": "305 [Actual]",
+              "present": true,
+              "value": "ACTUAL",
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Study Design > Enrollment"
+            },
+            "nextStep": "Check whether the count now represents actual rather than planned enrollment."
+          },
+          {
+            "id": "change-4",
+            "label": "Who could join the study",
+            "topic": "Eligibility",
+            "status": "changed",
+            "before": {
+              "passage": "Inclusion Criteria:\n\nHistological or cytological diagnosis of stage IV, epidermal growth factor receptor (EGFR) wild type (wt) and echinoderm microtubule-associated protein-like 4/anaplastic lymphoma kinase (EML4/ALK) fusion negative NSCLC and received no prior systemic chemotherapy treatment for their metastatic NSCLC\nAt least one radiographically measurable lesion per RECIST 1.1\nLife expectancy of at least 3 months\nPerformance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status\nAdequate organ function\nNo history of prior malignancy, with the exception of basal cell carcinoma of the skin, superficial bladder cancer, sqaumous cell carcinoma of the skin, or in situ cervical cancer, or has undergone potentially curative therapy with no evidence of that disease recurrence for 5 years since initiation of that therapy\nProvided newly obtained formalin fixed tumor tissue from a biopsy of a tumor AFTER the diagnosis of metastatic disease has been made AND from a site not previously irradiated\nPD-L1 strong expressing tumor as determined by immunohistochemistry (IHC) at a central laboratory\nFemale participants must have a negative pregancy test at screening if of childbearing potential or be of non-childbearing potential\nFemale participants of childbearing potential and male partners with female partners of childbearing potential must agree to use 2 adequate barrier methods of contraception during the study and for 120 days after last dose of study drug and up to 180 days after last dose of chemotherapy\n\nExclusion Criteria:\n\nEGFR sensitizing mutation and/or an EML4/ALK translocation\nCurrently participating or has participated in a study of an investigational agent or using an investigational device within 30 days of first dose of study drug\nTumor specimen is not evaluable for PD-L1 expression by the central laboratory\nReceiving systemic steroid therapy <= 3 days prior to first dose of study drug or receiving any other form of immunosuppressive medication\nExpected to require any other form of systemic or localized antineoplastic therapy during the study\nReceived prior systemic cytotoxic chemotherapy, biological therapy, major surgery within 3 weeks of first dose of study drug; received radiation therapy of > 30 gray (Gy) within 6 months of first dose of study drug; received palliative radiotherapy of 30 Gy or less within 7 days of first dose of study drug\nReceived prior therapy with an anti-Programmed cell death protein 1 (anti-PD-1), anti-PD-L1, anti-Programmed cell death-ligand 2 (anti-PD-L2), anti-CD137 (4-1BB ligand, a member of the Tumor Necrosis Factor Receptor [TNFR] family), or anti-Cytotoxic T-lymphocyte-associated antigen-4 (anti-CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\nKnown symptomatic central nervous system (CNS) metastases and/or carcinomatous meningitis\nActive autoimmune disease, or a syndrome that requires systemic steroids or immunosuppressive agents\nAllogenic tissue/solid organ transplant\nHistory of pneumonitis that has required oral or IV steroids\nReceived or will receive a live vaccine within 30 days prior to first dose of study drug\nActive infection requiring IV systemic therapy\nKnown history of human immunodeficiency virus (HIV)\nKnown active Hepatitis B or C\nKnown psychiatric or substance abuse disorders that would interfere with cooperation with the requirements of the study\nPregnant or breastfeeding, or expecting to conceive or father children during the study and through 120 days after last dose of study drug\nImmediate family member who is investigational site or sponsor staff directly involved with this study",
+              "present": true,
+              "value": "Inclusion Criteria:\n\nHistological or cytological diagnosis of stage IV, epidermal growth factor receptor (EGFR) wild type (wt) and echinoderm microtubule-associated protein-like 4/anaplastic lymphoma kinase (EML4/ALK) fusion negative NSCLC and received no prior systemic chemotherapy treatment for their metastatic NSCLC\nAt least one radiographically measurable lesion per RECIST 1.1\nLife expectancy of at least 3 months\nPerformance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status\nAdequate organ function\nNo history of prior malignancy, with the exception of basal cell carcinoma of the skin, superficial bladder cancer, sqaumous cell carcinoma of the skin, or in situ cervical cancer, or has undergone potentially curative therapy with no evidence of that disease recurrence for 5 years since initiation of that therapy\nProvided newly obtained formalin fixed tumor tissue from a biopsy of a tumor AFTER the diagnosis of metastatic disease has been made AND from a site not previously irradiated\nPD-L1 strong expressing tumor as determined by immunohistochemistry (IHC) at a central laboratory\nFemale participants must have a negative pregancy test at screening if of childbearing potential or be of non-childbearing potential\nFemale participants of childbearing potential and male partners with female partners of childbearing potential must agree to use 2 adequate barrier methods of contraception during the study and for 120 days after last dose of study drug and up to 180 days after last dose of chemotherapy\n\nExclusion Criteria:\n\nEGFR sensitizing mutation and/or an EML4/ALK translocation\nCurrently participating or has participated in a study of an investigational agent or using an investigational device within 30 days of first dose of study drug\nTumor specimen is not evaluable for PD-L1 expression by the central laboratory\nReceiving systemic steroid therapy <= 3 days prior to first dose of study drug or receiving any other form of immunosuppressive medication\nExpected to require any other form of systemic or localized antineoplastic therapy during the study\nReceived prior systemic cytotoxic chemotherapy, biological therapy, major surgery within 3 weeks of first dose of study drug; received radiation therapy of > 30 gray (Gy) within 6 months of first dose of study drug; received palliative radiotherapy of 30 Gy or less within 7 days of first dose of study drug\nReceived prior therapy with an anti-Programmed cell death protein 1 (anti-PD-1), anti-PD-L1, anti-Programmed cell death-ligand 2 (anti-PD-L2), anti-CD137 (4-1BB ligand, a member of the Tumor Necrosis Factor Receptor [TNFR] family), or anti-Cytotoxic T-lymphocyte-associated antigen-4 (anti-CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\nKnown symptomatic central nervous system (CNS) metastases and/or carcinomatous meningitis\nActive autoimmune disease, or a syndrome that requires systemic steroids or immunosuppressive agents\nAllogenic tissue/solid organ transplant\nHistory of pneumonitis that has required oral or IV steroids\nReceived or will receive a live vaccine within 30 days prior to first dose of study drug\nActive infection requiring IV systemic therapy\nKnown history of human immunodeficiency virus (HIV)\nKnown active Hepatitis B or C\nKnown psychiatric or substance abuse disorders that would interfere with cooperation with the requirements of the study\nPregnant or breastfeeding, or expecting to conceive or father children during the study and through 120 days after last dose of study drug\nImmediate family member who is investigational site or sponsor staff directly involved with this study",
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Eligibility > Criteria"
+            },
+            "after": {
+              "passage": "Inclusion Criteria:\n\nHistological or cytological diagnosis of Stage IV NSCLC lacking epidermal growth factor receptor (EGFR)-sensitizing mutation and/or anaplastic lymphoma kinase (ALK) translocation, and received no prior systemic chemotherapy treatment for their metastatic NSCLC\nAt least one radiographically measurable lesion per RECIST 1.1\nLife expectancy of at least 3 months\nPerformance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status\nAdequate organ function\nNo history of prior malignancy, with the exception of basal cell carcinoma of the skin, superficial bladder cancer, squamous cell carcinoma of the skin, or in situ cervical cancer, or has undergone potentially curative therapy with no evidence of that disease recurrence for 5 years since initiation of that therapy\nProvided newly obtained formalin fixed tumor tissue from a biopsy of a tumor at the time of or AFTER the diagnosis of metastatic disease has been made AND from a site not previously irradiated\nPD-L1 strong expressing tumor as determined by immunohistochemistry (IHC) at a central laboratory\nFemale participants must have a negative pregnancy test at screening if of childbearing potential or be of non-childbearing potential\nFemale participants of childbearing potential and male partners with female partners of childbearing potential must agree to use 2 adequate barrier methods of contraception during the study and for 120 days after last dose of study drug and up to 180 days after last dose of chemotherapy\n\nExclusion Criteria:\n\nEGFR sensitizing mutation and/or ALK translocation\nHas received systemic therapy for the treatment of their stage IV NSCLC. Completion of treatment with chemotherapy and/or radiation as part of neoadjuvant/adjuvant therapy is allowed as long as therapy was completed at least 6 months prior to the diagnosis of metastatic disease.\nCurrently participating or has participated in a study of an investigational agent or using an investigational device within 4 weeks of first dose of study drug\nTumor specimen is not evaluable for PD-L1 expression by the central laboratory\nReceiving systemic steroid therapy < 3 days prior to first dose of study drug or receiving any other form of immunosuppressive medication\nExpected to require any other form of systemic or localized antineoplastic therapy during the study\nReceived prior systemic cytotoxic chemotherapy, biological therapy, major surgery within 3 weeks of first dose of study drug; received thoracic radiation therapy of > 30 gray (Gy) within 6 months of first dose of study drug\nReceived prior therapy with an anti-programmed cell death protein 1 (anti-PD-1), anti-PD-L1, anti-programmed cell death-ligand 2 (anti-PD-L2), anti-CD137 (4-1BB ligand, a member of the Tumor Necrosis Factor Receptor [TNFR] family), or anti-Cytotoxic T-lymphocyte-associated antigen-4 (anti-CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\nHas untreated central nervous system (CNS) metastases and/or carcinomatous meningitis\nActive autoimmune disease that has required systemic treatment in past 2 years\nAllogenic tissue/solid organ transplant\nInterstitial lung disease or pneumonitis that has required oral or IV steroids\nReceived or will receive a live vaccine within 30 days prior to first dose of study drug\nActive infection requiring IV systemic therapy\nKnown history of human immunodeficiency virus (HIV)\nKnown active tuberculosis, or hepatitis B or C\nKnown psychiatric or substance abuse disorders that would interfere with cooperation with the requirements of the study\nIs, at the time of signing informed consent, a regular user (including \"recreational use\") of any illicit drugs or had a recent history (within the last year) of substance abuse (including alcohol)\nPregnant or breastfeeding, or expecting to conceive or father children during the study and through 120 days after last dose of pembrolizumab or 180 days after last dose of SOC chemotherapy\nImmediate family member who is investigational site or sponsor staff directly involved with this study",
+              "present": true,
+              "value": "Inclusion Criteria:\n\nHistological or cytological diagnosis of Stage IV NSCLC lacking epidermal growth factor receptor (EGFR)-sensitizing mutation and/or anaplastic lymphoma kinase (ALK) translocation, and received no prior systemic chemotherapy treatment for their metastatic NSCLC\nAt least one radiographically measurable lesion per RECIST 1.1\nLife expectancy of at least 3 months\nPerformance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status\nAdequate organ function\nNo history of prior malignancy, with the exception of basal cell carcinoma of the skin, superficial bladder cancer, squamous cell carcinoma of the skin, or in situ cervical cancer, or has undergone potentially curative therapy with no evidence of that disease recurrence for 5 years since initiation of that therapy\nProvided newly obtained formalin fixed tumor tissue from a biopsy of a tumor at the time of or AFTER the diagnosis of metastatic disease has been made AND from a site not previously irradiated\nPD-L1 strong expressing tumor as determined by immunohistochemistry (IHC) at a central laboratory\nFemale participants must have a negative pregnancy test at screening if of childbearing potential or be of non-childbearing potential\nFemale participants of childbearing potential and male partners with female partners of childbearing potential must agree to use 2 adequate barrier methods of contraception during the study and for 120 days after last dose of study drug and up to 180 days after last dose of chemotherapy\n\nExclusion Criteria:\n\nEGFR sensitizing mutation and/or ALK translocation\nHas received systemic therapy for the treatment of their stage IV NSCLC. Completion of treatment with chemotherapy and/or radiation as part of neoadjuvant/adjuvant therapy is allowed as long as therapy was completed at least 6 months prior to the diagnosis of metastatic disease.\nCurrently participating or has participated in a study of an investigational agent or using an investigational device within 4 weeks of first dose of study drug\nTumor specimen is not evaluable for PD-L1 expression by the central laboratory\nReceiving systemic steroid therapy < 3 days prior to first dose of study drug or receiving any other form of immunosuppressive medication\nExpected to require any other form of systemic or localized antineoplastic therapy during the study\nReceived prior systemic cytotoxic chemotherapy, biological therapy, major surgery within 3 weeks of first dose of study drug; received thoracic radiation therapy of > 30 gray (Gy) within 6 months of first dose of study drug\nReceived prior therapy with an anti-programmed cell death protein 1 (anti-PD-1), anti-PD-L1, anti-programmed cell death-ligand 2 (anti-PD-L2), anti-CD137 (4-1BB ligand, a member of the Tumor Necrosis Factor Receptor [TNFR] family), or anti-Cytotoxic T-lymphocyte-associated antigen-4 (anti-CTLA-4) antibody (including ipilimumab or any other antibody or drug specifically targeting T-cell co-stimulation or checkpoint pathways)\nHas untreated central nervous system (CNS) metastases and/or carcinomatous meningitis\nActive autoimmune disease that has required systemic treatment in past 2 years\nAllogenic tissue/solid organ transplant\nInterstitial lung disease or pneumonitis that has required oral or IV steroids\nReceived or will receive a live vaccine within 30 days prior to first dose of study drug\nActive infection requiring IV systemic therapy\nKnown history of human immunodeficiency virus (HIV)\nKnown active tuberculosis, or hepatitis B or C\nKnown psychiatric or substance abuse disorders that would interfere with cooperation with the requirements of the study\nIs, at the time of signing informed consent, a regular user (including \"recreational use\") of any illicit drugs or had a recent history (within the last year) of substance abuse (including alcohol)\nPregnant or breastfeeding, or expecting to conceive or father children during the study and through 120 days after last dose of pembrolizumab or 180 days after last dose of SOC chemotherapy\nImmediate family member who is investigational site or sponsor staff directly involved with this study",
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Eligibility > Criteria"
+            },
+            "nextStep": "Review the exact criteria changes with the study team."
+          },
+          {
+            "id": "change-5",
+            "label": "Primary outcome definitions",
+            "topic": "Outcomes",
+            "status": "changed",
+            "before": {
+              "passage": "Progression Free Survival (PFS)\n[Time Frame: Up to 2 years]",
+              "present": true,
+              "value": "Progression Free Survival (PFS)\n[Time Frame: Up to 2 years]",
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Outcome Measures > Primary Outcome Measures"
+            },
+            "after": {
+              "passage": "Progression Free Survival (PFS) Rate at Month 6\nPFS was defined as the time from randomization to documented disease progression per Response Evaluation Criteria in Solid Tumors version 1.1 (RECIST 1.1) or death due to any cause, whichever occurred first and was based on blinded independent central radiologists' (BICR) review. Progressive Disease (PD) was defined as \u226520% increase in the sum of diameters of target lesions and an absolute increase of \u22655 mm. (Note: the appearance of one or more new lesions was also considered progression). Participants were evaluated every 9 weeks with radiographic imaging to assess their response to treatment. The data cutoff was 09-May-2016. The PFS rate at Month 6 was calculated.\n[Time Frame: Month 6]",
+              "present": true,
+              "value": "Progression Free Survival (PFS) Rate at Month 6\nPFS was defined as the time from randomization to documented disease progression per Response Evaluation Criteria in Solid Tumors version 1.1 (RECIST 1.1) or death due to any cause, whichever occurred first and was based on blinded independent central radiologists' (BICR) review. Progressive Disease (PD) was defined as \u226520% increase in the sum of diameters of target lesions and an absolute increase of \u22655 mm. (Note: the appearance of one or more new lesions was also considered progression). Participants were evaluated every 9 weeks with radiographic imaging to assess their response to treatment. The data cutoff was 09-May-2016. The PFS rate at Month 6 was calculated.\n[Time Frame: Month 6]",
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Outcome Measures > Primary Outcome Measures"
+            },
+            "nextStep": "Review measures, assessment methods and time windows together."
+          },
+          {
+            "id": "change-6",
+            "label": "Secondary outcome definitions",
+            "topic": "Outcomes",
+            "status": "changed",
+            "before": {
+              "passage": "Overall Survival (OS)\n[Time Frame: Up to 2 years]\nOverall Response Rate (ORR)\n[Time Frame: Up to 2 years]",
+              "present": true,
+              "value": "Overall Survival (OS)\n[Time Frame: Up to 2 years]\nOverall Response Rate (ORR)\n[Time Frame: Up to 2 years]",
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Outcome Measures > Secondary Outcome Measures"
+            },
+            "after": {
+              "passage": "Overall Survival (OS) Rate\nOS was defined as the time from randomization to death due to any cause. Participants without documented death at the time of the analysis were censored at the date of the last follow-up. The data cutoff was 10-July-2017. The median OS rate at 12 months is presented.\n[Time Frame: 12 months]\nObjective Response Rate (ORR)\nORR was defined as the percentage of participants in the analysis population who experienced a Complete Response (CR; disappearance of all target lesions) or a Partial Response (PR; at least a 30% decrease in the sum of diameters of target lesions) and was assessed using RECIST 1.1 based on BICR evaluation. ORR was assessed from enrollment/treatment initiation of a participant through data cutoff of 09-May-2016. The ORR is presented for each treatment group.\n[Time Frame: Up to ~1.6 years]",
+              "present": true,
+              "value": "Overall Survival (OS) Rate\nOS was defined as the time from randomization to death due to any cause. Participants without documented death at the time of the analysis were censored at the date of the last follow-up. The data cutoff was 10-July-2017. The median OS rate at 12 months is presented.\n[Time Frame: 12 months]\nObjective Response Rate (ORR)\nORR was defined as the percentage of participants in the analysis population who experienced a Complete Response (CR; disappearance of all target lesions) or a Partial Response (PR; at least a 30% decrease in the sum of diameters of target lesions) and was assessed using RECIST 1.1 based on BICR evaluation. ORR was assessed from enrollment/treatment initiation of a participant through data cutoff of 09-May-2016. The ORR is presented for each treatment group.\n[Time Frame: Up to ~1.6 years]",
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Outcome Measures > Secondary Outcome Measures"
+            },
+            "nextStep": "Review the reported outcome definitions and time windows."
+          },
+          {
+            "id": "change-7",
+            "label": "Study start",
+            "topic": "Study dates",
+            "status": "changed",
+            "before": {
+              "passage": "2014-08",
+              "present": true,
+              "value": {
+                "date": "2014-08"
+              },
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Study Status > Study Start"
+            },
+            "after": {
+              "passage": "2014-08-25 [Actual]",
+              "present": true,
+              "value": {
+                "date": "2014-08-25",
+                "type": "ACTUAL"
+              },
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Study Status > Study Start"
+            },
+            "nextStep": "Distinguish estimated dates from actual dates."
+          },
+          {
+            "id": "change-8",
+            "label": "Primary completion",
+            "topic": "Study dates",
+            "status": "changed",
+            "before": {
+              "passage": "2016-06 [Estimated]",
+              "present": true,
+              "value": {
+                "date": "2016-06",
+                "type": "ESTIMATED"
+              },
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Study Status > Primary Completion"
+            },
+            "after": {
+              "passage": "2016-05-09 [Actual]",
+              "present": true,
+              "value": {
+                "date": "2016-05-09",
+                "type": "ACTUAL"
+              },
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Study Status > Primary Completion"
+            },
+            "nextStep": "Review the revised schedule and estimated or actual date status."
+          },
+          {
+            "id": "change-9",
+            "label": "Study completion",
+            "topic": "Study dates",
+            "status": "changed",
+            "before": {
+              "passage": "2017-12 [Estimated]",
+              "present": true,
+              "value": {
+                "date": "2017-12",
+                "type": "ESTIMATED"
+              },
+              "sourceId": "NCT02142738-historical-0",
+              "field": "Registry page: Study Status > Study Completion"
+            },
+            "after": {
+              "passage": "2021-05-27 [Actual]",
+              "present": true,
+              "value": {
+                "date": "2021-05-27",
+                "type": "ACTUAL"
+              },
+              "sourceId": "NCT02142738-historical-48",
+              "field": "Registry page: Study Status > Study Completion"
+            },
+            "nextStep": "Review the revised schedule and estimated or actual date status."
+          }
+        ]
+      },
       "gaps": [
-        "Historical records could not be accessed. The current record does not establish what changed."
+        "Historical evidence uses records captured from the registry\u2019s public history pages. Direct history downloads were unavailable; check the source dates and linked records before relying on the comparison.",
+        "Not reported in either selected version: Stated stopping reason; Maximum age.",
+        "This is a net comparison of two registry versions. Intermediate changes or reversions are not enumerated, and the full protocol and amendment rationale were not reviewed."
       ],
       "sources": [
         {
@@ -154,9 +373,39 @@
           "version": null,
           "date": "2022-06-13",
           "url": "https://clinicaltrials.gov/api/v2/studies/NCT02142738",
-          "retrievedAt": "2026-12-02T00:22:30.604Z",
+          "retrievedAt": "2026-12-02T00:25:08.052Z",
           "sha256": "29e6d38f9713057ce4dd140257dc6832fe0a553f237d4a38606f84eba4bf3f02",
           "retrievalMode": null
+        },
+        {
+          "id": "NCT02142738-history-index-record",
+          "kind": "history-index",
+          "version": null,
+          "date": null,
+          "url": "https://clinicaltrials.gov/study/NCT02142738?tab=history",
+          "retrievedAt": "2026-11-30T20:22:42.445Z",
+          "sha256": "9e400019078bfd73d03b09eda08ef9ca6106da774d064f1a4c8cb89c0ff2085b",
+          "retrievalMode": "browser-capture"
+        },
+        {
+          "id": "NCT02142738-historical-0",
+          "kind": "historical",
+          "version": 0,
+          "date": "2014-05-16",
+          "url": "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=1",
+          "retrievedAt": "2026-11-30T20:23:47.828Z",
+          "sha256": "fee15c599f34444d006b4216492dc8deaf7e91f514874841ed67c0cbf54c6640",
+          "retrievalMode": "browser-capture"
+        },
+        {
+          "id": "NCT02142738-historical-48",
+          "kind": "historical",
+          "version": 48,
+          "date": "2022-05-17",
+          "url": "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=49",
+          "retrievedAt": "2026-11-30T20:24:22.394Z",
+          "sha256": "9f406d7ca4cda60f0c650e1e6a5ec99720a0af172e6f66d9572d2936d75e38eb",
+          "retrievalMode": "browser-capture"
         }
       ],
       "publicCaptureToolsExcluded": true

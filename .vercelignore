@@ -3,9 +3,7 @@
 **/node_modules
 **/.git
 **/.vercel
-**/evals
+agents/*/evals
 **/tests
-**/examples
+agents/*/examples
 **/*.pdf
-agents/why-did-this-trial-fail/
-agents/registry-change-agent/
