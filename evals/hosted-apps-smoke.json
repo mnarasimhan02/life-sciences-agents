@@ -1,6 +1,6 @@
 {
   "suite": "portfolio-hosted-engineering-smoke-v1",
-  "checkedAt": "2026-12-02T00:25:08.749424+00:00",
+  "checkedAt": "2026-12-02T00:28:00.652422+00:00",
   "clinicalValidation": false,
   "limitations": "Single live workflow per app, not clinical validation or an availability guarantee. Protocol review found no included comparators. Registry uses real previously captured history and the labelled deterministic runtime; it does not establish autonomous history acquisition. Source availability may change.",
   "apps": {
@@ -10,7 +10,7 @@
       "nctId": "NCT02569398",
       "workflowHttpStatus": 200,
       "sourceCount": 7,
-      "fetchedAt": "2026-12-02T00:17:29.682Z",
+      "fetchedAt": "2026-12-02T00:27:58.951Z",
       "sources": [
         {
           "id": "ctg-current",
@@ -21,7 +21,7 @@
           "detail": "Current trial registration and posted-results record. [retrieved]",
           "url": "https://clinicaltrials.gov/study/NCT02569398",
           "publicationDate": "2025-04-29",
-          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "retrievedAt": "2026-12-02T00:27:58.951Z",
           "classification": "PRIMARY",
           "canonicalSourceId": "ctg-NCT02569398",
           "availability": "retrieved"
@@ -35,7 +35,7 @@
           "detail": "PubMed record [retrieved]",
           "url": "https://pubmed.ncbi.nlm.nih.gov/33464300/",
           "publicationDate": "Unknown year",
-          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "retrievedAt": "2026-12-02T00:27:58.951Z",
           "classification": "SECONDARY",
           "canonicalSourceId": "alzheimer-atabecestat-cognitive-decline-early-evaluated-inhibitor-nonselective-oral-participants-preclinical-pubmed-record-secretase-slowing-trial-with-x3b2",
           "availability": "retrieved"
@@ -49,7 +49,7 @@
           "detail": "PubMed record [retrieved]",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34592057/",
           "publicationDate": "Unknown year",
-          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "retrievedAt": "2026-12-02T00:27:58.951Z",
           "classification": "SECONDARY",
           "canonicalSourceId": "amyloid-amyloid-aspartyl-bace1-beta-cleaves-cleaving-enzyme-precursor-precursor-protease-protein-protein-pubmed-record-site-that-transmembrane",
           "availability": "retrieved"
@@ -63,7 +63,7 @@
           "detail": "PubMed record [retrieved]",
           "url": "https://pubmed.ncbi.nlm.nih.gov/39559869/",
           "publicationDate": "Unknown year",
-          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "retrievedAt": "2026-12-02T00:27:58.951Z",
           "classification": "SECONDARY",
           "canonicalSourceId": "about-adults-alzheimer-biomarker-cognitively-disease-interested-known-learning-little-many-motivations-older-pubmed-record-status-their-unimpaired",
           "availability": "retrieved"
@@ -76,7 +76,7 @@
           "sourceType": "sec",
           "detail": "The sponsor could not be mapped to a public SEC registrant. [not applicable]",
           "url": "https://www.sec.gov/edgar/search/",
-          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "retrievedAt": "2026-12-02T00:27:58.951Z",
           "classification": "PRIMARY",
           "canonicalSourceId": "sec-Janssen Research & Development, LLC",
           "availability": "not applicable"
@@ -89,7 +89,7 @@
           "sourceType": "fda",
           "detail": "No asset-specific FDA record was found. [not found]",
           "url": "https://www.fda.gov/drugs",
-          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "retrievedAt": "2026-12-02T00:27:58.952Z",
           "classification": "PRIMARY",
           "canonicalSourceId": "fda-Atabecestat, 5 mg",
           "availability": "not found"
@@ -102,7 +102,7 @@
           "sourceType": "ctis",
           "detail": "EU identifier 2015-000948-42 mapped from the registry. CTIS does not provide an anonymous public search API, so the linked EU record is supplied without claiming retrieved findings. [not found]",
           "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2015-000948-42",
-          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "retrievedAt": "2026-12-02T00:27:58.952Z",
           "classification": "PRIMARY",
           "canonicalSourceId": "ctis-2015-000948-42",
           "availability": "not found"
@@ -141,7 +141,7 @@
       },
       "goal": "Review registry changes for NCT02142738",
       "status": "complete",
-      "runId": "4045b42c-8257-4d8e-a655-f9d1f4fecefa",
+      "runId": "0f8bb2c8-c0ca-4ac8-a57f-56786f55d836",
       "runtime": "deterministic",
       "comparison": {
         "beforeId": "NCT02142738-historical-0",
@@ -373,7 +373,7 @@
           "version": null,
           "date": "2022-06-13",
           "url": "https://clinicaltrials.gov/api/v2/studies/NCT02142738",
-          "retrievedAt": "2026-12-02T00:25:08.052Z",
+          "retrievedAt": "2026-12-02T00:27:59.970Z",
           "sha256": "29e6d38f9713057ce4dd140257dc6832fe0a553f237d4a38606f84eba4bf3f02",
           "retrievalMode": null
         },
@@ -410,5 +410,24 @@
       ],
       "publicCaptureToolsExcluded": true
     }
-  }
+  },
+  "deploymentSourceCommit": "c2676f71c8f4384a7593d060def88f81d77871c5",
+  "engineeringCiCommit": "7f8416114c4ff93894e619f23087264ab8a88689",
+  "engineeringCiRuns": [
+    {
+      "app": "protocol",
+      "url": "https://github.com/mnarasimhan02/life-sciences-agents/actions/runs/46778442399",
+      "conclusion": "success"
+    },
+    {
+      "app": "registry",
+      "url": "https://github.com/mnarasimhan02/life-sciences-agents/actions/runs/46778442297",
+      "conclusion": "success"
+    },
+    {
+      "app": "why",
+      "url": "https://github.com/mnarasimhan02/life-sciences-agents/actions/runs/46778442287",
+      "conclusion": "success"
+    }
+  ]
 }
