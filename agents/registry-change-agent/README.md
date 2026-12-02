@@ -30,6 +30,10 @@ returned ID, source links and comparison availability.
 The source response limit is 4 MB, bounded independently from the review deadline.
 This covers the 2.17 MB record observed for `NCT04368728`; it previously failed
 under the 2 MB limit. The live report retains the failure before the fix separately.
+The post-deployment run retrieved the correct current record for all three IDs
+(`NCT02569398`, `NCT04280705`, `NCT04368728`), but **none completed a historical
+comparison** because their history could not be accessed. This is an open source-
+coverage limitation, not a passed end-to-end change review.
 A valid ID guarantees a targeted retrieval attempt, not access to historical
 records: missing history produces an explicit limitation, not an invented comparison.
 

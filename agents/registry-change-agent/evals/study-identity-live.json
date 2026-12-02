@@ -1,6 +1,6 @@
 {
   "suite": "live-requested-study-identity-v1",
-  "runAt": "2026-12-02T00:36:44.363Z",
+  "runAt": "2026-12-02T00:40:47.124Z",
   "baseUrl": "https://registry-change-review-agent.vercel.app",
   "clinicalValidation": false,
   "note": "Checks identity and current source retrieval, not historical comparison availability. Historical evidence must belong to the requested study.",
@@ -11,7 +11,7 @@
       "title": "An Efficacy and Safety Study of Atabecestat in Participants Who Are Asymptomatic at Risk for Developing Alzheimer's Dementia",
       "identityPassed": true,
       "comparisonStatus": "limited",
-      "runId": "feda064c-adf2-426b-a0f9-579c7b618e30",
+      "runId": "508b1818-87f4-41ea-b591-0d18dacb824e",
       "sourceUrls": [
         "https://clinicaltrials.gov/study/NCT02569398"
       ],
@@ -25,7 +25,7 @@
       "title": "Adaptive COVID-19 Treatment Trial (ACTT)",
       "identityPassed": true,
       "comparisonStatus": "limited",
-      "runId": "908a9b10-e4b1-4d02-a946-acfaf191608d",
+      "runId": "396f961e-ec50-44e8-ac38-7af342463a90",
       "sourceUrls": [
         "https://clinicaltrials.gov/study/NCT04280705"
       ],
@@ -35,8 +35,20 @@
     },
     {
       "requestedId": "NCT04368728",
-      "identityPassed": false,
-      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(report.sources.some(source=>source.kind===\"current\"))\n"
+      "returnedId": "NCT04368728",
+      "title": "Study to Describe the Safety, Tolerability, Immunogenicity, and Efficacy of RNA Vaccine Candidates Against COVID-19 in Healthy Individuals",
+      "identityPassed": true,
+      "comparisonStatus": "limited",
+      "runId": "01394514-1367-45aa-aeea-260666c31d97",
+      "sourceUrls": [
+        "https://clinicaltrials.gov/study/NCT04368728"
+      ],
+      "limitations": [
+        "Historical records could not be accessed. The current record does not establish what changed."
+      ]
     }
-  ]
+  ],
+  "deploymentSourceCommit": "1f23be90eb2437a7bcd039fd825c03e9142f37d4",
+  "currentRecordIdentityChecksPassed": 3,
+  "historicalComparisonsCompleted": 0
 }
