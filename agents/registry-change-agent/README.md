@@ -57,6 +57,24 @@ report or use synthetic fixtures as evidence. This machine's source cache is
 already populated. The three retained pages support the default first/latest and
 latest-two scopes; other date ranges may require additional captured versions.
 
+The app offers three dated comparison buttons for this same study:
+
+| Retained versions | Submission dates | Observed differences in the live baseline run |
+| --- | --- | --- |
+| 1 → 48 | 2014-05-16 → 2021-06-08 | 9 |
+| 1 → 49 | 2014-05-16 → 2022-05-17 | 9 |
+| 48 → 49 | 2021-06-08 → 2022-05-17 | 3 |
+
+These counts are observations, not expected values hardcoded into the agent.
+Choices are generated from validated captured page metadata at build time and
+locally from the same retained evidence. Selecting a button fills the study and
+dates; it does not start a paid run. Select **Review changes** to retrieve the
+current record and perform the comparison. Each choice links both original pages.
+After deployment, `npm run test:hosted` exercises every published choice and saves
+[the measured comparison report](evals/hosted-comparisons.json); this opt-in live
+check is separate from the offline regression suite.
+This compares a pair of records per run; it does not review every intervening update.
+
 The **Help** panel explains the exact example flow and its source limits.
 **Load the real example** fills a goal without starting a paid model run.
 
@@ -238,7 +256,7 @@ The [engineering report](evals/latest-results.json) records individual scenario
 IDs and outcomes, a run timestamp, Node version and SHA-256 of evaluated source,
 UI and evaluation files. CI runs typecheck, tests and evaluations independently
 of the other apps, then retains the JSON artifact for per-run regression tracking.
-The local verification run passed **51 tests** and **27 engineering scenarios**,
+The local verification run passed **53 tests** and **27 engineering scenarios**,
 with typecheck and JavaScript syntax checks passing. These checks include the HTTP
 streaming adapter and a static completion indicator.
 

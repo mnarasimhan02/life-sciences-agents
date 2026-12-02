@@ -3,10 +3,10 @@
   "suite": "registry-change-engineering-v1",
   "clinicalValidation": false,
   "fixtureType": "synthetic",
-  "runAt": "2026-12-02T00:22:17.054Z",
+  "runAt": "2026-12-02T00:30:43.657Z",
   "node": "v26.13.1",
   "commit": null,
-  "sourceSha256": "5902ab72d8f917d720c9918edfe53a73e7a89aef544a90fe4ef7b6aa4a1fa030",
+  "sourceSha256": "287b86c7fa2d66f7a0c3d021e9a2489bcf8cb566da85df8eda69a138e9e04c18",
   "casesAttempted": 27,
   "casesPassed": 27,
   "results": [

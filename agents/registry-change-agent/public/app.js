@@ -297,3 +297,29 @@ $("help-example").addEventListener("click", () => {
   $("help-dialog").close();
   $("try-example").click();
 });
+
+fetch("/examples.json")
+  .then(response => { if (!response.ok) throw new Error("Examples unavailable"); return response.json(); })
+  .then(catalog => {
+    $("example-selection").textContent = catalog.note;
+    for (const choice of catalog.comparisons) {
+      const card = node("div",undefined,"comparison-choice");
+      const button = node("button",`Version ${choice.before.displayVersion} → ${choice.after.displayVersion}`,"secondary");
+      button.type = "button";
+      button.addEventListener("click",() => {
+        if (controller) return;
+        $("goal").value = `Review registry changes for ${choice.nctId}`;
+        $("from-date").value = choice.fromDate;
+        $("to-date").value = choice.toDate;
+        $("result").hidden = true;
+        $("activity").hidden = true;
+        $("error").hidden = true;
+        latest = null;
+        $("example-selection").textContent = `Loaded ${choice.nctId}: ${date(choice.fromDate)} to ${date(choice.toDate)}. Select Review changes to retrieve and compare the records.`;
+        $("start").focus();
+      });
+      card.append(button,node("p",`${date(choice.fromDate)} → ${date(choice.toDate)}`),link("Earlier source",choice.before.url),document.createTextNode(" · "),link("Later source",choice.after.url));
+      $("comparison-examples").append(card);
+    }
+  })
+  .catch(() => { $("example-selection").textContent = "Comparison choices could not be loaded. Retry or enter a study ID and dates above."; });

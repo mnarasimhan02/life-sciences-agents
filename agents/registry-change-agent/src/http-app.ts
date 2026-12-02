@@ -1,3 +1,4 @@
+import {retainedExamples} from "./examples.ts";
 import { RegistryClient } from "./registry.ts";
 import { saveBundle, type CaptureBundle } from "./browser-capture.ts";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -41,6 +42,10 @@ export function createHandler(
         modelAvailable:
           options.modelAvailable ?? Boolean(process.env.OPENAI_API_KEY),
       });
+      return;
+    }
+    if (req.method === "GET" && path === "/examples.json") {
+      json(res,200,await retainedExamples());
       return;
     }
     if (req.method === "GET" && files[path]) {

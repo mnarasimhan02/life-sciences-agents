@@ -417,3 +417,9 @@ footer {
     padding: 20px;
   }
 }
+
+.comparison-examples { margin:24px 0; }
+#comparison-examples { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px; }
+.comparison-choice { padding:16px;border:1px solid #dbe3eb;border-radius:12px; }
+.comparison-choice p { font-size:0.9rem; }
+.comparison-choice a { font-size:0.85rem; }
