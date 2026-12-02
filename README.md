@@ -17,7 +17,7 @@ The emphasis is not on chat interfaces or long generated reports. Each agent mus
 | --- | --- | --- |
 | WhyDidThisTrialFail | [whydidthistrialfail.ai](https://www.whydidthistrialfail.ai/) | Investigate `NCT02569398` |
 | Protocol Design Review | [protocol-design-review-agent.vercel.app](https://protocol-design-review-agent.vercel.app/) | Enter a trial concept, confirm the reviewer questions, then start the review |
-| Trial Registry Change Review | [registry-change-review-agent.vercel.app](https://registry-change-review-agent.vercel.app/) | **Try a real study** → **Review changes** (`NCT02142738`) |
+| Trial Registry Change Review | [registry-change-review-agent.vercel.app](https://registry-change-review-agent.vercel.app/) | **Try KEYNOTE-024** → **Review changes** (`NCT02142738`) |
 
 Each app has its own Vercel project. Only WhyDidThisTrialFail uses a custom domain.
 All three projects build from their respective directories in this repository.
@@ -159,6 +159,30 @@ call and a tool-using agent with the same evidence; it does not establish agent
 superiority. Real KEYNOTE captures cover versions 1, 48 and 49, not every archived
 version. Missing earlier records prevent a proven first appearance. General history
 access for arbitrary studies remains an open limitation.
+
+#### Registry review architecture
+
+```mermaid
+flowchart TD
+    I[NCT ID or registry link] --> V[Verify study identity and available archives]
+    V --> C[Deterministic comparison of two archived records]
+    C --> Q[Compact review queue]
+    Q --> E[Evidence panel: excerpts, dates and source links]
+    E -->|Investigate endpoint wording| B[Bounded evidence search by default]
+    E -->|Explicit experimental opt-in| A[Tool-using agent]
+    B --> R[Verified observations and unresolved questions]
+    A --> R
+    R --> S[Source citations and archive coverage gaps]
+```
+
+Comparison stays deterministic. Investigation can inspect available versions and
+locate protocol or publication metadata; located full texts are not reviewed in
+this iteration. Missing earlier versions block a proven first-appearance claim.
+Model output cannot create a field change or establish a protocol amendment.
+
+See the [implementation architecture](agents/registry-change-agent/README.md#high-level-architecture),
+[measured comparison benchmark](agents/registry-change-agent/evals/endpoint-benchmark-results.json),
+and [public workflow check](agents/registry-change-agent/evals/endpoint-live.json).
 
 ### 04 · Regulatory Precedent Agent — planned
 

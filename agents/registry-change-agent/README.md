@@ -63,17 +63,23 @@ The current record is verified against the retained binding; a changed study req
 ## High-level architecture
 
 ```mermaid
-flowchart LR
-    I[NCT ID or registry link] --> V[Verify study and archived records]
+flowchart TD
+    I[NCT ID or registry link] --> V[Verify identity, freshness and available archives]
     V --> D[Deterministic field comparison]
-    D --> Q[Compact review queue]
-    Q --> E[Highlighted evidence panel]
-    E -->|Endpoint question| P[Bounded search or opt-in tool agent]
-    P --> H[Inspect available intermediate versions]
-    H --> L[Locate protocol and publication metadata]
-    L --> G[Verify citations and coverage gaps]
-    G --> R[Observed wording, unresolved questions, sources]
+    D --> Q[Review queue: outcomes, eligibility, enrollment, milestones]
+    Q --> E[Evidence panel: highlighted excerpts and source links]
+    E -->|Endpoint question| B[Default bounded evidence search]
+    E -->|Explicit opt-in| A[Agents SDK tool loop]
+    B --> H[Inspect available versions and locate supporting metadata]
+    A --> H
+    H --> G[Check source identity, citations and archive gaps]
+    G --> R[Findings, unresolved questions and supporting sources]
 ```
+
+The comparison path does not invoke a model. Both investigation modes share the
+same source verification and coverage rules; neither can turn a missing version
+into proof of first appearance. Protocol and publication links are candidates
+until their contents are reviewed.
 
 `src/compare.ts` retains exact field differences. `public/review-queue.js` groups them without changing their evidence. `src/endpoint-investigation.ts` bounds research and checks source identity. Model output cannot create a field change, an amendment claim or a clinical recommendation.
 
