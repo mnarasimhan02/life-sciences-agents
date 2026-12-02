@@ -76,6 +76,9 @@ test("finished progress stops its animation and restores the review controls", a
     "progress-icon": {},
     "progress-title": {},
     start: { disabled: true },
+    goal: { disabled: true },
+    "from-date": { disabled: true },
+    "to-date": { disabled: true },
     cancel: { hidden: false },
   };
   const context = vm.createContext({
@@ -91,5 +94,6 @@ test("finished progress stops its animation and restores the review controls", a
   assert.ok(!classes.has("running"));
   assert.equal(nodes["progress-icon"].textContent, "✓");
   assert.equal(nodes.start.disabled, false);
+  for (const id of ["goal","from-date","to-date"]) assert.equal(nodes[id].disabled,false);
   assert.equal(nodes.cancel.hidden, true);
 });

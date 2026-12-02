@@ -423,3 +423,7 @@ footer {
 .comparison-choice { padding:16px;border:1px solid #dbe3eb;border-radius:12px; }
 .comparison-choice p { font-size:0.9rem; }
 .comparison-choice a { font-size:0.85rem; }
+
+.study-examples { margin:20px 0; }
+.study-examples > summary { cursor:pointer;font-weight:600;color:#12675f; }
+#reviewed-study { font-weight:600; }

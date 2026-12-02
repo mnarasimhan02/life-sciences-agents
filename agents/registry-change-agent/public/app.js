@@ -1,5 +1,7 @@
 import {
   plainText as text,
+  enteredStudyId,
+  assertRequestedStudy,
   displayValue as value,
   readableDate as date,
 } from "./presentation.js";
@@ -7,7 +9,8 @@ const $ = (id) => document.getElementById(id);
 let controller = null,
   latest = null,
   clock = null,
-  began = 0;
+  began = 0,
+  exampleStudyId = null;
 function node(tag, content, cls) {
   const el = document.createElement(tag);
   if (content !== undefined) el.textContent = text(content);
@@ -29,6 +32,7 @@ function finish(label) {
   $("progress-icon").textContent = "✓";
   $("progress-title").textContent = label;
   $("start").disabled = false;
+  for (const id of ["goal","from-date","to-date"]) $(id).disabled = false;
   $("cancel").hidden = true;
   controller = null;
 }
@@ -42,6 +46,8 @@ function render(report) {
         ? "STUDY SELECTION NEEDED"
         : "REVIEW FINISHED · LIMITED EVIDENCE";
   $("headline").textContent = text(report.headline);
+  $("reviewed-study").replaceChildren();
+  if (report.nctId) $("reviewed-study").append(link(`Study reviewed: ${report.nctId}`, `https://clinicaltrials.gov/study/${report.nctId}`));
   $("study-title").textContent = text(report.title);
   $("summary").textContent = text(report.summary);
   $("scope-note").textContent = text(report.scopeNote);
@@ -146,6 +152,7 @@ $("goal-form").addEventListener("submit", async (event) => {
   if (controller) return;
   controller = new AbortController();
   const active = controller;
+  for (const id of ["goal","from-date","to-date"]) $(id).disabled = true;
   $("start").disabled = true;
   $("cancel").hidden = false;
   $("error").hidden = true;
@@ -206,6 +213,7 @@ $("goal-form").addEventListener("submit", async (event) => {
       throw new Error(
         "The investigation ended without a review. Please retry.",
       );
+    assertRequestedStudy(request.goal, received);
     render(received);
     finish(
       received.status === "complete"
@@ -285,6 +293,7 @@ fetch("/api/health")
 
 $("try-example").addEventListener("click", () => {
   if (controller) return;
+  exampleStudyId = "NCT02142738";
   $("goal").value = "Review registry changes for NCT02142738";
   $("from-date").value = "";
   $("to-date").value = "";
@@ -308,6 +317,7 @@ fetch("/examples.json")
       button.type = "button";
       button.addEventListener("click",() => {
         if (controller) return;
+        exampleStudyId = choice.nctId;
         $("goal").value = `Review registry changes for ${choice.nctId}`;
         $("from-date").value = choice.fromDate;
         $("to-date").value = choice.toDate;
@@ -323,3 +333,17 @@ fetch("/examples.json")
     }
   })
   .catch(() => { $("example-selection").textContent = "Comparison choices could not be loaded. Retry or enter a study ID and dates above."; });
+
+$("goal").addEventListener("input", () => {
+  if (!controller) {
+    $("result").hidden = true;
+    $("activity").hidden = true;
+    latest = null;
+  }
+  if (exampleStudyId && enteredStudyId($("goal").value) !== exampleStudyId) {
+    $("from-date").value = "";
+    $("to-date").value = "";
+    exampleStudyId = null;
+    $("example-selection").textContent = "Example dates cleared. Your entered study will be retrieved independently; choose dates if needed.";
+  }
+});

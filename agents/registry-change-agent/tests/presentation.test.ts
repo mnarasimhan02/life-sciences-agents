@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   plainText,
+  enteredStudyId,
+  assertRequestedStudy,
   displayValue,
   readableDate,
 } from "../public/presentation.js";
@@ -35,4 +37,12 @@ test("reported values stay distinct from missing data and objects use reviewer l
 test("date-only source dates do not shift to the prior day", () => {
   assert.ok(readableDate("2020-01-02").includes("2"));
   assert.equal(readableDate(null), "Date unavailable");
+});
+
+test("explicit study IDs are preserved and another study cannot be shown as the requested review", () => {
+  assert.equal(enteredStudyId("Review nct04280705"),"NCT04280705");
+  const report={nctId:"NCT04280705",sources:[{nctId:"NCT04280705"}]};
+  assert.doesNotThrow(()=>assertRequestedStudy("NCT04280705",report));
+  assert.throws(()=>assertRequestedStudy("NCT02569398",report),/does not match NCT02569398/);
+  assert.throws(()=>assertRequestedStudy("NCT04280705",{...report,sources:[{nctId:"NCT02142738"}]}),/does not match/);
 });

@@ -117,7 +117,7 @@ export class RegistryClient implements Registry {
           const part = await reader.read();
           if (part.done) break;
           size += part.value.length;
-          if (size > 2_000_000)
+          if (size > 4_000_000)
             throw new Error("The source record exceeded the retrieval limit.");
           chunks.push(part.value);
         }

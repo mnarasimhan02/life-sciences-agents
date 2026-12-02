@@ -1,0 +1,42 @@
+{
+  "suite": "live-requested-study-identity-v1",
+  "runAt": "2026-12-02T00:36:44.363Z",
+  "baseUrl": "https://registry-change-review-agent.vercel.app",
+  "clinicalValidation": false,
+  "note": "Checks identity and current source retrieval, not historical comparison availability. Historical evidence must belong to the requested study.",
+  "results": [
+    {
+      "requestedId": "NCT02569398",
+      "returnedId": "NCT02569398",
+      "title": "An Efficacy and Safety Study of Atabecestat in Participants Who Are Asymptomatic at Risk for Developing Alzheimer's Dementia",
+      "identityPassed": true,
+      "comparisonStatus": "limited",
+      "runId": "feda064c-adf2-426b-a0f9-579c7b618e30",
+      "sourceUrls": [
+        "https://clinicaltrials.gov/study/NCT02569398"
+      ],
+      "limitations": [
+        "Historical records could not be accessed. The current record does not establish what changed."
+      ]
+    },
+    {
+      "requestedId": "NCT04280705",
+      "returnedId": "NCT04280705",
+      "title": "Adaptive COVID-19 Treatment Trial (ACTT)",
+      "identityPassed": true,
+      "comparisonStatus": "limited",
+      "runId": "908a9b10-e4b1-4d02-a946-acfaf191608d",
+      "sourceUrls": [
+        "https://clinicaltrials.gov/study/NCT04280705"
+      ],
+      "limitations": [
+        "Historical records could not be accessed. The current record does not establish what changed."
+      ]
+    },
+    {
+      "requestedId": "NCT04368728",
+      "identityPassed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(report.sources.some(source=>source.kind===\"current\"))\n"
+    }
+  ]
+}

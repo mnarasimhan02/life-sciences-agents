@@ -103,3 +103,14 @@ export function readableDate(value) {
         ...(value.includes("T") ? { timeStyle: "short" } : {}),
       });
 }
+
+export function enteredStudyId(goal) {
+  const ids = [...new Set(String(goal).toUpperCase().match(/\bNCT\d{8}\b/g) ?? [])];
+  return ids.length === 1 ? ids[0] : null;
+}
+export function assertRequestedStudy(goal, report) {
+  const requested = enteredStudyId(goal);
+  if (requested && (report.nctId !== requested || report.sources.some(source => source.nctId !== requested))) {
+    throw new Error(`The returned evidence does not match ${requested}. No review has been displayed. Please retry.`);
+  }
+}

@@ -10,6 +10,29 @@ The hosted app currently uses its labelled deterministic workflow. Model-directe
 SDK execution is available locally with a key; the hosted project needs its own
 server-side credential before that mode can run.
 
+## Your entered study takes priority
+
+Enter any valid NCT ID. The agent retrieves that exact ClinicalTrials.gov record,
+checks its identity and uses only that study's sources. The result prominently
+links the reviewed ID; the browser rejects a response for a different requested
+ID. Changing an example ID clears the example's dates and previous displayed review.
+The optional example section is collapsed so it cannot be mistaken for your input.
+
+KEYNOTE-024 is a real registered study (`NCT02142738`), not a fabricated lung-cancer
+scenario. It has retained historical source captures. Those captures are never
+substituted for another trial. Live checks of `NCT02569398` (atabecestat/Alzheimer's)
+and `NCT04280705` (ACTT/COVID-19) returned their correct study titles and only their
+own sources. Their historical comparisons were unavailable in those checks.
+Reproduce these checks with `npm run test:identity:live`, or supply a specific ID
+with `npm run test:identity:live -- NCT04280705`. The
+[measured identity report](evals/study-identity-live.json) records the actual title,
+returned ID, source links and comparison availability.
+The source response limit is 4 MB, bounded independently from the review deadline.
+This covers the 2.17 MB record observed for `NCT04368728`; it previously failed
+under the 2 MB limit. The live report retains the failure before the fix separately.
+A valid ID guarantees a targeted retrieval attempt, not access to historical
+records: missing history produces an explicit limitation, not an invented comparison.
+
 ## Reviewer workflow
 
 1. Enter a single NCT ID, or a trial-identifying goal. No prompt configuration is required.
@@ -143,7 +166,7 @@ as an explicit baseline and fallback, not presented as a model-directed run.
 | `http-app.ts`, `server.ts` and `public/` | Streaming local app and readable evidence views | UI independent of model prose |
 
 Default limits: 8 research actions, a 45-second run deadline and at most 12 SDK
-turns. Each source request is capped at 2 MB. Transient 429/502/503/504 responses
+turns. Each source request is capped at 4 MB. Transient 429/502/503/504 responses
 receive bounded retries; a 403 is reported without attempts to bypass access
 controls. Runtime deadlines also bound providers that ignore cancellation.
 There are no durable checkpoints, resumable jobs or shared model adapters across
@@ -256,7 +279,7 @@ The [engineering report](evals/latest-results.json) records individual scenario
 IDs and outcomes, a run timestamp, Node version and SHA-256 of evaluated source,
 UI and evaluation files. CI runs typecheck, tests and evaluations independently
 of the other apps, then retains the JSON artifact for per-run regression tracking.
-The local verification run passed **53 tests** and **27 engineering scenarios**,
+The local verification run passed **55 tests** and **27 engineering scenarios**,
 with typecheck and JavaScript syntax checks passing. These checks include the HTTP
 streaming adapter and a static completion indicator.
 

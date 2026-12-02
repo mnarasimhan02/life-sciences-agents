@@ -31,10 +31,18 @@ test("incorrect study identity is rejected before retention", async () => {
 });
 test("oversized source responses are rejected", async () => {
   const client = new RegistryClient(
-    async () => new Response("x".repeat(2_000_001)),
+    async () => new Response("x".repeat(4_000_001)),
   );
   await assert.rejects(
     () => client.current("NCT00000001", AbortSignal.timeout(2000)),
     /retrieval limit/,
   );
+});
+
+test("large valid study records remain retrievable within the bounded source limit",async()=>{
+  const data={...payload(),resultsSection:{retainedSourceText:"x".repeat(2_200_000)}};
+  const client=new RegistryClient(async()=>Response.json(data));
+  const source=await client.current("NCT00000001",AbortSignal.timeout(3000));
+  assert.equal(source.nctId,"NCT00000001");
+  assert.deepEqual(source.payload,data);
 });

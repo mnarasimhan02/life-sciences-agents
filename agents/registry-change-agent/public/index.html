@@ -50,7 +50,7 @@
       </p>
       <ol class="help-flow">
         <li>
-          <strong>Load the study.</strong> Close Help and select
+          <strong>Load the study.</strong> Close Help, open <b>Optional: try a documented real study</b>, and select
           <b>Try a real study</b>. The goal becomes “Review registry changes for
           NCT02142738”.
         </li>
@@ -125,19 +125,21 @@
         </p>
       </section>
       <form id="goal-form">
-        <label for="goal">What would you like to investigate?</label
+        <label for="goal">Enter your study’s NCT ID or search for a study</label
         ><textarea
           id="goal"
           maxlength="3000"
           required
-          placeholder="Enter an NCT ID, or describe a study and what you want to compare…"
+          placeholder="NCT followed by eight digits, or a specific trial title…"
         ></textarea>
+        <details class="study-examples">
+          <summary>Optional: try a documented real study</summary>
         <div class="example">
           <button id="try-example" class="secondary" type="button">
             Try a real study
           </button>
           <p>
-            KEYNOTE-024 lung cancer study · NCT02142738.
+            KEYNOTE-024 (NCT02142738) · Registered pembrolizumab trial sponsored by Merck Sharp &amp; Dohme.
             <a
               href="https://clinicaltrials.gov/study/NCT02142738"
               target="_blank"
@@ -146,7 +148,7 @@
             >
           </p>
           <p class="example-note">
-            Loads the verified KEYNOTE-024 example. Historical evidence uses
+            This is an optional example. Your own NCT ID is reviewed independently. Historical evidence uses
             labelled browser-captured records when direct downloads are
             unavailable.
           </p>
@@ -157,6 +159,7 @@
           <div id="comparison-examples"></div>
           <p id="example-selection" class="example-note" aria-live="polite">Loading available comparison choices…</p>
         </section>
+        </details>
         <details class="scope-options">
           <summary>Choose comparison dates (optional)</summary>
           <div class="date-row">
@@ -204,6 +207,7 @@
           </div>
         </div>
         <h2 id="headline"></h2>
+        <p id="reviewed-study"></p>
         <p id="study-title"></p>
         <p id="summary"></p>
         <p id="scope-note" class="scope-note"></p>
