@@ -77,6 +77,7 @@ export function makeSource(
 }
 export class RegistryClient implements Registry {
   private readonly transport: typeof fetch;
+  private readonly currentPayloads = new Map<string, unknown>();
   private readonly fingerprints = new Map<string, string>();
   private readonly captures = new Map<string, CaptureBundle>();
   private readonly captureDirectory: string | undefined;
@@ -141,6 +142,7 @@ export class RegistryClient implements Registry {
       typeof date === "string" ? date : null,
     );
     this.fingerprints.set(nctId, source.sha256);
+    this.currentPayloads.set(nctId, payload);
     return source;
   }
   async history(nctId: string, signal: AbortSignal): Promise<Source> {
@@ -155,7 +157,7 @@ export class RegistryClient implements Registry {
       if (!fingerprint) throw error;
       let bundle: CaptureBundle;
       try {
-        bundle = await loadBundle(nctId, fingerprint, this.captureDirectory);
+        bundle = await loadBundle(nctId, fingerprint, this.captureDirectory, this.currentPayloads.get(nctId));
       } catch {
         throw error;
       }

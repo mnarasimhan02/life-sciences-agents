@@ -28,10 +28,13 @@ export function createHandler(
   options: {
     makeAgent?: () => RegistryChangeAgent;
     modelAvailable?: boolean;
+    hosted?: boolean;
   } = {},
 ) {
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const path = new URL(req.url ?? "/", "http://localhost").pathname;
+    const hosted = options.hosted ?? Boolean(process.env.VERCEL);
+    if (hosted && ["/capture", "/capture.html", "/capture.js", "/api/history/capture"].includes(path)) { json(res,404,{error:"Page not found."});return; }
     if (req.method === "GET" && path === "/api/health") {
       json(res, 200, {
         status: "ok",
@@ -58,7 +61,7 @@ export function createHandler(
       json(res, 404, { error: "Page not found." });
       return;
     }
-    const expected = process.env.APP_ORIGIN ?? `http://${req.headers.host}`;
+    const expected = process.env.APP_ORIGIN ?? `${hosted ? "https" : "http"}://${req.headers.host}`;
     if (req.headers.origin && req.headers.origin !== expected) {
       json(res, 403, { error: "Start the review from this application." });
       return;
@@ -88,6 +91,7 @@ export function createHandler(
           index: input.index,
           pages: input.pages,
           currentSha256: current.sha256,
+          currentRecord: current.payload as Record<string, unknown>,
         } as CaptureBundle;
         await saveBundle(bundle);
         json(res, 200, {

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import {
   saveBundle,
+  currentMatchesCapture,
   validateBundle,
   type CaptureBundle,
 } from "./browser-capture.ts";
@@ -20,7 +21,7 @@ try {
     bundle.index.nctId,
     AbortSignal.timeout(15000),
   );
-  if (current.sha256 !== bundle.currentSha256)
+  if (!currentMatchesCapture(bundle, current.payload))
     throw new Error(
       "The current registry record changed since capture. Refresh the source capture before using it.",
     );

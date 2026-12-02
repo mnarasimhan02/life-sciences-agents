@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { NextResponse } from "next/server.js";
 
 type Json = Record<string, any>;
@@ -231,18 +232,25 @@ function dateType(value: unknown) {
   return first((value as Json)?.type) || "UNKNOWN";
 }
 
+export const maxDuration = 60;
+const researchSignal = new AsyncLocalStorage<AbortSignal>();
+function sourceSignal() {
+  const deadline = researchSignal.getStore();
+  return deadline ? AbortSignal.any([deadline, AbortSignal.timeout(12_000)]) : AbortSignal.timeout(12_000);
+}
+
 async function getJson(url: string, optional = false): Promise<any | null> {
   try {
     const response = await fetch(url, {
       headers: { accept: "application/json", "user-agent": USER_AGENT },
       cache: "no-store",
-      signal: AbortSignal.timeout(12_000),
+      signal: sourceSignal(),
     });
     if (!response.ok) {
       if (optional) return null;
       throw new Error(`Required source returned ${response.status}`);
     }
-    return response.json();
+    return await response.json();
   } catch (error) {
     if (optional) return null;
     throw error;
@@ -254,9 +262,9 @@ async function getText(url: string): Promise<string> {
     const response = await fetch(url, {
       headers: { accept: "text/plain,text/xml,text/html", "user-agent": USER_AGENT },
       cache: "no-store",
-      signal: AbortSignal.timeout(12_000),
+      signal: sourceSignal(),
     });
-    return response.ok ? response.text() : "";
+    return response.ok ? await response.text() : "";
   } catch {
     return "";
   }
@@ -1118,6 +1126,11 @@ function hypothesisView(candidate: Candidate, sources: Source[]) {
 }
 
 export async function GET(request: Request) {
+  const deadline = AbortSignal.any([request.signal, AbortSignal.timeout(45_000)]);
+  return researchSignal.run(deadline, () => investigate(request));
+}
+
+async function investigate(request: Request) {
   const nctId = (new URL(request.url).searchParams.get("nctId") ?? "").trim().toUpperCase();
   if (!/^NCT\d{8}$/.test(nctId)) return NextResponse.json({ error: "Provide a valid NCT ID." }, { status: 400 });
 
@@ -1296,6 +1309,8 @@ export async function GET(request: Request) {
 }
 
 export const reasoningTestApi = {
+  getJson,
+  getText,
   classifyPrimaryReason,
   classifyText,
   evaluateCandidates,

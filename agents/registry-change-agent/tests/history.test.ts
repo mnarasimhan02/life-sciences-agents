@@ -13,6 +13,7 @@ import { RegistryChangeAgent } from "../src/agent.ts";
 import { compareRecords } from "../src/compare.ts";
 import {
   indexPayload,
+  currentMatchesCapture,
   pagePayload,
   saveBundle,
   loadBundle,
@@ -199,3 +200,40 @@ test("unretained versions remain unavailable rather than being replaced by curre
       /not in the verified/,
     );
   }));
+
+// Synthetic records exercise freshness policy; they are not production evidence.
+test("daily dataset metadata can change without invalidating unchanged study content", () => {
+  const original = { ...payload(100), derivedSection: { miscInfoModule: { versionHolder: "2026-11-30", unchanged: true } } };
+  const capture = { ...bundle(), currentRecord: original, currentSha256: createHash("sha256").update(JSON.stringify(original)).digest("hex") };
+  validateBundle(capture);
+  const fresh = structuredClone(original); fresh.derivedSection.miscInfoModule.versionHolder = "2026-12-01";
+  assert.equal(currentMatchesCapture(capture, fresh), true);
+  assert.equal(currentMatchesCapture(capture, { ...fresh, hasResults: true }), false);
+  const altered = structuredClone(fresh); altered.protocolSection.designModule.enrollmentInfo.count = 999;
+  assert.equal(currentMatchesCapture(capture, altered), false);
+});
+test("freshness exceptions require the original hash-verified current source record", () => {
+  const original = payload(100);
+  const capture = { ...bundle(), currentRecord: original, currentSha256: createHash("sha256").update(JSON.stringify(original)).digest("hex") };
+  const tampered = { ...capture, currentRecord: { ...original, hasResults: true } };
+  assert.throws(() => validateBundle(tampered), /original fingerprint/);
+  assert.equal(currentMatchesCapture(tampered, { ...original, derivedSection: { miscInfoModule: { versionHolder: "2026-12-01" } } }), false);
+});
+
+test("history fallback checks retained study content across daily metadata refreshes", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "registry-freshness-"));
+  try {
+    const original = { ...payload(100), derivedSection: { miscInfoModule: { versionHolder: "2026-11-30" } } };
+    const capture = { ...bundle(), currentRecord: original, currentSha256: createHash("sha256").update(JSON.stringify(original)).digest("hex") };
+    await saveBundle(capture, directory);
+    const fresh = structuredClone(original); fresh.derivedSection.miscInfoModule.versionHolder = "2026-12-01";
+    const client = new RegistryClient(async (url) => String(url).includes("/api/v2/") ? Response.json(fresh) : new Response("Forbidden", { status: 403 }), directory);
+    await client.current(ID, new AbortController().signal);
+    const history = await client.history(ID, new AbortController().signal);
+    assert.equal(history.retrievalMode, "browser-capture");
+    verifySource(history);
+    fresh.protocolSection.designModule.enrollmentInfo.count = 999;
+    await client.current(ID, new AbortController().signal);
+    await assert.rejects(client.history(ID, new AbortController().signal));
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});

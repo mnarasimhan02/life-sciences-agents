@@ -5,12 +5,12 @@ WhyDidThisTrialFail is the public-source trial investigation web app in the
 
 ## Repository integration
 
-The source lives here at `agents/why-did-this-trial-fail`. The existing live site
-continues to use its separate Vercel project and original GitHub repository; this
-import does not change its deployment, domain, environment variables or audience.
-Only the Protocol Design Review Agent is being deployed in this consolidation.
+The source lives here at `agents/why-did-this-trial-fail`. Its existing Vercel
+project now builds from this directory in the Life Sciences Agents repository.
+The custom domain and project environment variables remain in the same project.
+The original GitHub repository and local working folder are retained as history.
 
-This snapshot preserves the tracked working files from
+The initial import preserved the tracked working files from
 [the original repository](https://github.com/mnarasimhan02/WhyDidThisTrialFail)
 at base commit `fa0fc9a0b7cc5809c2a18ffe5add74337eb73a80`, including existing local edits to the investigation
 route, global styles, layout and reasoning tests. The original working folder
@@ -27,8 +27,12 @@ runs these checks and does not deploy the trial-investigation app. The nested
 `.github` file is retained as original source history; only workflows at the
 portfolio repository root execute here.
 
-Consolidation verification: 48 tests, lint and the Next.js production build passed
-on November 30, 2026. These are engineering checks, not clinical validation.
+Relaunch verification: 51 tests, lint and the Next.js production build pass.
+A live investigation for `NCT02569398` returned a report with seven sources.
+See [the hosted smoke report](../../evals/hosted-apps-smoke.json). These are
+engineering checks, not clinical validation. Research requests share a 45-second
+deadline within the 60-second function limit. Optional source failures remain
+missing evidence; they do not become successful searches.
 
 
 Paste one NCT ID, or search by sponsor or trial title in the same box, and the app builds a temporal, source-traceable investigation of both the individual trial and the broader development program.

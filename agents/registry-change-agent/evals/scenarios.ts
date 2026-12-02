@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import { page, bundle } from "./capture-fixtures.ts";
 import {
   pagePayload,
+  currentMatchesCapture,
   indexPayload,
   validateBundle,
 } from "../src/browser-capture.ts";
@@ -380,6 +382,25 @@ export const scenarios: Array<{
       const invalid = bundle();
       invalid.pages[0]!.url = "https://example.org/record";
       assert.throws(() => validateBundle(invalid));
+    },
+  },
+  {
+    id: "daily-dataset-marker-preserves-unchanged-study-only",
+    check() {
+      const original = { ...payload(100), derivedSection: { miscInfoModule: { versionHolder: "2026-11-30" } } };
+      const capture = { ...bundle(), currentRecord: original, currentSha256: createHash("sha256").update(JSON.stringify(original)).digest("hex") };
+      const fresh = structuredClone(original); fresh.derivedSection.miscInfoModule.versionHolder = "2026-12-01";
+      assert.equal(currentMatchesCapture(capture, fresh), true);
+      fresh.protocolSection.designModule.enrollmentInfo.count = 999;
+      assert.equal(currentMatchesCapture(capture, fresh), false);
+    },
+  },
+  {
+    id: "tampered-original-current-record-cannot-refresh-a-capture",
+    check() {
+      const capture = { ...bundle(), currentRecord: { ...payload(100), hasResults: true } };
+      assert.throws(() => validateBundle(capture), /original fingerprint/);
+      assert.equal(currentMatchesCapture(capture, payload(101)), false);
     },
   },
 ];

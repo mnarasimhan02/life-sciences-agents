@@ -4,13 +4,19 @@ Runnable agents live in this directory.
 
 ## Available
 
-1. [`trial-evidence-agent`](trial-evidence-agent) — bounded investigation loop with ClinicalTrials.gov and PubMed tools, explicit state, replanning, budgets, abstention, and machine-readable traces.
-2. [`protocol-design-agent`](protocol-design-agent) — adaptive protocol-design review with focused and broadened comparator searches, endpoint literature research, evidence gaps, budgets, and a machine-readable trace.
-3. [`registry-change-agent`](registry-change-agent) — goal/ID-driven registry version review with bounded SDK tools, exact before/after evidence and explicit unavailable-history outcomes.
+| Reviewer app | Launch | Source |
+| --- | --- | --- |
+| WhyDidThisTrialFail | [Custom domain](https://www.whydidthistrialfail.ai/) | [why-did-this-trial-fail](why-did-this-trial-fail) |
+| Protocol Design Review | [Vercel app](https://protocol-design-review-agent.vercel.app/) | [protocol-design-agent](protocol-design-agent) |
+| Trial Registry Change Review | [Vercel app](https://registry-change-review-agent.vercel.app/) | [registry-change-agent](registry-change-agent) |
 
-The Trial Evidence product also includes the [WhyDidThisTrialFail web app](why-did-this-trial-fail),
-with its source, tests and evaluation fixtures consolidated here. Its existing
-production deployment remains separate.
+Each project builds from its own directory in this repository. See each README
+for evidence limits, setup and evaluations. Registry hosting currently runs its
+labelled deterministic workflow pending a separate server-side model credential.
+
+The [trial-evidence-agent CLI](trial-evidence-agent) is a supporting investigation
+prototype with explicit state, bounded tools, replanning and machine-readable traces.
+It is not an additional public app.
 
 ## Planned
 

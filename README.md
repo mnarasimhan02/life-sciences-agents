@@ -11,6 +11,25 @@ Life Sciences Agents is a growing collection of practical agents that investigat
 
 The emphasis is not on chat interfaces or long generated reports. Each agent must pursue a goal, select tools, preserve state, inspect its own results, recover from missing evidence, and expose an auditable path from source to conclusion.
 
+## Launch the three apps
+
+| App | Public URL | Try it |
+| --- | --- | --- |
+| WhyDidThisTrialFail | [whydidthistrialfail.ai](https://www.whydidthistrialfail.ai/) | Investigate `NCT02569398` |
+| Protocol Design Review | [protocol-design-review-agent.vercel.app](https://protocol-design-review-agent.vercel.app/) | Enter a trial concept, confirm the reviewer questions, then start the review |
+| Trial Registry Change Review | [registry-change-review-agent.vercel.app](https://registry-change-review-agent.vercel.app/) | **Try a real study** → **Review changes** (`NCT02142738`) |
+
+Each app has its own Vercel project. Only WhyDidThisTrialFail uses a custom domain.
+All three projects build from their respective directories in this repository.
+The trial-evidence CLI is a supporting prototype, not a fourth public app.
+
+Live workflow verification is tracked in [the hosted smoke report](evals/hosted-apps-smoke.json).
+These are engineering checks, not clinical validation. Protocol review has a
+server-side model configured. Registry review currently uses its explicitly labelled
+deterministic workflow; its separate hosted model credential has not been configured.
+Its historical example uses genuine, dated browser captures, checked against the
+live current record. Uncaptured or changed records can produce limited evidence.
+
 ## Why this repository exists
 
 Drug development work is full of questions that cannot be answered by a single search or prompt:
@@ -65,11 +84,10 @@ Investigates what happened to a clinical trial and, separately, what happened to
 
 **Deterministic CLI prototype:** [agents/trial-evidence-agent](agents/trial-evidence-agent)
 
-The web app is now included in this portfolio repository. Its existing Vercel
-project and original repository remain connected; this source consolidation does
-not redeploy or redirect the live trial-investigation site. The imported README
-records its source snapshot and existing local changes. The CLI and web app are
-separate runtimes; source coverage and evaluation results must be read per runtime.
+The web app is deployed from `agents/why-did-this-trial-fail` in this repository,
+using its existing Vercel project and custom domain. The original working folder
+is retained; it is not synchronized automatically. The CLI and web app remain
+separate runtimes, with separate source coverage and evaluation results.
 
 **Evidence routes in the imported web application**
 
@@ -130,8 +148,11 @@ reviewer follow-up; unavailable history remains an explicit limitation.
 
 **Implementation, architecture and evaluations:** [agents/registry-change-agent](agents/registry-change-agent)
 
-**Local app:** [localhost:3001](http://localhost:3001) · model-directed SDK runtime
-with a labelled deterministic baseline, action limits and deadline controls.
+**Hosted app:** [Registry Change Review](https://registry-change-review-agent.vercel.app/)
+
+**Local app:** [localhost:3001](http://localhost:3001). The runtime supports model-directed
+SDK execution and a labelled deterministic baseline, with action and deadline limits.
+The hosted deployment currently uses the baseline pending its model credential.
 
 **Current verification:** engineering scenarios cover source integrity, missing
 values, version/date selection, ambiguity and bounded execution. A real KEYNOTE-024 comparison now uses labelled browser-captured historical

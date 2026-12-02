@@ -1,0 +1,165 @@
+{
+  "suite": "portfolio-hosted-engineering-smoke-v1",
+  "checkedAt": "2026-12-02T00:22:32.571451+00:00",
+  "clinicalValidation": false,
+  "limitations": "Single live workflow per app, not clinical validation or an availability guarantee. Protocol review found no included comparators. Registry uses real previously captured history and the labelled deterministic runtime; it does not establish autonomous history acquisition. Source availability may change.",
+  "apps": {
+    "why": {
+      "url": "https://www.whydidthistrialfail.ai",
+      "landingHttpStatus": 200,
+      "nctId": "NCT02569398",
+      "workflowHttpStatus": 200,
+      "sourceCount": 7,
+      "fetchedAt": "2026-12-02T00:17:29.682Z",
+      "sources": [
+        {
+          "id": "ctg-current",
+          "name": "ClinicalTrials.gov",
+          "title": "Current trial registration and posted-results record.",
+          "organization": "ClinicalTrials.gov",
+          "sourceType": "registry",
+          "detail": "Current trial registration and posted-results record. [retrieved]",
+          "url": "https://clinicaltrials.gov/study/NCT02569398",
+          "publicationDate": "2025-04-29",
+          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "classification": "PRIMARY",
+          "canonicalSourceId": "ctg-NCT02569398",
+          "availability": "retrieved"
+        },
+        {
+          "id": "pubmed-33464300",
+          "name": "PubMed",
+          "title": "PubMed record",
+          "organization": "PubMed",
+          "sourceType": "publication",
+          "detail": "PubMed record [retrieved]",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33464300/",
+          "publicationDate": "Unknown year",
+          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "classification": "SECONDARY",
+          "canonicalSourceId": "alzheimer-atabecestat-cognitive-decline-early-evaluated-inhibitor-nonselective-oral-participants-preclinical-pubmed-record-secretase-slowing-trial-with-x3b2",
+          "availability": "retrieved"
+        },
+        {
+          "id": "pubmed-34592057",
+          "name": "PubMed",
+          "title": "PubMed record",
+          "organization": "PubMed",
+          "sourceType": "publication",
+          "detail": "PubMed record [retrieved]",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34592057/",
+          "publicationDate": "Unknown year",
+          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "classification": "SECONDARY",
+          "canonicalSourceId": "amyloid-amyloid-aspartyl-bace1-beta-cleaves-cleaving-enzyme-precursor-precursor-protease-protein-protein-pubmed-record-site-that-transmembrane",
+          "availability": "retrieved"
+        },
+        {
+          "id": "pubmed-39559869",
+          "name": "PubMed",
+          "title": "PubMed record",
+          "organization": "PubMed",
+          "sourceType": "publication",
+          "detail": "PubMed record [retrieved]",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39559869/",
+          "publicationDate": "Unknown year",
+          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "classification": "SECONDARY",
+          "canonicalSourceId": "about-adults-alzheimer-biomarker-cognitively-disease-interested-known-learning-little-many-motivations-older-pubmed-record-status-their-unimpaired",
+          "availability": "retrieved"
+        },
+        {
+          "id": "sec",
+          "name": "SEC EDGAR",
+          "title": "The sponsor could not be mapped to a public SEC registrant.",
+          "organization": "SEC EDGAR",
+          "sourceType": "sec",
+          "detail": "The sponsor could not be mapped to a public SEC registrant. [not applicable]",
+          "url": "https://www.sec.gov/edgar/search/",
+          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "classification": "PRIMARY",
+          "canonicalSourceId": "sec-Janssen Research & Development, LLC",
+          "availability": "not applicable"
+        },
+        {
+          "id": "fda",
+          "name": "FDA / openFDA",
+          "title": "No asset-specific FDA record was found.",
+          "organization": "FDA / openFDA",
+          "sourceType": "fda",
+          "detail": "No asset-specific FDA record was found. [not found]",
+          "url": "https://www.fda.gov/drugs",
+          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "classification": "PRIMARY",
+          "canonicalSourceId": "fda-Atabecestat, 5 mg",
+          "availability": "not found"
+        },
+        {
+          "id": "ctis",
+          "name": "EU CTIS / EU Clinical Trials",
+          "title": "EU identifier 2015-000948-42 mapped from the registry. CTIS does not provide an anonymous public search API, so the linked EU record is supplied without claiming retrieved findings.",
+          "organization": "EU CTIS / EU Clinical Trials",
+          "sourceType": "ctis",
+          "detail": "EU identifier 2015-000948-42 mapped from the registry. CTIS does not provide an anonymous public search API, so the linked EU record is supplied without claiming retrieved findings. [not found]",
+          "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2015-000948-42",
+          "retrievedAt": "2026-12-02T00:17:29.683Z",
+          "classification": "PRIMARY",
+          "canonicalSourceId": "ctis-2015-000948-42",
+          "availability": "not found"
+        }
+      ],
+      "limitations": [
+        "Timing establishes sequence, not causality.",
+        "Evidence marked \u2018not found\u2019 may exist outside the retrieved public sources.",
+        "Similar trials are contextual benchmarks and are not causal proof.",
+        "Derivative reports sharing one underlying announcement count as one source family."
+      ]
+    },
+    "protocol": {
+      "url": "https://protocol-design-review-agent.vercel.app",
+      "landingHttpStatus": 200,
+      "health": {
+        "status": "ok",
+        "agentModeAvailable": true,
+        "model": "gpt-5.4",
+        "tools": [
+          "ClinicalTrials.gov",
+          "PubMed"
+        ]
+      },
+      "workflowReport": "../agents/protocol-design-agent/evals/hosted-smoke-result.json",
+      "workflowRunAt": "2026-12-02T00:16:55.639080+00:00",
+      "status": "complete",
+      "includedComparatorCount": 0
+    },
+    "registry": {
+      "url": "https://registry-change-review-agent.vercel.app",
+      "landingHttpStatus": 200,
+      "health": {
+        "status": "ok",
+        "modelAvailable": false
+      },
+      "goal": "Review registry changes for NCT02142738",
+      "status": "limited",
+      "runId": "772e8d3d-2bb3-4a1b-b33e-f84d83cf29cf",
+      "runtime": "deterministic",
+      "comparison": null,
+      "gaps": [
+        "Historical records could not be accessed. The current record does not establish what changed."
+      ],
+      "sources": [
+        {
+          "id": "NCT02142738-current-record",
+          "kind": "current",
+          "version": null,
+          "date": "2022-06-13",
+          "url": "https://clinicaltrials.gov/api/v2/studies/NCT02142738",
+          "retrievedAt": "2026-12-02T00:22:30.604Z",
+          "sha256": "29e6d38f9713057ce4dd140257dc6832fe0a553f237d4a38606f84eba4bf3f02",
+          "retrievalMode": null
+        }
+      ],
+      "publicCaptureToolsExcluded": true
+    }
+  }
+}

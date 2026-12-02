@@ -4,6 +4,12 @@ A small, bounded agent that takes an NCT ID or a study goal, retrieves available
 ClinicalTrials.gov records and prepares a source-backed change brief for a reviewer.
 It is the third workflow in the [Life Sciences Agents portfolio](../../README.md).
 
+**Live app:** [registry-change-review-agent.vercel.app](https://registry-change-review-agent.vercel.app/)
+
+The hosted app currently uses its labelled deterministic workflow. Model-directed
+SDK execution is available locally with a key; the hosted project needs its own
+server-side credential before that mode can run.
+
 ## Reviewer workflow
 
 1. Enter a single NCT ID, or a trial-identifying goal. No prompt configuration is required.
@@ -44,7 +50,7 @@ To reproduce the working example from a clean checkout, explicitly restore the
 npm run evidence:restore -- evals/keynote-history-capture.json
 ```
 
-The restore checks the current live record against the capture's fingerprint and
+The restore checks the current live record against the retained capture binding and
 retains original capture dates. If that check fails, refresh the browser capture;
 do not edit the fingerprint to force a match. The app does not silently load this
 report or use synthetic fixtures as evidence. This machine's source cache is
@@ -138,15 +144,20 @@ contract and direct downloads still return 403 in this environment.
 The fallback uses records actually captured from the normal public history pages.
 It does not circumvent access controls or present captures as fresh API downloads.
 Source evidence includes original page text, URL, capture time, displayed version,
-matching history-table date and exact passages for projected fields. The source
-cache is under ignored `.runs/history/`. An initial browser capture is an
+matching history-table date and exact passages for projected fields. The local source
+cache is under ignored `.runs/history/`. Hosted builds package the same genuine
+KEYNOTE-024 capture in `evidence/history/NCT02142738.json` as read-only evidence. An initial browser capture is an
 **operator-assisted acquisition step**, not an autonomous browser capability of
 the deployed SDK runtime. Other trials without accessible history or captures
 still return an explicit limitation.
 
-Before using captured history, the current live record's parsed-JSON fingerprint
-must match the fingerprint retained when the captures were imported. A changed
-current record invalidates this fallback. A selected version missing from the
+Before using captured history, the live record must match the retained current
+source. Its original full JSON hash remains unchanged. When that hash differs,
+a hash-verified copy of the original record permits comparison after excluding
+only `derivedSection.miscInfoModule.versionHolder`, the daily dataset publication
+marker. Every other field must still match, including all sponsor-submitted study
+content; a study change invalidates the fallback. Legacy bundles without the
+original record require an exact full hash match. A selected version missing from the
 capture remains unavailable; the current record is never substituted. All history
 index entries are preserved, so a partial cache cannot redefine “latest two”.
 
@@ -178,8 +189,9 @@ node --env-file=.env --experimental-strip-types src/server.ts
 Open [http://localhost:3001](http://localhost:3001). `PORT=3001` is supplied in the
 environment template so the protocol agent can remain on port 3000. The model key
 stays on the server. Without a key, the app runs the labelled deterministic evidence
-workflow. The server binds to loopback and checks browser origin; public hosting,
-user authentication and hosted access controls are not configured for this agent.
+workflow. The local server binds to loopback and checks browser origin. The public Vercel
+app checks its HTTPS origin and excludes the local capture-import tools.
+User authentication is not configured.
 
 The no-model CLI uses the same source and comparison controls:
 
@@ -191,6 +203,28 @@ The CLI exports a JSON report to stdout. Add shell redirection to retain it.
 Runs are in memory until downloaded or redirected; there is no hidden server-side
 review database. The source-evidence cache persists independently of run state.
 A browser disconnect aborts its active investigation.
+
+## Hosted deployment
+
+Vercel project: `registry-change-review-agent`, rooted at
+`agents/registry-change-agent` in this repository. `npm run build:vercel` builds
+only reviewer assets; `/api/health` and `/api/review/stream` are server functions
+with a 60-second limit. Capture pages and their ingestion route return 404 on
+the public deployment. Local capture import remains available on loopback.
+
+The build validates the retained primary-source capture and packages it separately
+from synthetic evaluation fixtures. Every historical review still retrieves the
+current live record and checks freshness before using a capture. Other trials
+need accessible history or additional genuine captures; missing history is never
+reported as no changes. The hosted filesystem is read-only evidence, not a durable
+run database. Download a report to retain it.
+
+Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL` as server-side Vercel environment
+variables, then redeploy to enable model-directed execution. Never use a public
+browser environment variable for the key. Without it, the UI labels the baseline.
+
+The [hosted smoke report](../../evals/hosted-apps-smoke.json) records the tested URL,
+actual runtime and observed comparison result.
 
 ## Evaluations and tracking
 
@@ -204,7 +238,7 @@ The [engineering report](evals/latest-results.json) records individual scenario
 IDs and outcomes, a run timestamp, Node version and SHA-256 of evaluated source,
 UI and evaluation files. CI runs typecheck, tests and evaluations independently
 of the other apps, then retains the JSON artifact for per-run regression tracking.
-The local verification run passed **44 tests** and **25 engineering scenarios**,
+The local verification run passed **51 tests** and **27 engineering scenarios**,
 with typecheck and JavaScript syntax checks passing. These checks include the HTTP
 streaming adapter and a static completion indicator.
 

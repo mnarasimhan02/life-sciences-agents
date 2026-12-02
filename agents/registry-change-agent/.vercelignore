@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules/
+.vercel/
+.runs/
+evals/
+tests/
+public/capture.html
+public/capture.js

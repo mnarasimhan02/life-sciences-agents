@@ -12,7 +12,8 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
     "eval": "node --experimental-strip-types evals/run.ts",
-    "evidence:restore": "node --experimental-strip-types src/restore-capture.ts"
+    "evidence:restore": "node --experimental-strip-types src/restore-capture.ts",
+    "build:vercel": "node --experimental-strip-types scripts/build-vercel.ts"
   },
   "dependencies": {
     "@openai/agents": "^0.22.0",

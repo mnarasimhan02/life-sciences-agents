@@ -1,7 +1,7 @@
 import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { validDate } from "./goal.ts";
 
 export type IndexCapture = {
@@ -24,6 +24,7 @@ export type CaptureBundle = {
   index: IndexCapture;
   pages: PageCapture[];
   currentSha256: string;
+  currentRecord?: Record<string, unknown>;
 };
 export type BrowserPayload = {
   studyVersion: number;
@@ -37,7 +38,7 @@ const obj = (v: unknown): Record<string, any> =>
     : {};
 const compact = (s: string) => s.replace(/\s+/g, " ").trim();
 export const defaultCaptureDirectory = fileURLToPath(
-  new URL("../.runs/history/", import.meta.url),
+  new URL(process.env.VERCEL ? "../evidence/history/" : "../.runs/history/", import.meta.url),
 );
 function identity(c: {
   nctId: string;
@@ -261,6 +262,19 @@ export function pagePayload(c: PageCapture): BrowserPayload {
     browserFields: fields,
   };
 }
+const digest = (payload: unknown) => createHash("sha256").update(JSON.stringify(payload)).digest("hex");
+function withoutDatasetMarker(payload: unknown): unknown {
+  const copy = JSON.parse(JSON.stringify(payload));
+  // Dataset publication metadata changes daily without a sponsor submission.
+  // Preserve every other byte of the parsed record, including all study fields.
+  if (copy?.derivedSection?.miscInfoModule) delete copy.derivedSection.miscInfoModule.versionHolder;
+  return copy;
+}
+export function currentMatchesCapture(bundle: CaptureBundle, payload: unknown): boolean {
+  if (digest(payload) === bundle.currentSha256) return true;
+  if (!bundle.currentRecord || digest(bundle.currentRecord) !== bundle.currentSha256) return false;
+  return digest(withoutDatasetMarker(bundle.currentRecord)) === digest(withoutDatasetMarker(payload));
+}
 export function validateBundle(bundle: CaptureBundle): void {
   if (
     bundle.schemaVersion !== 1 ||
@@ -268,6 +282,10 @@ export function validateBundle(bundle: CaptureBundle): void {
     !Array.isArray(bundle.pages)
   )
     throw new Error("Invalid capture bundle.");
+  if (bundle.currentRecord && (
+    digest(bundle.currentRecord) !== bundle.currentSha256 ||
+    obj(obj(bundle.currentRecord.protocolSection).identificationModule).nctId !== bundle.index.nctId
+  )) throw new Error("The retained current record does not match its original fingerprint and study ID.");
   const history = obj(obj(indexPayload(bundle.index)).history)
     .changes as Array<{ version: number; date: string }>;
   const seen = new Set<number>();
@@ -308,6 +326,7 @@ export async function loadBundle(
   nctId: string,
   currentSha256: string,
   directory = defaultCaptureDirectory,
+  currentPayload?: unknown,
 ): Promise<CaptureBundle> {
   if (!/^NCT\d{8}$/.test(nctId)) throw new Error("Invalid study ID.");
   const raw = await readFile(join(directory, `${nctId}.json`));
@@ -315,7 +334,8 @@ export async function loadBundle(
     throw new Error("The capture bundle is too large.");
   const bundle = JSON.parse(raw.toString()) as CaptureBundle;
   validateBundle(bundle);
-  if (bundle.index.nctId !== nctId || bundle.currentSha256 !== currentSha256)
+  if (bundle.index.nctId !== nctId || (bundle.currentSha256 !== currentSha256 &&
+    (currentPayload === undefined || digest(currentPayload) !== currentSha256 || !currentMatchesCapture(bundle, currentPayload))))
     throw new Error(
       "The saved history no longer matches the current study record. Refresh its browser capture.",
     );
