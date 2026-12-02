@@ -32,8 +32,11 @@ jobs:
       - run: npm test
       - run: npm run build:vercel
       - run: npm run eval -- evals/latest-results.json
+      - run: npm run benchmark:endpoint
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: registry-change-evaluations
-          path: agents/registry-change-agent/evals/latest-results.json
+          path: |
+            agents/registry-change-agent/evals/latest-results.json
+            agents/registry-change-agent/evals/endpoint-benchmark-offline-results.json

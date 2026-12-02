@@ -1,4 +1,10 @@
 import {
+  reviewQueue,
+  appendHighlighted,
+  highlightedDifference,
+  changedPassages,
+} from "./review-queue.js";
+import {
   plainText as text,
   enteredStudyId,
   assertRequestedStudy,
@@ -32,7 +38,7 @@ function finish(label) {
   $("progress-icon").textContent = "✓";
   $("progress-title").textContent = label;
   $("start").disabled = false;
-  for (const id of ["goal","from-date","to-date"]) $(id).disabled = false;
+  for (const id of ["goal", "from-date", "to-date"]) $(id).disabled = false;
   $("cancel").hidden = true;
   controller = null;
 }
@@ -47,7 +53,13 @@ function render(report) {
         : "REVIEW FINISHED · LIMITED EVIDENCE";
   $("headline").textContent = text(report.headline);
   $("reviewed-study").replaceChildren();
-  if (report.nctId) $("reviewed-study").append(link(`Study reviewed: ${report.nctId}`, `https://clinicaltrials.gov/study/${report.nctId}`));
+  if (report.nctId)
+    $("reviewed-study").append(
+      link(
+        `Study reviewed: ${report.nctId}`,
+        `https://clinicaltrials.gov/study/${report.nctId}`,
+      ),
+    );
   $("study-title").textContent = text(report.title);
   $("summary").textContent = text(report.summary);
   $("scope-note").textContent = text(report.scopeNote);
@@ -70,42 +82,48 @@ function render(report) {
   $("gaps").replaceChildren(...report.gaps.map((g) => node("li", g)));
   $("changes").replaceChildren();
   $("changes-section").hidden = !report.comparison?.differences.length;
-  for (const change of report.comparison?.differences ?? []) {
-    const card = node("article", undefined, "change");
-    card.append(
-      node(
-        "span",
-        change.status === "changed" ? "Reported difference" : "Reporting gap",
-        `tag ${change.status === "changed" ? "" : "gap"}`,
-      ),
-      node("h4", change.label),
+  const queue = reviewQueue(report);
+  if (report.comparison)
+    $("summary").textContent = queue.length
+      ? `${queue.map((row) => row.title).join(", ")} have recorded differences. Use the review queue to inspect the evidence before citing this trial as a precedent.`
+      : "No differences found in the comparable reported fields. This does not establish clinical equivalence.";
+  $("headline").textContent = report.comparison
+    ? `${queue.length} review items`
+    : text(report.headline);
+  for (const row of queue) {
+    const card = node("button", undefined, "queue-row");
+    card.type = "button";
+    const copy = node("span");
+    copy.append(
+      node("strong", row.title),
+      node("span", row.summary, "queue-summary"),
     );
-    const row = node("div", undefined, "before-after");
-    for (const [label, observation] of [
-      ["Earlier record", change.before],
-      ["Later record", change.after],
-    ]) {
-      const col = node("div");
-      col.append(
-        node("strong", label),
-        node(
-          "div",
-          observation.present ? value(observation.value) : "Not reported",
-          "value",
-        ),
-      );
-      const source = report.sources.find((s) => s.id === observation.sourceId);
-      if (source)
-        col.append(
-          link(`Registry version ${source.version + 1}`, source.recordUrl),
-        );
-      row.append(col);
-    }
-    card.append(
-      row,
-      node("p", `Reviewer follow-up: ${change.nextStep}`, "next"),
-    );
+    card.append(copy, node("span", row.action, "queue-action"));
+    card.addEventListener("click", () => openEvidence(row, report));
     $("changes").append(card);
+  }
+  $("archive-alignment").textContent = report.archiveAlignment ?? "";
+  $("pair-form").hidden = !(report.versions?.length > 1);
+  for (const id of ["before-version", "after-version"]) {
+    $(id).replaceChildren();
+    for (const v of report.versions ?? []) {
+      const option = node(
+        "option",
+        `Version ${v.version + 1} · ${date(v.date)}`,
+      );
+      option.value = String(v.version);
+      $(id).append(option);
+    }
+  }
+  if (report.versions?.length) {
+    $("before-version").value = String(
+      report.sources.find((s) => s.id === report.comparison?.beforeId)
+        ?.version ?? report.versions[0].version,
+    );
+    $("after-version").value = String(
+      report.sources.find((s) => s.id === report.comparison?.afterId)
+        ?.version ?? report.versions.at(-1).version,
+    );
   }
   $("sources").replaceChildren();
   for (const source of report.sources) {
@@ -152,7 +170,7 @@ $("goal-form").addEventListener("submit", async (event) => {
   if (controller) return;
   controller = new AbortController();
   const active = controller;
-  for (const id of ["goal","from-date","to-date"]) $(id).disabled = true;
+  for (const id of ["goal", "from-date", "to-date"]) $(id).disabled = true;
   $("start").disabled = true;
   $("cancel").hidden = false;
   $("error").hidden = true;
@@ -161,7 +179,7 @@ $("goal-form").addEventListener("submit", async (event) => {
   $("steps").replaceChildren();
   $("progress").open = true;
   $("progress").classList.add("running");
-  $("progress-title").textContent = "Investigation in progress";
+  $("progress-title").textContent = "Comparing archived records";
   $("progress-icon").textContent = "";
   began = performance.now();
   clock = setInterval(() => {
@@ -169,7 +187,15 @@ $("goal-form").addEventListener("submit", async (event) => {
       `${((performance.now() - began) / 1000).toFixed(1)}s`;
   }, 150);
   try {
-    const request = { goal: $("goal").value };
+    const request = {
+      goal:
+        $("goal").value +
+        ($("pair-mode").value === "first-latest" ? " first to latest" : ""),
+    };
+    if ($("pair-mode").value === "custom") {
+      request.beforeVersion = Number($("before-version").value);
+      request.afterVersion = Number($("after-version").value);
+    }
     if ($("from-date").value) request.fromDate = $("from-date").value;
     if ($("to-date").value) request.toDate = $("to-date").value;
     const response = await fetch("/api/review/stream", {
@@ -210,9 +236,7 @@ $("goal-form").addEventListener("submit", async (event) => {
       }
     }
     if (!received)
-      throw new Error(
-        "The investigation ended without a review. Please retry.",
-      );
+      throw new Error("The comparison ended without a result. Please retry.");
     assertRequestedStudy(request.goal, received);
     render(received);
     finish(
@@ -220,7 +244,7 @@ $("goal-form").addEventListener("submit", async (event) => {
         ? "Review complete"
         : received.status === "needs-input"
           ? "Choose the study to continue"
-          : "Investigation finished with limitations",
+          : "Comparison finished with limitations",
     );
     $("progress").open = false;
   } catch (error) {
@@ -283,9 +307,8 @@ $("download").addEventListener("click", () => {
 fetch("/api/health")
   .then((r) => r.json())
   .then((h) => {
-    $("mode").textContent = h.modelAvailable
-      ? "Autonomous investigation available"
-      : "Bounded evidence workflow · model not configured";
+    $("mode").textContent =
+      "Comparisons use reported registry values. Source gaps stay visible.";
   })
   .catch(() => {
     $("mode").textContent = "Service unavailable";
@@ -293,10 +316,15 @@ fetch("/api/health")
 
 $("try-example").addEventListener("click", () => {
   if (controller) return;
+  $("result").hidden = true;
+  $("activity").hidden = true;
+  latest = null;
+  $("custom-pair").hidden = true;
   exampleStudyId = "NCT02142738";
-  $("goal").value = "Review registry changes for NCT02142738";
+  $("goal").value = "NCT02142738";
   $("from-date").value = "";
   $("to-date").value = "";
+  $("pair-mode").value = "latest-two";
   $("goal").focus();
 });
 
@@ -307,43 +335,224 @@ $("help-example").addEventListener("click", () => {
   $("try-example").click();
 });
 
-fetch("/examples.json")
-  .then(response => { if (!response.ok) throw new Error("Examples unavailable"); return response.json(); })
-  .then(catalog => {
-    $("example-selection").textContent = catalog.note;
-    for (const choice of catalog.comparisons) {
-      const card = node("div",undefined,"comparison-choice");
-      const button = node("button",`Version ${choice.before.displayVersion} → ${choice.after.displayVersion}`,"secondary");
-      button.type = "button";
-      button.addEventListener("click",() => {
-        if (controller) return;
-        exampleStudyId = choice.nctId;
-        $("goal").value = `Review registry changes for ${choice.nctId}`;
-        $("from-date").value = choice.fromDate;
-        $("to-date").value = choice.toDate;
-        $("result").hidden = true;
-        $("activity").hidden = true;
-        $("error").hidden = true;
-        latest = null;
-        $("example-selection").textContent = `Loaded ${choice.nctId}: ${date(choice.fromDate)} to ${date(choice.toDate)}. Select Review changes to retrieve and compare the records.`;
-        $("start").focus();
-      });
-      card.append(button,node("p",`${date(choice.fromDate)} → ${date(choice.toDate)}`),link("Earlier source",choice.before.url),document.createTextNode(" · "),link("Later source",choice.after.url));
-      $("comparison-examples").append(card);
-    }
-  })
-  .catch(() => { $("example-selection").textContent = "Comparison choices could not be loaded. Retry or enter a study ID and dates above."; });
-
 $("goal").addEventListener("input", () => {
+  const priorId = latest?.nctId ?? exampleStudyId;
   if (!controller) {
     $("result").hidden = true;
     $("activity").hidden = true;
     latest = null;
   }
-  if (exampleStudyId && enteredStudyId($("goal").value) !== exampleStudyId) {
+  if (priorId && enteredStudyId($("goal").value) !== priorId) {
     $("from-date").value = "";
     $("to-date").value = "";
     exampleStudyId = null;
-    $("example-selection").textContent = "Example dates cleared. Your entered study will be retrieved independently; choose dates if needed.";
+    $("pair-mode").value = "latest-two";
+    $("pair-form").hidden = true;
+    $("custom-pair").hidden = true;
   }
 });
+
+$("pair-mode").addEventListener("change", () => {
+  $("custom-pair").hidden = $("pair-mode").value !== "custom";
+});
+$("pair-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  $("goal-form").requestSubmit();
+});
+$("evidence-close").addEventListener("click", () =>
+  $("evidence-dialog").close(),
+);
+function appendTokens(parent, tokens) {
+  appendHighlighted(document, parent, tokens);
+}
+
+function openEvidence(row, report) {
+  $("evidence-title").textContent = row.title;
+  const content = $("evidence-content");
+  content.replaceChildren();
+  for (const change of row.items) {
+    content.append(node("h3", change.label));
+    const before = change.before.passage ?? value(change.before.value),
+      after = change.after.passage ?? value(change.after.value);
+    const diff = highlightedDifference(before, after);
+    const pair = node("div", undefined, "before-after");
+    for (const [label, observation, tokens] of [
+      ["Earlier record", change.before, diff.before],
+      ["Later record", change.after, diff.after],
+    ]) {
+      const col = node("div");
+      const source = report.sources.find(
+        (source) => source.id === observation.sourceId,
+      );
+      col.append(
+        node(
+          "strong",
+          `${label} · version ${(source?.version ?? 0) + 1} · ${date(source?.date)}`,
+        ),
+      );
+      const excerpt = node("p", undefined, "value");
+      appendTokens(excerpt, changedPassages(tokens));
+      col.append(excerpt);
+      if (source) col.append(link("Open registry source", source.recordUrl));
+      pair.append(col);
+    }
+    content.append(pair);
+    if (diff.limited)
+      content.append(
+        node(
+          "p",
+          "This text exceeds the phrase-highlighting limit. Open the full excerpts below.",
+        ),
+      );
+    const full = node("details");
+    full.append(
+      node("summary", "Full retained excerpts"),
+      node("h4", "Earlier"),
+      node("pre", before),
+      node("h4", "Later"),
+      node("pre", after),
+    );
+    for (const observation of [change.before, change.after]) {
+      const source = report.sources.find(
+        (source) => source.id === observation.sourceId,
+      );
+      if (!source) continue;
+      const recordDetails = node("details");
+      recordDetails.append(
+        node(
+          "summary",
+          `Retained record and retrieval details · version ${source.version + 1}`,
+        ),
+        node(
+          "p",
+          `Record date: ${date(source.date)}. ${source.retrievalMode === "browser-capture" ? "Captured" : "Retrieved"}: ${date(source.retrievedAt)}.`,
+        ),
+        link("Open full registry record", source.recordUrl),
+      );
+      if (source.payload?.browserCapture?.pageText)
+        recordDetails.append(
+          node("pre", source.payload.browserCapture.pageText),
+        );
+      full.append(recordDetails);
+    }
+    content.append(full);
+  }
+  if (row.id === "primary") {
+    const term = node("input");
+    term.setAttribute("aria-label", "Wording to locate");
+    term.maxLength = 120;
+    const primary = row.items[0];
+    const later = value(primary.after.value);
+    term.value = later.match(/(?:Month|Week|Year)\s+\d+/i)?.[0] ?? "";
+    term.placeholder = "Exact wording to locate";
+    content.append(
+      node("h3", "Endpoint reporting question"),
+      node(
+        "p",
+        "When did this wording first appear, and was it in registered primary outcomes or posted results?",
+      ),
+      term,
+    );
+    const investigate = node("button", "Investigate reporting history");
+    investigate.type = "button";
+    const output = node("div");
+    investigate.addEventListener("click", async () => {
+      if (!term.value.trim()) {
+        output.replaceChildren(node("p", "Enter wording to locate."));
+        return;
+      }
+      investigate.disabled = true;
+      output.replaceChildren(
+        node("p", "Inspecting available versions and supporting sources…"),
+      );
+      try {
+        const afterSource = report.sources.find(
+          (s) => s.id === report.comparison.afterId,
+        );
+        const response = await fetch("/api/investigate", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            nctId: report.nctId,
+            term: term.value,
+            throughVersion: afterSource.version,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok)
+          throw new Error(result.error ?? "Investigation unavailable");
+        if (result.nctId !== report.nctId)
+          throw new Error("Study identity mismatch");
+        output.replaceChildren(
+          node("h3", "What the investigation found"),
+          node("p", result.answer),
+          node(
+            "p",
+            result.runtime === "tool-using-agent"
+              ? "Tool-assisted endpoint investigation"
+              : "Evidence search of the available archived records",
+          ),
+        );
+        const supportingObservation = result.observations.find(
+          (observation) =>
+            observation.version + 1 === result.firstObservedVersion,
+        );
+        if (supportingObservation)
+          output.append(
+            link(
+              `Source for the first observed match: version ${result.firstObservedVersion}`,
+              supportingObservation.url,
+            ),
+          );
+        for (const observation of result.observations) {
+          const entry = node("div", undefined, "source");
+          entry.append(
+            link(
+              `Version ${observation.version + 1} · ${date(observation.date)}`,
+              observation.url,
+            ),
+          );
+          if (observation.excerpt)
+            entry.append(node("blockquote", observation.excerpt));
+          entry.append(
+            node(
+              "p",
+              `Wording in registered outcome text: ${observation.registeredMatch ? "found" : "not found"}. In posted results: ${observation.resultsMatch === null ? "not established" : observation.resultsMatch ? "found" : "not found"}.`,
+            ),
+          );
+          if (observation.resultsFirstSubmitDate)
+            entry.append(
+              node(
+                "p",
+                `Recorded first results-submission date: ${date(observation.resultsFirstSubmitDate)}. This date alone does not explain the wording change.`,
+              ),
+            );
+          output.append(entry);
+        }
+        output.append(node("h3", "What remains unresolved"));
+        for (const gap of result.limitations) output.append(node("p", gap));
+        if (result.supportingSources.length)
+          output.append(node("h3", "Documents to review next"));
+        for (const source of result.supportingSources) {
+          const a = node("a", source.title);
+          a.href = source.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          output.append(
+            a,
+            node(
+              "p",
+              "Located from retrieved metadata; full text not reviewed.",
+            ),
+          );
+        }
+      } catch (error) {
+        output.replaceChildren(node("p", error.message));
+      } finally {
+        investigate.disabled = false;
+      }
+    });
+    content.append(investigate, output);
+  }
+  $("evidence-dialog").showModal();
+}

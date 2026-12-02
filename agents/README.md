@@ -11,8 +11,8 @@ Runnable agents live in this directory.
 | Trial Registry Change Review | [Vercel app](https://registry-change-review-agent.vercel.app/) | [registry-change-agent](registry-change-agent) |
 
 Each project builds from its own directory in this repository. See each README
-for evidence limits, setup and evaluations. Registry hosting currently runs its
-labelled deterministic workflow pending a separate server-side model credential.
+for evidence limits, setup and evaluations. Registry comparison is deterministic; its endpoint investigator defaults to a
+bounded evidence search with an opt-in model tool loop.
 
 The [trial-evidence-agent CLI](trial-evidence-agent) is a supporting investigation
 prototype with explicit state, bounded tools, replanning and machine-readable traces.

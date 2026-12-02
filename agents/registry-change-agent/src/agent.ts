@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { resolveGoal, selectVersions } from "./goal.ts";
-import { compareRecords, readField } from "./compare.ts";
+import { compareRecords, readField, canonical } from "./compare.ts";
 import {
   parseVersions,
   protocol,
@@ -289,6 +289,20 @@ export async function deterministicDriver(session: Session): Promise<void> {
 }
 export function reportFor(state: State): Report {
   const source = state.sources.find((s) => s.kind === "current");
+  const newest = state.versions.at(-1);
+  const archived = state.sources.find(
+    (s) => s.kind === "historical" && s.version === newest?.version,
+  );
+  const alignment =
+    source &&
+    archived &&
+    (source.sourceFormat ?? "registry-json") ===
+      (archived.sourceFormat ?? "registry-json")
+      ? canonical(protocol(source.payload) as Json) ===
+        canonical(protocol(archived.payload) as Json)
+        ? "Newest archived study content matches the current registered study content."
+        : "The newest archived study content differs from the current record. This comparison still uses the two archived versions shown."
+      : "Current-to-archive content equivalence has not been verified. Submission and posting dates alone do not establish a content change.";
   const title = record(
     protocol(source?.payload).identificationModule,
   ).briefTitle;
@@ -376,6 +390,8 @@ export function reportFor(state: State): Report {
     trace: state.trace,
     candidates: state.candidates,
     toolCalls: state.calls,
+    versions: state.versions,
+    archiveAlignment: `Newest archived submission: ${newest ? `version ${newest.version + 1}, ${newest.date ?? "date unavailable"}` : "unavailable"}. Current registry posting: ${source?.date ?? "date unavailable"}. ${alignment}`,
   };
 }
 export class RegistryChangeAgent {

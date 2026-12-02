@@ -418,12 +418,132 @@ footer {
   }
 }
 
-.comparison-examples { margin:24px 0; }
-#comparison-examples { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px; }
-.comparison-choice { padding:16px;border:1px solid #dbe3eb;border-radius:12px; }
-.comparison-choice p { font-size:0.9rem; }
-.comparison-choice a { font-size:0.85rem; }
+.comparison-examples {
+  margin: 24px 0;
+}
+#comparison-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.comparison-choice {
+  padding: 16px;
+  border: 1px solid #dbe3eb;
+  border-radius: 12px;
+}
+.comparison-choice p {
+  font-size: 0.9rem;
+}
+.comparison-choice a {
+  font-size: 0.85rem;
+}
 
-.study-examples { margin:20px 0; }
-.study-examples > summary { cursor:pointer;font-weight:600;color:#12675f; }
-#reviewed-study { font-weight:600; }
+.study-examples {
+  margin: 20px 0;
+}
+.study-examples > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #12675f;
+}
+#reviewed-study {
+  font-weight: 600;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  max-width: 100%;
+}
+#goal {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+.text-button {
+  background: transparent;
+  color: #12675f;
+  padding-left: 0;
+  text-decoration: underline;
+}
+.queue-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: #172238;
+  border: 1px solid #dbe3eb;
+  margin: 12px 0;
+  padding: 20px;
+}
+.queue-row:hover {
+  background: #f1f7f6;
+}
+.queue-summary {
+  display: block;
+  font-weight: 400;
+  color: #526079;
+  margin-top: 6px;
+}
+.queue-action {
+  color: #12675f;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+#evidence-dialog {
+  width: min(1100px, 95vw);
+  max-height: 90vh;
+  border: 1px solid #dbe3eb;
+  border-radius: 16px;
+  padding: 28px;
+  overflow: auto;
+}
+#evidence-dialog::backdrop {
+  background: rgb(17 30 48 / 45%);
+}
+mark {
+  background: #fff0b3;
+  color: inherit;
+}
+pre {
+  white-space: pre-wrap;
+  font: inherit;
+  font-size: 14px;
+}
+#pair-form {
+  margin: 24px 0;
+  padding: 16px;
+  background: #f5f7fa;
+}
+#pair-form select {
+  margin: 8px;
+}
+#custom-pair {
+  margin: 12px 0;
+}
+details {
+  margin: 18px 0;
+}
+summary {
+  cursor: pointer;
+}
+blockquote {
+  border-left: 3px solid #6db2a5;
+  margin: 12px 0;
+  padding-left: 16px;
+}
+@media (max-width: 640px) {
+  .queue-row {
+    display: block;
+  }
+  .queue-action {
+    display: block;
+    margin-top: 12px;
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "suite": "trial-precedent-endpoint-live-v1",
+  "runAt": "2026-12-02T01:04:28.542Z",
+  "baseUrl": "http://127.0.0.1:3001",
+  "clinicalValidation": false,
+  "passed": true,
+  "newestPair": {
+    "beforeVersion": 48,
+    "afterVersion": 49,
+    "reviewItems": 3
+  },
+  "firstLatest": {
+    "enrollmentQueueItems": 1,
+    "enrollmentSummary": "300 estimated → 305 actual"
+  },
+  "investigation": {
+    "nctId": "NCT02142738",
+    "term": "Month 6",
+    "runtime": "bounded-evidence-search",
+    "status": "evidence-found-with-limits",
+    "firstObservedVersion": 48,
+    "firstAppearanceEstablished": false,
+    "answer": "“Month 6” appears in registered primary outcome text in version 48 (2021-06-08). This is the earliest match among the inspected records, not a proven first registry appearance.",
+    "observations": [
+      {
+        "version": 0,
+        "date": "2014-05-16",
+        "sourceId": "NCT02142738-historical-0",
+        "url": "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=1",
+        "sha256": "fee15c599f34444d006b4216492dc8deaf7e91f514874841ed67c0cbf54c6640",
+        "registeredOutcomeReported": true,
+        "registeredMatch": false,
+        "resultsMatch": null,
+        "excerpt": null,
+        "resultsFirstSubmitDate": null
+      },
+      {
+        "version": 47,
+        "date": "2021-06-08",
+        "sourceId": "NCT02142738-historical-47",
+        "url": "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=48",
+        "sha256": "acb7599e065deb106e06364a0ab88e04944b81587e7f89d13e96babd256dfc95",
+        "registeredOutcomeReported": true,
+        "registeredMatch": true,
+        "resultsMatch": null,
+        "excerpt": "Progression Free Survival (PFS) Rate at Month 6\nPFS was defined as the time from randomization to documented disease progression per Response Evaluation Criteria in Solid Tumors version 1.1 (RECIST 1.1) or d",
+        "resultsFirstSubmitDate": null
+      },
+      {
+        "version": 48,
+        "date": "2022-05-17",
+        "sourceId": "NCT02142738-historical-48",
+        "url": "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=49",
+        "sha256": "9f406d7ca4cda60f0c650e1e6a5ec99720a0af172e6f66d9572d2936d75e38eb",
+        "registeredOutcomeReported": true,
+        "registeredMatch": true,
+        "resultsMatch": null,
+        "excerpt": "Progression Free Survival (PFS) Rate at Month 6\nPFS was defined as the time from randomization to documented disease progression per Response Evaluation Criteria in Solid Tumors version 1.1 (RECIST 1.1) or d",
+        "resultsFirstSubmitDate": null
+      }
+    ],
+    "uninspectedVersions": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "supportingSources": [
+      {
+        "kind": "protocol-link",
+        "title": "Study Protocol and Statistical Analysis Plan",
+        "url": "https://cdn.clinicaltrials.gov/large-docs/38/NCT02142738/Prot_SAP_000.pdf",
+        "sourceUrl": "https://clinicaltrials.gov/study/NCT02142738",
+        "retrievedAt": "2026-12-02T01:04:27.801Z",
+        "reviewed": false
+      },
+      {
+        "kind": "publication-candidate",
+        "title": "Ivonescimab: promise or reality for advanced non-small cell lung cancer?",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41510379/",
+        "sourceUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT02142738%22&format=json&pageSize=5",
+        "retrievedAt": "2026-12-02T01:04:28.526Z",
+        "reviewed": false
+      },
+      {
+        "kind": "publication-candidate",
+        "title": "Setting the standard: empirical benchmarks for case-level site-central discordance in radiographic endpoints in oncology clinical trials.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42733787/",
+        "sourceUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT02142738%22&format=json&pageSize=5",
+        "retrievedAt": "2026-12-02T01:04:28.527Z",
+        "reviewed": false
+      },
+      {
+        "kind": "publication-candidate",
+        "title": "Efficacy and safety of immunotherapy in driver mutation-negative advanced non-small cell lung cancer: A systematic review and meta-analysis.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42555694/",
+        "sourceUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT02142738%22&format=json&pageSize=5",
+        "retrievedAt": "2026-12-02T01:04:28.527Z",
+        "reviewed": false
+      },
+      {
+        "kind": "publication-candidate",
+        "title": "Sunvozertinib Monotherapy in Advanced Lung Adenocarcinoma with &lt;i&gt;EGFR&lt;/i&gt; Exon 20 Insertion and High PD-L1 Expression: A Case Report.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40989771/",
+        "sourceUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT02142738%22&format=json&pageSize=5",
+        "retrievedAt": "2026-12-02T01:04:28.527Z",
+        "reviewed": false
+      },
+      {
+        "kind": "publication-candidate",
+        "title": "Efficacy and safety of immune checkpoint inhibitors for brain metastases of non-small cell lung cancer: a systematic review and network meta-analysis.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40308503/",
+        "sourceUrl": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22NCT02142738%22&format=json&pageSize=5",
+        "retrievedAt": "2026-12-02T01:04:28.527Z",
+        "reviewed": false
+      }
+    ],
+    "limitations": [
+      "46 earlier versions could not establish presence or absence of the wording. The first registry appearance is unresolved.",
+      "Posted results content was not available in every inspected representation. Registered outcome text does not establish the originally planned protocol measure.",
+      "No protocol amendment, reason for change, semantic equivalence, or suitability as a protocol precedent has been established.",
+      "Linked protocols and publication candidates were located but their full contents have not been reviewed. A search hit alone does not explain the registry change."
+    ],
+    "actions": [
+      "Verified NCT02142738; 49 versions are in scope.",
+      "Read version 1: wording not found in the reported primary outcome text.",
+      "Read version 48: wording found in registered primary outcome text.",
+      "Read version 49: wording found in registered primary outcome text.",
+      "Supporting-source lookup completed."
+    ],
+    "versionReadAttempts": 3,
+    "amendmentEstablished": false,
+    "clinicalPrecedentEstablished": false
+  },
+  "limitations": "Engineering smoke check on one incomplete captured archive; does not validate clinical suitability, actual first registry appearance, or protocol amendment history."
+}

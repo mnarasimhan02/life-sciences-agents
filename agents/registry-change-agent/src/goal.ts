@@ -26,6 +26,16 @@ export function resolveGoal(request: Request): {
     throw new Error("Review one study at a time. Enter a single NCT ID.");
   if (/\bNCT\d/i.test(request.goal) && !ids.length)
     throw new Error("An NCT ID must contain NCT followed by eight digits.");
+  const explicit =
+    request.beforeVersion !== undefined || request.afterVersion !== undefined;
+  if (
+    explicit &&
+    (!Number.isInteger(request.beforeVersion) ||
+      !Number.isInteger(request.afterVersion) ||
+      request.beforeVersion! < 0 ||
+      request.beforeVersion! >= request.afterVersion!)
+  )
+    throw new Error("Choose two ordered archived versions.");
   const dates = request.goal.match(/\b\d{4}-\d{2}-\d{2}\b/g) ?? [];
   if (dates.length > 2)
     throw new Error("Specify at most two comparison dates.");
@@ -57,14 +67,21 @@ export function resolveGoal(request: Request): {
     throw new Error(
       "For a dated comparison, specify the boundary dates in YYYY-MM-DD format.",
     );
-  const recent =
-    /\b(recent|latest update|last update|latest two|last two|most recent change)\b/i.test(
-      request.goal,
-    );
+  const firstLatest = /\b(first|earliest)\b/i.test(request.goal);
   return {
     nctId: ids[0] ?? null,
     scope: {
-      mode: fromDate ? "date-range" : recent ? "latest-two" : "first-latest",
+      ...(explicit
+        ? {
+            beforeVersion: request.beforeVersion!,
+            afterVersion: request.afterVersion!,
+          }
+        : {}),
+      mode: fromDate
+        ? "date-range"
+        : firstLatest
+          ? "first-latest"
+          : "latest-two",
       fromDate,
       toDate,
     },
@@ -72,6 +89,15 @@ export function resolveGoal(request: Request): {
 }
 export function selectVersions(versions: Version[], scope: Scope): Version[] {
   const ordered = [...versions].sort((a, b) => a.version - b.version);
+  if (scope.beforeVersion !== undefined) {
+    const pair = [
+      ordered.find((v) => v.version === scope.beforeVersion),
+      ordered.find((v) => v.version === scope.afterVersion),
+    ];
+    if (!pair[0] || !pair[1])
+      throw new Error("The chosen versions are not listed for this study.");
+    return pair as Version[];
+  }
   if (ordered.length < 2)
     throw new Error(
       "At least two historical versions are needed for a comparison.",

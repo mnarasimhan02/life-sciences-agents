@@ -5,9 +5,17 @@ export type Json =
   | string
   | Json[]
   | { [key: string]: Json };
-export type Request = { goal: string; fromDate?: string; toDate?: string };
+export type Request = {
+  goal: string;
+  fromDate?: string;
+  toDate?: string;
+  beforeVersion?: number;
+  afterVersion?: number;
+};
 export type Scope = {
   mode: "first-latest" | "latest-two" | "date-range";
+  beforeVersion?: number;
+  afterVersion?: number;
   fromDate: string | null;
   toDate: string | null;
 };
@@ -94,6 +102,8 @@ export type Report = {
   trace: Trace[];
   candidates: Candidate[];
   toolCalls: number;
+  versions?: Version[];
+  archiveAlignment?: string;
 };
 export type Event =
   | { type: "progress"; trace: Trace }
@@ -107,4 +117,5 @@ export interface Registry {
     signal: AbortSignal,
   ): Promise<Source>;
   search(query: string, signal: AbortSignal): Promise<Candidate[]>;
+  retainedVersionIds?(nctId: string): number[] | null;
 }

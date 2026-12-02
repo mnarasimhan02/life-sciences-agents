@@ -17,7 +17,7 @@ const fields = [
     "designModule.enrollmentInfo.count",
     "Number of participants",
     "Enrollment",
-    "Check the enrollment rationale and whether a statistical review is needed.",
+    "Check the source count and whether enrollment is estimated or actual.",
   ],
   [
     "designModule.enrollmentInfo.type",

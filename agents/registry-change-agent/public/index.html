@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Registry Change Review · Life Sciences Agents</title>
+    <title>Trial precedent review · Life Sciences Agents</title>
     <link rel="stylesheet" href="/style.css" />
     <script type="module" src="/app.js"></script>
   </head>
@@ -13,191 +13,51 @@
         >Registry Change Review<span>Life Sciences Agents</span></a
       >
       <div class="header-actions">
-        <button
-          id="help-open"
-          class="secondary"
-          type="button"
-          aria-haspopup="dialog"
-        >
-          Help</button
+        <button id="help-open" class="secondary" type="button">Help</button
         ><span class="codex">〈〉 Built with Codex</span>
       </div>
     </header>
-    <dialog id="help-dialog" aria-labelledby="help-title">
-      <div class="help-heading">
-        <h2 id="help-title">How to review registry changes</h2>
-        <button
-          id="help-close"
-          class="secondary"
-          type="button"
-          aria-label="Close help"
-        >
-          Close
-        </button>
-      </div>
-      <p>
-        Use this review to check what a trial’s registry record reports at two
-        points in time and identify questions for the study team.
-      </p>
-      <h3>Try the real example</h3>
-      <p>
-        <a
-          href="https://clinicaltrials.gov/study/NCT02142738"
-          target="_blank"
-          rel="noopener noreferrer"
-          >NCT02142738 — KEYNOTE-024 lung cancer study</a
-        >
-      </p>
-      <ol class="help-flow">
-        <li>
-          <strong>Load the study.</strong> Close Help, open <b>Optional: try a documented real study</b>, and select
-          <b>Try a real study</b>. The goal becomes “Review registry changes for
-          NCT02142738”.
-        </li>
-        <li>
-          <strong>Choose your scope.</strong> Leave the dates empty to compare
-          the first and latest available versions. Or choose one of the three
-          dated comparison buttons below the example study. Each button fills
-          the dates; select Review changes to run a fresh comparison.
-        </li>
-        <li>
-          <strong>Start the investigation.</strong> Select
-          <b>Review changes</b>. The agent verifies the study, looks for its
-          history and retrieves the records needed for comparison. Expand the
-          progress panel to follow its actions.
-        </li>
-        <li>
-          <strong>Read the outcome.</strong> When both versions are available,
-          start with the summary, then inspect each earlier/later value and its
-          linked source. A reporting gap means a value was not reported in one
-          version; it does not prove an addition or removal.
-        </li>
-        <li>
-          <strong>Follow up and save.</strong> Use the reviewer follow-up beside
-          each difference. Select <b>Download review</b> for the brief or
-          <b>Download evidence record</b> for the retained supporting records.
-        </li>
-      </ol>
-      <h3>What happens with this example today?</h3>
-      <p>
-        This example has source-linked records captured from the registry’s
-        public history pages. The default goal compares the first and latest
-        versions. “Latest update” compares the two most recent versions. The
-        review labels captured evidence and its dates. If the current study
-        record changes, the saved evidence must be refreshed before it can be
-        used. Other studies may still have unavailable history.
-      </p>
-      <h3>Other goals you can enter</h3>
-      <ul>
-        <li>
-          “Review the latest update for NCT02142738” — requests the two most
-          recent listed versions.
-        </li>
-        <li>
-          “Review registry changes for NCT02142738 from 2014-05-16 to
-          2022-05-17” — requests records at or before those dates; comparison
-          requires both records to be available.
-        </li>
-        <li>
-          “Find the KEYNOTE-024 study and review its registry changes” —
-          searches for the study and asks you to choose if several studies
-          match.
-        </li>
-      </ul>
-      <h3>What this review cannot tell you</h3>
-      <p>
-        Registry differences alone do not explain why a change occurred or
-        establish its clinical importance, statistical adequacy or regulatory
-        acceptance. A comparison of two versions can miss intermediate changes
-        and reversions. Review the full protocol and amendment rationale with
-        the study team when those questions matter.
-      </p>
-      <button id="help-example" type="button">Load the real example</button>
-    </dialog>
     <main>
       <section class="intro">
-        <span class="eyebrow">TRIAL RECORD REVIEW</span>
-        <h1>See what changed.<br />Know what to review.</h1>
+        <span class="eyebrow">TRIAL PRECEDENT REVIEW</span>
+        <h1>See what changed.<br />Know what to investigate.</h1>
         <p>
-          Give the agent a trial ID or a study goal. It finds available registry
-          versions, checks the reported differences and prepares a brief with
-          linked evidence.
+          Assess a trial as a protocol precedent. Compare recorded changes
+          first, then investigate an endpoint question when the records leave
+          uncertainty.
         </p>
       </section>
       <form id="goal-form">
-        <label for="goal">Enter your study’s NCT ID or search for a study</label
-        ><textarea
+        <label for="goal">NCT ID or ClinicalTrials.gov link</label
+        ><input
           id="goal"
-          maxlength="3000"
           required
-          placeholder="NCT followed by eight digits, or a specific trial title…"
-        ></textarea>
-        <details class="study-examples">
-          <summary>Optional: try a documented real study</summary>
-        <div class="example">
-          <button id="try-example" class="secondary" type="button">
-            Try a real study
-          </button>
-          <p>
-            KEYNOTE-024 (NCT02142738) · Registered pembrolizumab trial sponsored by Merck Sharp &amp; Dohme.
-            <a
-              href="https://clinicaltrials.gov/study/NCT02142738"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View registry record</a
-            >
-          </p>
-          <p class="example-note">
-            This is an optional example. Your own NCT ID is reviewed independently. Historical evidence uses
-            labelled browser-captured records when direct downloads are
-            unavailable.
-          </p>
-        </div>
-        <section class="comparison-examples" aria-labelledby="comparison-examples-title">
-          <h3 id="comparison-examples-title">Try different updates from the same study</h3>
-          <p>KEYNOTE-024 · NCT02142738. Choose two retained registry records, then select <b>Review changes</b>.</p>
-          <div id="comparison-examples"></div>
-          <p id="example-selection" class="example-note" aria-live="polite">Loading available comparison choices…</p>
-        </section>
-        </details>
-        <details class="scope-options">
-          <summary>Choose comparison dates (optional)</summary>
-          <div class="date-row">
-            <label>From<input type="date" id="from-date" /></label
-            ><label>To<input type="date" id="to-date" /></label>
-          </div>
-          <p>
-            Uses the latest listed version submitted at or before each date.
-            Submission dates can precede public posting. Without dates, compares
-            the first and latest versions; ask for the “latest update” to
-            compare the two most recent.
-          </p>
-        </details>
+          maxlength="3000"
+          placeholder="NCT ID or https://clinicaltrials.gov/study/…"
+        />
         <div class="form-footer">
-          <span id="mode">Checking availability…</span
+          <button id="try-example" class="text-button" type="button">
+            Try KEYNOTE-024</button
           ><button id="start" type="submit">Review changes</button
           ><button id="cancel" class="secondary" type="button" hidden>
             Stop review
           </button>
         </div>
+        <small id="mode">Comparisons use recorded values.</small>
       </form>
-      <p class="error" id="error" role="alert" hidden></p>
+      <p id="error" class="error" role="alert" hidden></p>
       <section id="activity" hidden>
         <details id="progress">
           <summary>
-            <span id="progress-icon" aria-hidden="true"></span
-            ><span id="progress-title">Investigation in progress</span
+            <span id="progress-icon"></span><span id="progress-title"></span
             ><span id="elapsed"></span>
           </summary>
-          <p class="progress-note">
-            A concise account of research actions and results.
-          </p>
           <ol id="steps"></ol>
         </details>
       </section>
       <section id="result" hidden aria-live="polite">
         <div class="result-heading">
-          <span class="eyebrow" id="result-status"></span>
+          <span id="result-status" class="eyebrow"></span>
           <div>
             <button id="download" class="secondary" type="button">
               Download review</button
@@ -206,34 +66,103 @@
             </button>
           </div>
         </div>
-        <h2 id="headline"></h2>
         <p id="reviewed-study"></p>
-        <p id="study-title"></p>
+        <h2 id="study-title"></h2>
+        <h3 id="headline"></h3>
         <p id="summary"></p>
         <p id="scope-note" class="scope-note"></p>
+        <p id="archive-alignment" class="example-note"></p>
+        <form id="pair-form" hidden>
+          <label for="pair-mode">Comparison</label
+          ><select id="pair-mode">
+            <option value="latest-two">Newest archived pair</option>
+            <option value="first-latest">First → latest</option>
+            <option value="custom">Choose two versions</option>
+          </select>
+          <div id="custom-pair" hidden>
+            <label
+              >Earlier version
+              <select id="before-version"></select></label
+            ><label
+              >Later version
+              <select id="after-version"></select
+            ></label>
+          </div>
+          <input id="from-date" type="hidden" /><input
+            id="to-date"
+            type="hidden"
+          /><button class="secondary" type="submit">Apply comparison</button>
+        </form>
         <div id="candidates"></div>
-        <section id="current-section" hidden>
-          <h3>Current study details</h3>
-          <p>These details describe the retrieved current record.</p>
-          <div id="current-facts"></div>
-        </section>
-        <section id="changes-section" hidden>
-          <h3>What needs your review</h3>
+        <section id="changes-section">
+          <h3>Review queue</h3>
           <div id="changes"></div>
         </section>
-        <section class="limits">
-          <h3>What remains uncertain</h3>
+        <section id="current-section" hidden>
+          <h3>Current study details</h3>
+          <p>
+            These describe the retrieved current record, not an archived
+            comparison.
+          </p>
+          <details>
+            <summary>View available study details</summary>
+            <div id="current-facts"></div>
+          </details>
+        </section>
+        <details>
+          <summary>Limits of this comparison</summary>
           <ul id="gaps"></ul>
-        </section>
-        <section>
-          <h3>Supporting records</h3>
+        </details>
+        <details>
+          <summary>Supporting records and retrieval details</summary>
           <div id="sources"></div>
-        </section>
+        </details>
       </section>
-      <footer>
-        Public-source research support. Registry changes do not establish why a
-        study changed, clinical suitability or regulatory acceptance.
-      </footer>
+      <p class="disclaimer">
+        Public-source research support. A registry wording change does not
+        establish a protocol amendment or suitability as a clinical precedent.
+      </p>
     </main>
+    <dialog id="evidence-dialog" aria-labelledby="evidence-title">
+      <div class="help-heading">
+        <h2 id="evidence-title">Evidence</h2>
+        <button id="evidence-close" class="secondary" type="button">
+          Close
+        </button>
+      </div>
+      <div id="evidence-content"></div>
+    </dialog>
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <div class="help-heading">
+        <h2 id="help-title">Review a trial precedent</h2>
+        <button id="help-close" class="secondary" type="button">Close</button>
+      </div>
+      <ol>
+        <li>
+          Enter an NCT ID or registry link. Review changes defaults to the
+          newest listed archived pair.
+        </li>
+        <li>
+          After the study loads, choose First → latest or two specific versions.
+        </li>
+        <li>
+          Open a review row for changed wording, dates and source links.
+          Enrollment is grouped into one update.
+        </li>
+        <li>
+          Use Investigate reporting history for the primary outcome. The bounded
+          investigator inspects available versions and looks for linked
+          protocols or publications.
+        </li>
+      </ol>
+      <p>
+        Missing versions prevent a proven first appearance. Registered outcome
+        text and posted results do not establish the originally planned protocol
+        measure. Full-text documents may remain unreviewed.
+      </p>
+      <button id="help-example" class="secondary" type="button">
+        Try KEYNOTE-024
+      </button>
+    </dialog>
   </body>
 </html>

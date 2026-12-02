@@ -15,7 +15,9 @@
     "evidence:restore": "node --experimental-strip-types src/restore-capture.ts",
     "build:vercel": "node --experimental-strip-types scripts/build-vercel.ts",
     "test:hosted": "node --experimental-strip-types scripts/check-hosted-examples.ts",
-    "test:identity:live": "node --experimental-strip-types scripts/check-study-identity.ts"
+    "test:identity:live": "node --experimental-strip-types scripts/check-study-identity.ts",
+    "benchmark:endpoint": "node --experimental-strip-types evals/endpoint-benchmark.ts",
+    "test:endpoint:live": "node --experimental-strip-types scripts/check-endpoint-live.ts"
   },
   "dependencies": {
     "@openai/agents": "^0.22.0",

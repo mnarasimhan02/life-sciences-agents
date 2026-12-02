@@ -157,7 +157,12 @@ export class RegistryClient implements Registry {
       if (!fingerprint) throw error;
       let bundle: CaptureBundle;
       try {
-        bundle = await loadBundle(nctId, fingerprint, this.captureDirectory, this.currentPayloads.get(nctId));
+        bundle = await loadBundle(
+          nctId,
+          fingerprint,
+          this.captureDirectory,
+          this.currentPayloads.get(nctId),
+        );
       } catch {
         throw error;
       }
@@ -175,6 +180,12 @@ export class RegistryClient implements Registry {
       verifySource(source);
       return source;
     }
+  }
+  retainedVersionIds(nctId: string): number[] | null {
+    const bundle = this.captures.get(nctId);
+    return bundle
+      ? bundle.pages.map((page) => pagePayload(page).studyVersion)
+      : null;
   }
   async version(
     nctId: string,

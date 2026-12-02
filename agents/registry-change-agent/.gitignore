@@ -4,3 +4,6 @@ node_modules/
 !.env.example
 .runs/
 .vercel
+
+# Generated no-key CI benchmark; actual model run is retained separately.
+evals/endpoint-benchmark-offline-results.json

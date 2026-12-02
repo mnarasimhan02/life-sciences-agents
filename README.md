@@ -25,8 +25,8 @@ The trial-evidence CLI is a supporting prototype, not a fourth public app.
 
 Live workflow verification is tracked in [the hosted smoke report](evals/hosted-apps-smoke.json).
 These are engineering checks, not clinical validation. Protocol review has a
-server-side model configured. Registry review currently uses its explicitly labelled
-deterministic workflow; its separate hosted model credential has not been configured.
+server-side model configured. Registry comparison is deterministic. Endpoint investigation uses a bounded
+evidence search by default; the optional tool-using mode requires explicit configuration.
 Its historical example uses genuine, dated browser captures, checked against the
 live current record. Uncaptured or changed records can produce limited evidence.
 
@@ -140,25 +140,25 @@ Reviews a structured study concept against public trial and literature evidence,
 - Executable engineering evaluations and scripted Agents SDK control tests
 - Step and tool-call budgets, evidence gaps, and a complete execution trace
 
-### 03 · Trial Registry Change Review Agent — in development
+### 03 · Registry Change Review — trial precedent workflow
 
-Takes an NCT ID or a study goal and autonomously investigates available registry
-versions. Produces exact earlier/later field comparisons with citations and
-reviewer follow-up; unavailable history remains an explicit limitation.
-
-**Implementation, architecture and evaluations:** [agents/registry-change-agent](agents/registry-change-agent)
+For clinical scientists assessing a trial as a protocol precedent. Enter an NCT ID
+or registry link; deterministic comparison defaults to the newest archived pair.
+A compact queue prioritizes endpoint wording, groups enrollment and milestones,
+and opens highlighted source excerpts. One bounded endpoint-reporting investigation
+checks available versions and locates supporting documents without asserting a
+protocol amendment or clinical suitability.
 
 **Hosted app:** [Registry Change Review](https://registry-change-review-agent.vercel.app/)
 
-**Local app:** [localhost:3001](http://localhost:3001). The runtime supports model-directed
-SDK execution and a labelled deterministic baseline, with action and deadline limits.
-The hosted deployment currently uses the baseline pending its model credential.
+**Workflow, architecture and evaluations:** [Agent README](agents/registry-change-agent)
 
-**Current verification:** engineering scenarios cover source integrity, missing
-values, version/date selection, ambiguity and bounded execution. A real KEYNOTE-024 comparison now uses labelled browser-captured historical
-records, with freshness and provenance checks. Direct server history downloads
-remain unavailable; uncaptured studies can still return limited evidence. These are engineering results, not clinical
-validation. See the agent README for the measured report and harness seams.
+The default investigator is a bounded evidence search. The actual SDK tool loop is
+an explicit experiment. A frozen-archive benchmark compares plain diff, one model
+call and a tool-using agent with the same evidence; it does not establish agent
+superiority. Real KEYNOTE captures cover versions 1, 48 and 49, not every archived
+version. Missing earlier records prevent a proven first appearance. General history
+access for arbitrary studies remains an open limitation.
 
 ### 04 · Regulatory Precedent Agent — planned
 
