@@ -1,0 +1,80 @@
+{
+  "suite": "hosted-retained-comparisons-v1",
+  "runAt": "2026-12-02T00:33:24.207Z",
+  "baseUrl": "https://registry-change-review-agent.vercel.app",
+  "clinicalValidation": false,
+  "note": "Live engineering observations using dated primary-source captures. Counts are not hardcoded expectations or clinical performance metrics.",
+  "attempted": 3,
+  "passed": 3,
+  "results": [
+    {
+      "nctId": "NCT02142738",
+      "fromDate": "2014-05-16",
+      "toDate": "2021-06-08",
+      "beforeVersion": 1,
+      "afterVersion": 48,
+      "passed": true,
+      "runtime": "deterministic",
+      "runId": "1bcccb41-aa30-4e1e-a8e8-494457dbce0e",
+      "differenceCount": 9,
+      "sourceUrls": [
+        "https://clinicaltrials.gov/study/NCT02142738",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=1",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=48"
+      ],
+      "limitations": [
+        "Historical evidence uses records captured from the registry’s public history pages. Direct history downloads were unavailable; check the source dates and linked records before relying on the comparison.",
+        "Not reported in either selected version: Stated stopping reason; Maximum age.",
+        "This is a net comparison of two registry versions. Intermediate changes or reversions are not enumerated, and the full protocol and amendment rationale were not reviewed.",
+        "Comparison boundaries use registry submission dates. The date a version became publicly available has not been established by this comparison."
+      ]
+    },
+    {
+      "nctId": "NCT02142738",
+      "fromDate": "2014-05-16",
+      "toDate": "2022-05-17",
+      "beforeVersion": 1,
+      "afterVersion": 49,
+      "passed": true,
+      "runtime": "deterministic",
+      "runId": "ed404b8b-ac89-42d5-aeb9-03c710e8d443",
+      "differenceCount": 9,
+      "sourceUrls": [
+        "https://clinicaltrials.gov/study/NCT02142738",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=1",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=49"
+      ],
+      "limitations": [
+        "Historical evidence uses records captured from the registry’s public history pages. Direct history downloads were unavailable; check the source dates and linked records before relying on the comparison.",
+        "Not reported in either selected version: Stated stopping reason; Maximum age.",
+        "This is a net comparison of two registry versions. Intermediate changes or reversions are not enumerated, and the full protocol and amendment rationale were not reviewed.",
+        "Comparison boundaries use registry submission dates. The date a version became publicly available has not been established by this comparison."
+      ]
+    },
+    {
+      "nctId": "NCT02142738",
+      "fromDate": "2021-06-08",
+      "toDate": "2022-05-17",
+      "beforeVersion": 48,
+      "afterVersion": 49,
+      "passed": true,
+      "runtime": "deterministic",
+      "runId": "b16e50ff-0f6e-4783-b9a7-1748382cf575",
+      "differenceCount": 3,
+      "sourceUrls": [
+        "https://clinicaltrials.gov/study/NCT02142738",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=48",
+        "https://clinicaltrials.gov/study/NCT02142738?tab=history&a=49"
+      ],
+      "limitations": [
+        "Historical evidence uses records captured from the registry’s public history pages. Direct history downloads were unavailable; check the source dates and linked records before relying on the comparison.",
+        "Not reported in either selected version: Stated stopping reason; Maximum age.",
+        "This is a net comparison of two registry versions. Intermediate changes or reversions are not enumerated, and the full protocol and amendment rationale were not reviewed.",
+        "Comparison boundaries use registry submission dates. The date a version became publicly available has not been established by this comparison."
+      ]
+    }
+  ]
+}
